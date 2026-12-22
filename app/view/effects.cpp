@@ -455,18 +455,11 @@ void Effects::updateEffects()
                 }
 
                 //! adjust mask coordinates based on local coordinates
-                int fX = m_rect.x(); int fY = m_rect.y();
+                const int fX = m_rect.x();
+                const int fY = m_rect.y();
 
-                //! Latte is now using GtkFrameExtents so Effects geometries must be adjusted
-                //! windows that use GtkFrameExtents and apply Effects on them they take GtkFrameExtents
-                //! as granted
-                if (KWindowSystem::isPlatformX11() && !m_view->byPassWM()) {
-                    if (m_view->location() == Plasma::Types::BottomEdge) {
-                        fY = qMax(0, fY - m_view->headThicknessGap());
-                    } else if (m_view->location() == Plasma::Types::RightEdge) {
-                        fX = qMax(0, fX - m_view->headThicknessGap());
-                    }
-                }
+                //! KWin reads the blur and contrast regions in window coordinates, so the
+                //! GtkFrameExtents Latte publishes under X11 need no adjustment here.
 
                 //! There are cases that mask is NULL even though it should not
                 //! Example: SidebarOnDemand from v0.10 that BEHAVEASPLASMAPANEL in EditMode
