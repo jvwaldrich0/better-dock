@@ -44,6 +44,7 @@ Latte Dock was the dock many people used on Plasma, and its development stopped.
 | | |
 |---|---|
 | **X11** | Zoom, auto-hide, dodging, blur and reserved space work on X11 again. |
+| **Editing on Wayland** | The grid of the edit mode sits behind the dock instead of covering its icons, and the button to rearrange widgets can be turned off again. |
 | **Blur in the right place** | On X11, the blur sits behind the dock instead of floating above it. |
 | **A dock that always comes back** | Some icon sizes, such as 58 px, could leave the dock hidden after a restart. |
 | **A new zoom** | Every icon follows the pointer as a spring: it starts softly, keeps its speed when you change direction and is the same at any refresh rate. |
@@ -168,7 +169,7 @@ To copy the settings again, quit Better Dock, remove `~/.config/betterdockrc` an
 
 ## Status
 
-Better Dock is young. X11 was tested on Plasma 6.7. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. The Wayland code comes from the port and hasn't been tested again since the rename, so please [open an issue](https://github.com/jvwaldrich0/better-dock/issues) if something is off.
+Better Dock is young. It was tested on Plasma 6.7, on X11 and on Wayland: zoom, blur, edit window, auto-hide, dodging, reserved space and grouped windows. The Wayland tests ran in a nested session with one screen, so window previews, several screens and fractional scaling still need a look there. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. Please [open an issue](https://github.com/jvwaldrich0/better-dock/issues) if something is off.
 
 ## Contributing
 

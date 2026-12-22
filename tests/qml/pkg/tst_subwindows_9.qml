@@ -320,6 +320,10 @@ TestCase {
         compare(fakeTasksModel.activateCalls, 2);
         compare(fakeTasksModel.toggleCalls, 1);
 
+        // Wayland identifies the windows by a uuid string
+        sub.lastActiveWinInGroup = "{b7a3c1de-0000-4000-8000-000000000001}";
+        compare(sub.lastActiveWinInGroup, "{b7a3c1de-0000-4000-8000-000000000001}");
+
         // no active child, lastActive no match -> default-to-0 arms still dispatch
         sub.lastActiveWinInGroup = 999;
         fakeTasksModel.activateCalls = 0;

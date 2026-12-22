@@ -31,7 +31,8 @@ Item{
     property bool isStartup: IsStartup ? true : false
     property bool isWindow: IsWindow ? true : false
 
-    property int lastActiveWinInGroup: -1
+    //! a number under X11 and a uuid string under Wayland
+    property var lastActiveWinInGroup: -1
 
     //states that exist in windows in a Group of windows
     property bool hasMinimized: false;
@@ -52,8 +53,10 @@ Item{
                 onIsMinimizedChanged: windowsContainer.updateStates();
                 onIsActiveChanged:  {
                     if (isActive) {
-                        var winIdList = WinIdList;
-                        windowsContainer.lastActiveWinInGroup = (winIdList!==undefined ? winIdList[0] : 0);
+                        var winId = WinIdList ? WinIdList[0] : undefined;
+                        if (winId !== undefined) {
+                            windowsContainer.lastActiveWinInGroup = winId;
+                        }
                     }
                     windowsContainer.updateStates();
                 }

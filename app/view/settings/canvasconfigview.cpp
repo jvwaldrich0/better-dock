@@ -98,9 +98,8 @@ void CanvasConfigView::syncGeometry()
     if (KWindowSystem::isPlatformWayland()) {
         //! layer-shell ignores setPosition(); the canvas is configured Center-anchored by
         //! SubConfigView so it would land centred on top of the dock. Anchor it to overlay the
-        //! dock's canvasGeometry exactly instead. The canvas then covers the dock, so in
-        //! configure-applets mode updateInputRegion() carves its input region down to the chrome
-        //! strip (and the blueprint goes transparent) to let pointer events reach the widgets.
+        //! dock's canvasGeometry exactly instead. The dock takes the overlay layer
+        //! while editing, so it stays visible and interactive over the canvas.
         Latte::WindowSystem::LayerShell::applyCanvasPlacement(this, m_latteView->location(), geometry, m_latteView->screenGeometry());
     } else {
         setPosition(geometry.topLeft());
@@ -131,26 +130,9 @@ void CanvasConfigView::updateInputRegion()
         return;
     }
 
-    const bool configuring = m_corona && m_corona->universalSettings()
-            && m_corona->universalSettings()->inConfigureAppletsMode();
-
-    //! Configure-applets (rearrange) mode: carve the canvas click-through over the widgets, but keep the
-    //! rearrange/exit toggle's rect interactive so it can still be clicked (Escape also exits). The QML
-    //! surfaces the toggle's canvas-local rect; everything else falls through to the dock and its tooltips.
-    QRect toggleRect;
-    if (configuring && rootObject()) {
-        toggleRect = rootObject()->property("rearrangeToggleRect").toRect();
-    }
-
-    if (m_latteView) {
-        m_latteView->debugLog(QStringLiteral("CanvasInputRegion cfg=%1 size=%2x%3 toggleRect=(%4,%5 %6x%7)")
-                              .arg(configuring ? 1 : 0).arg(size().width()).arg(size().height())
-                              .arg(toggleRect.x()).arg(toggleRect.y()).arg(toggleRect.width()).arg(toggleRect.height()));
-    }
-
-    //! Carve disabled while diagnosing the flicker: full click-through in configure mode (empty chrome ->
-    //! off-surface region). The toggleRect mapping above is logged-only until it is made reliable.
-    setMask(Latte::WindowSystem::LayerShell::canvasInputRegion(configuring, size(), QRect()));
+    //! The dock is stacked over the canvas while editing and gets the events of its own area, also when
+    //! the widgets are rearranged. The canvas keeps the rest, so its rearrange button can be turned off.
+    setMask(Latte::WindowSystem::LayerShell::canvasInputRegion(false, size(), QRect()));
 }
 
 bool CanvasConfigView::event(QEvent *e)

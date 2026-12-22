@@ -18,6 +18,7 @@
 #include "../screenpool.h"
 #include "../layouts/manager.h"
 #include "../wm/abstractwindowinterface.h"
+#include "../wm/waylandlayershell.h"
 
 // Qt
 #include <QDebug>
@@ -214,6 +215,8 @@ void VisibilityManager::setViewOnFrontLayer()
     setIsBelowLayer(false);
     if (KWindowSystem::isPlatformX11()) {
         m_latteView->raise();
+    } else if (KWindowSystem::isPlatformWayland() && m_latteView->inEditMode()) {
+        WindowSystem::LayerShell::applyEditModeLayer(m_latteView);
     }
 }
 

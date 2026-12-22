@@ -114,6 +114,8 @@ void LayerShellMappingTest::canvasPlacement_byEdge()
     //! (margin 0), unlike a config view which is pushed OFF the edge. Horizontal docks span the
     //! full screen width, so the canvas anchors both length edges (left+right) and the dock edge.
     const auto bottom = LayerShell::canvasPlacement(Plasma::Types::BottomEdge, QRect(0, 1040, 1920, 40), screen);
+    //! the canvas covers the dock, so the zone the dock reserves must not push it away
+    QCOMPARE(bottom.exclusiveZone, -1);
     QCOMPARE(bottom.anchors, LSW::Anchors(LSW::AnchorBottom | LSW::AnchorLeft | LSW::AnchorRight));
     QCOMPARE(bottom.margins, QMargins(0, 0, 0, 0));
 

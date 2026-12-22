@@ -73,6 +73,10 @@ void updateAnchoring(QWindow *window, QScreen *screen,
 //! Update the stacking layer of an (already layer-shell) window from its visibility mode.
 void applyLayer(QWindow *window, Latte::Types::Visibility mode);
 
+//! Put the dock over the edit-mode canvas. The canvas covers the area of the dock and both would share
+//! the top layer, where the one mapped last wins and hides the dock. X11 raises the dock instead.
+void applyEditModeLayer(QWindow *window);
+
 //! Set whether the layer surface accepts keyboard focus.
 void setFocusPolicy(QWindow *window, bool takesFocus);
 
@@ -87,6 +91,9 @@ void setUnanchored(QWindow *window);
 //! The anchors + margins that make a layer surface overlay the edit-mode canvas exactly.
 struct CanvasPlacement {
     LayerShellQt::Window::Anchors anchors;
+    //! -1 ignores the space other surfaces reserve. With 0 the compositor moves the canvas past the
+    //! zone of the dock it has to cover.
+    int exclusiveZone{-1};
     QMargins margins;
 };
 

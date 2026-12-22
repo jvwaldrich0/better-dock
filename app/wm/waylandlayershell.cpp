@@ -170,6 +170,13 @@ void applyLayer(QWindow *window, Latte::Types::Visibility mode)
     }
 }
 
+void applyEditModeLayer(QWindow *window)
+{
+    if (LSW *ls = LSW::get(window)) {
+        ls->setLayer(LSW::LayerOverlay);
+    }
+}
+
 void setFocusPolicy(QWindow *window, bool takesFocus)
 {
     if (LSW *ls = LSW::get(window)) {
@@ -234,6 +241,7 @@ void applyCanvasPlacement(QWindow *window, Plasma::Types::Location location,
         ls->setExclusiveEdge(LSW::AnchorNone);
         ls->setAnchors(placement.anchors);
         ls->setMargins(placement.margins);
+        ls->setExclusiveZone(placement.exclusiveZone);
     }
 }
 

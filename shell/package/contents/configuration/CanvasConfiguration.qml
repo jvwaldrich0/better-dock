@@ -44,9 +44,8 @@ Loader {
 
         readonly property real appliedOpacity: imageTiler.opacity
         readonly property real maxOpacity: {
-            //! Rearranging widgets: the canvas overlays the dock and its input region is carved away
-            //! over the widgets (CanvasConfigView::updateInputRegion), so the blueprint must be
-            //! transparent too -- otherwise it paints over the very widgets you are trying to see and move.
+            //! Rearranging widgets: the blueprint goes transparent, so that only the widgets you are
+            //! moving and their tooltips stand out.
             if (universalSettings.inConfigureAppletsMode) {
                 return 0;
             }

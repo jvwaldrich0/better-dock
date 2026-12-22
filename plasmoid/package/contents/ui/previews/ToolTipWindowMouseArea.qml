@@ -10,7 +10,7 @@ import lu.waldrich.betterdock.core 0.2 as LatteCore
 
 MouseArea {
     property var modelIndex
-    property int winId // FIXME Legacy
+    property var winId: 0 // a number under X11 and a uuid string under Wayland
     property Item rootTask
 
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
