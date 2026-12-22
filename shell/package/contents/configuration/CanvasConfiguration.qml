@@ -104,7 +104,10 @@ Loader {
             anchors.fill: parent
             opacity: root.maxOpacity
             fillMode: Image.Tile
-            source: latteView.layout ? latteView.layout.background : "../images/canvas/blueprint.jpg"
+            source: isIsland ? "../images/canvas/island.svg" : latteView.layout.background
+
+            //! blue is the default color of a layout; a color or an image the user chose for it is respected
+            readonly property bool isIsland: !latteView.layout || String(latteView.layout.background).endsWith("/blueprint.jpg")
 
             Behavior on opacity {
                 NumberAnimation {
@@ -173,6 +176,7 @@ Loader {
             opacity: 0
 
             QQC2.ToolTip.text: editBackMouseArea.tooltip
+            QQC2.ToolTip.delay: 2 * Kirigami.Units.toolTipDelay
             QQC2.ToolTip.visible: hovered && editBackMouseArea.tooltip.length > 0
         }
 

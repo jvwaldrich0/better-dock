@@ -37,7 +37,10 @@ TestCase {
 
     // Context globals the page reads. A fresh cfg per test keeps writes isolated.
     property var cfg
-    property var tasks: QtObject { property int id: 7; property var configuration: root.cfg }
+    // `tasks` is the applet's root item, its options and id are the ones of its applet.
+    property var tasks: QtObject {
+        property QtObject plasmoid: QtObject { property int id: 7; property var configuration: root.cfg }
+    }
     property var plasmoid: QtObject { property var configuration: root.cfg }
 
     QtObject {

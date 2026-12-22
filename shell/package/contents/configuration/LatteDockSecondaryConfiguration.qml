@@ -9,10 +9,8 @@ import QtQuick.Layouts 1.3
 import QtQuick.Window 2.2
 
 import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.ksvg 1.0 as KSvg
 
 import "../controls" as LatteExtraControls
-import org.kde.kirigami 2.20 as Kirigami
 
 Loader {
     active: plasmoid && plasmoid.configuration && latteView
@@ -20,8 +18,11 @@ Loader {
     sourceComponent: FocusScope {
         id: dialog
 
-        width: typeSettings.width + Kirigami.Units.smallSpacing * 4
-        height: typeSettings.height + Kirigami.Units.smallSpacing * 4
+        width: typeSettings.width + 2 * (backgroundFrame.gap + 12)
+        height: typeSettings.height + 2 * (backgroundFrame.gap + 12)
+
+        readonly property int optionsWidth: width
+        readonly property int cardPadding: 0
         Layout.minimumWidth: width
         Layout.minimumHeight: height
         LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
@@ -29,13 +30,9 @@ Loader {
 
         property bool panelIsVertical: plasmoid.formFactor === PlasmaCore.Types.Vertical
 
-        KSvg.FrameSvgItem{
-            id: backgroundFrameSvgItem
+        LatteExtraControls.IslandFrame {
+            id: backgroundFrame
             anchors.fill: parent
-            imagePath: "dialogs/background"
-            enabledBorders: viewConfig.enabledBorders
-
-            onEnabledBordersChanged: viewConfig.updateEffects()
             Component.onCompleted: viewConfig.updateEffects()
         }
 

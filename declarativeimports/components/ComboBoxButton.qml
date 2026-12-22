@@ -10,7 +10,6 @@ import QtQuick.Controls 2.15 as QQC2
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
 import lu.waldrich.betterdock.components 1.0 as LatteComponents
-import org.kde.kirigami 2.20 as Kirigami
 
 Rectangle {
     id: root
@@ -51,7 +50,7 @@ Rectangle {
 
     signal iconClicked(int index);
 
-    PlasmaComponents.Button {
+    LatteComponents.Button {
         id: mainButton
         anchors.left: Qt.application.layoutDirection === Qt.RightToLeft ? undefined : parent.left
         anchors.right: Qt.application.layoutDirection === Qt.RightToLeft ? parent.right : undefined
@@ -75,7 +74,6 @@ Rectangle {
                 //! hiding combobox is triggered by default behavior
                 mainComboBox.popup.visible = !mainComboBox.popup.visible;
                 mainComboBox.down = mainComboBox.popup.visible;
-                mainComboBox.pressed = mainComboBox.popup.visible;
             }
         }
 
@@ -96,7 +94,7 @@ Rectangle {
         anchors.right: mainButton.right
         anchors.top: parent.top
 
-        width:  Kirigami.Units.iconSizes.medium - 2 * Kirigami.Units.smallSpacing
+        width: 26
         height: parent.height
 
         enabled: comboBoxEnabled
@@ -132,10 +130,7 @@ Rectangle {
         text: buttonText
         font: mainButton.font
 
-        Kirigami.Theme.colorSet: buttonIsTransparent ? Kirigami.Theme.Window : Kirigami.Theme.Button
-        Kirigami.Theme.inherit: false
-
-        color: Kirigami.Theme.textColor
+        color: LatteComponents.Look.text
         visible: root.checkable || (mainButton.opacity === 0)
 
         elide: Text.ElideRight

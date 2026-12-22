@@ -13,10 +13,10 @@ import "code/EffectMath.js" as EffectMath
 MultiEffect {
     id: root
     property real shadowSizePx: 0      // == old DropShadow.radius in px
-    // Pixel radius at which shadowBlur saturates to 1.0 (shadowSizePx == blurMaxPx
-    // -> full blur). Sits above the largest itemShadow.size (0.5 * the 512px
-    // icon-size cap = 256), so big-icon shadows scale instead of clamping early.
-    property int  blurMaxPx: 256
+    // Pixel radius at which shadowBlur saturates to 1.0. The effect allocates and blurs for this
+    // radius on every frame, whatever the shadow uses, so it is the first step that fits the shadow.
+    // Steps, because a new value rebuilds the effect. 256 is half of the 512px icon-size cap.
+    readonly property int blurMaxPx: EffectMath.blurMaxFor(shadowSizePx)
     autoPaddingEnabled: true
     shadowEnabled: true
     shadowOpacity: 1.0

@@ -638,7 +638,7 @@ AbilityItem.BasicItem {
         if ((isWindow || isStartup || isLauncher) && !visible && launch === launcherUrl) {
             if (!taskItem.abilities.indicators.info.providesTaskLauncherAnimation) {
                 //! this is needed only from in-built launcher animation to restore zoom smoothly
-                taskItem.parabolicItem.zoom = 1;
+                taskItem.parabolicItem.zoomTo(1);
             }
             visible = true;
         }

@@ -8,18 +8,17 @@ import QtQuick 2.7
 import QtQuick.Controls 2.15 as QQC2
 import QtQuick.Layouts 1.3
 
-import org.kde.plasma.components 3.0 as PlasmaComponents
-
 import org.kde.plasma.plasmoid 2.0
 
 import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 import org.kde.kirigami 2.20 as Kirigami
 
 Grid {
     id: typeRow
 
-    width: horizontal ? content.width - 4*Kirigami.Units.smallSpacing : 9 * Kirigami.Theme.defaultFont.pixelSize
+    width: horizontal ? dialog.optionsWidth : 9 * Kirigami.Theme.defaultFont.pixelSize
     anchors.leftMargin: horizontal ? Kirigami.Units.smallSpacing : 0
     anchors.rightMargin: horizontal ? Kirigami.Units.smallSpacing : 0
 
@@ -28,19 +27,19 @@ Grid {
     Layout.minimumHeight: height
     Layout.maximumHeight: height
 
-    Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-    Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+    Layout.leftMargin: dialog.cardPadding
+    Layout.rightMargin: dialog.cardPadding
 
     rows: horizontal ? 1 : 0
     columns: horizontal ? 0 : 1
 
-    spacing: 1
+    spacing: 6
 
     verticalItemAlignment: Grid.AlignVCenter
 
     property bool horizontal: false
 
-    PlasmaComponents.Button {
+    LatteComponents.Button {
         id: dockTypeButton
         width: horizontal ? (parent.width - parent.spacing)/ 2 : parent.width
         enabled: LatteCore.WindowSystem.compositingActive
@@ -82,7 +81,7 @@ Grid {
         }
     }
 
-    PlasmaComponents.Button {
+    LatteComponents.Button {
         id: panelTypeButton
         width: dockTypeButton.width
         enabled: LatteCore.WindowSystem.compositingActive
@@ -100,6 +99,7 @@ Grid {
                 latteView.visibility.mode = LatteCore.Types.AlwaysVisible;
                 plasmoid.configuration.alignment = LatteCore.Types.Justify;
                 plasmoid.configuration.useThemePanel = true;
+                plasmoid.configuration.backgroundStyle = 0;
                 plasmoid.configuration.panelSize = 100;
                 plasmoid.configuration.panelShadows = true;
                 plasmoid.configuration.appletShadowsEnabled = false;

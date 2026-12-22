@@ -33,12 +33,12 @@ TestCase {
 
     // The parabolic ability: spread drives hiddenItemsCount, the two scale
     // signals + sglClearZoom are what Component.onCompleted connects to, and
-    // directRenderingEnabled gates the length Behavior (true => instant writes,
-    // so the updateScale assertions don't race an animation).
+    // followRate 0 makes the length follow instantly, so the updateScale assertions
+    // don't race an animation.
     QtObject {
         id: parabolic
         property int spread: 3            // hiddenItemsCount = (3-1)/2 = 1
-        property bool directRenderingEnabled: true
+        property real followRate: 0
         signal sglClearZoom()
         signal sglUpdateLowerItemScale(int delegateIndex, var newScales)
         signal sglUpdateHigherItemScale(int delegateIndex, var newScales)
@@ -92,19 +92,18 @@ TestCase {
     // sltUpdateHigherItemScale to the parabolic signals. We can only observe the
     // connect by emitting a signal and seeing the slot run; that is exactly what
     // the per-slot tests below do. This test pins the connect happened at all:
-    // emitting sglClearZoom drains a non-zero length to 0 via restoreAnimation,
+    // emitting sglClearZoom drains a non-zero length to 0 through the follower,
     // which proves both onCompleted (the connect) and sltClearZoom (the body).
     function test_onCompleted_and_clearZoom() {
         const m = make(0, 0);
         m.length = 80;
         compare(m.length, 80);
-        // directRendering true => no length Behavior animation interferes with
-        // the seed; the restore animation below is the only thing that moves it.
+        parabolic.followRate = 30;
         parabolic.sglClearZoom();
-        // restoreAnimation.start() animates length -> 0 over 4*animationTime.
-        // animationTime = 1.0 * 1.2 * 10 = 12ms, so ~48ms; wait it out.
+        compare(m.length, 80, "the length must not jump");
         tryVerify(function() { return m.length === 0; }, 3000,
-                  "sltClearZoom did not drain length to 0 (onCompleted connect or restore animation failed)");
+                  "sltClearZoom did not drain length to 0 (onCompleted connect or the follower failed)");
+        parabolic.followRate = 0;
     }
 
     // Tail spacer, Center alignment: sltUpdateLowerItemScale -> updateScale.

@@ -261,7 +261,6 @@ Item {
 
     readonly property alias communicator: _communicator
     readonly property alias wrapper: _wrapper
-    readonly property alias restoreAnimation: _restoreAnimation
 
     property Item animations: null
     property Item debug: null
@@ -442,7 +441,7 @@ Item {
         if (communicator.parabolicEffectIsSupported) {
             communicator.bridge.parabolic.client.sglClearZoom();
         } else {
-            restoreAnimation.start();
+            wrapper.zoomTo(1);
         }
     }
 
@@ -956,18 +955,4 @@ Item {
         }
     ]
     //END states
-
-    //BEGIN animations
-    ///////Restore Zoom Animation/////
-    ParallelAnimation{
-        id: _restoreAnimation
-
-        PropertyAnimation {
-            target: wrapper
-            property: "zoomScale"
-            to: 1
-            duration: 3 * appletItem.animationTime
-            easing.type: Easing.InCubic
-        }
-    }
 }

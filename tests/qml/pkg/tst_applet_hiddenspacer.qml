@@ -5,9 +5,8 @@
 // creation context, so the TestCase is named `root` and every name the
 // component touches is declared here as a property / lowercase-id'd QtObject.
 //
-// directRenderingEnabled is kept true throughout so the nHiddenSize length
-// Behavior is the zero-duration directBehavior -- writes land instantly and the
-// assertions don't race an animation.
+// animationTime is 0 throughout, so the nHiddenSize Behavior writes land instantly
+// and the assertions don't race an animation.
 import QtQuick
 import QtQuick.Window
 import QtTest
@@ -33,15 +32,6 @@ TestCase {
     // isSeparator short-circuits nHiddenSize to 0.
     property bool isSeparator: false
 
-    // The animatedBehavior.enabled binding reads restoreAnimation.running. The
-    // real spacer has a restoreAnimation sibling; without it the binding throws
-    // and the nHiddenSize Behavior never settles. directRenderingEnabled true
-    // keeps animatedBehavior disabled regardless, so running stays false.
-    QtObject {
-        id: restoreAnimation
-        property bool running: false
-    }
-
     // communicator.requires.lengthMarginsEnabled gates nHiddenSize.
     QtObject {
         id: communicator
@@ -50,7 +40,7 @@ TestCase {
 
     // The neighbour applet. parabolic.isEnabled + the head/tail separator flags
     // drive separatorSpace; spacersMaxSize * nScale is the zoomed length;
-    // directRenderingEnabled true keeps writes instant; debug.spacersEnabled
+    // animationTime 0 keeps writes instant; debug.spacersEnabled
     // off keeps the debug Loader inactive; containsMouse drives the slot.
     QtObject {
         id: appletItem
@@ -59,11 +49,10 @@ TestCase {
         property bool headAppletIsSeparator: false
         property bool tailAppletIsSeparator: false
         property real spacersMaxSize: 100
-        property int animationTime: 1
+        property int animationTime: 0
         property bool containsMouse: true
         property QtObject parabolic: QtObject {
             property bool isEnabled: false
-            property bool directRenderingEnabled: true
         }
         property QtObject debug: QtObject { property bool spacersEnabled: false }
     }

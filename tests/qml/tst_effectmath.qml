@@ -20,5 +20,12 @@ TestCase {
     function test_sizeAboveCeilingClamps() { compare(EffectMath.shadowBlurFor(200, 64), 1.0); }
     function test_negativeSize() { compare(EffectMath.shadowBlurFor(-5, 64), 0.0); }
     function test_negativeCeiling() { compare(EffectMath.shadowBlurFor(32, -1), 0.0); }
+    function test_blurMaxCoversTheShadow() {
+        compare(EffectMath.blurMaxFor(0), 16);
+        compare(EffectMath.blurMaxFor(16), 16);
+        compare(EffectMath.blurMaxFor(17), 32);
+        compare(EffectMath.blurMaxFor(200), 256);
+        compare(EffectMath.blurMaxFor(4096), 256);
+    }
     function test_midRange() { compare(EffectMath.shadowBlurFor(32, 64), 0.5); }
 }

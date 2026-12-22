@@ -47,7 +47,6 @@ TestCase {
     // ---- side-effect counters the mock methods bump so tests can assert -------
     property int parabolicSupportedCalls: 0
     property int autoFillCalls: 0
-    property int directRenderingCalls: 0
     property int addEventCalls: 0
     property int removeEventCalls: 0
 
@@ -123,10 +122,9 @@ TestCase {
     QtObject {
         id: appletItemParabolic
         property real zoom: 1.6
-        property bool directRenderingEnabled: false
+        property real followRate: 0
         property bool isEnabled: false
         property QtObject factor: parabolicFactor
-        function setDirectRenderingEnabled(v) { root.directRenderingCalls++; }
     }
     QtObject {
         id: appletItemNeedBothAxis
@@ -270,20 +268,33 @@ TestCase {
         appletItem.isAutoFillApplet = false;
     }
 
-    // onZoomScaleChanged: zoomScale defaults 1; animationTime 0 makes the Behavior
-    // settle instantly. Driving it to the parabolic zoom value (>1) flips isZoomed
-    // and enables direct rendering; driving back to 1 clears it.
+    // zoomTo follows the target smoothly: it is on its way after the first frames, and it
+    // lands on the exact value. followRate 0, the dock without animations, is instant.
+    function test_zoomTo_followsSmoothlyAndLands() {
+        const w = make();
+        w.zoomTo(1.6);
+        compare(w.zoomScale, 1.6);
+
+        w.zoomTo(1);
+        appletItemParabolic.followRate = 20;
+        w.zoomTo(1.6);
+        compare(w.zoomScale, 1);
+        tryVerify(function() { return w.zoomScale > 1 && w.zoomScale < 1.6; }, 2000, "no steps in between");
+        tryCompare(w, "zoomScale", 1.6, 3000);
+        appletItemParabolic.followRate = 0;
+        w.zoomTo(1);
+    }
+
+    // onZoomScaleChanged: zoomScale defaults 1. Driving it to the parabolic zoom value
+    // (>1) flips isZoomed; driving back to 1 clears it.
     function test_d_onZoomScaleChanged_zoomIn() {
         const w = make();
         appletItem.isZoomed = false;
-        const drBase = root.directRenderingCalls;
         const addBase = root.addEventCalls;
         // zoom up to the configured zoom factor (1.6)
         w.zoomScale = appletItemParabolic.zoom;
         tryVerify(function() { return appletItem.isZoomed === true; }, 2000,
                   "zooming past 1 must set isZoomed");
-        // reaching exactly the zoom factor with directRendering off enables it
-        verify(root.directRenderingCalls > drBase, "setDirectRenderingEnabled must fire at full zoom");
         // crossing >1 registers the both-axis animation event
         verify(root.addEventCalls > addBase, "zoom-in must add a both-axis event");
     }

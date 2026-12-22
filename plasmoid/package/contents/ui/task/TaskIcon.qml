@@ -72,14 +72,28 @@ Item {
         }
     }
 
-    Kirigami.Icon {
+    Item {
         id: taskIconItem
         anchors.fill: parent
-        //roundToIconSize: false
-        source: decoration
         visible: !badgesLoader.active
 
         readonly property real size: Math.min(width,height)
+
+        property alias source: iconImage.source
+        property alias active: iconImage.active
+
+        //! An icon is painted from its file at every size it gets. While it zooms it is painted once,
+        //! at the biggest size, and the graphics card scales it.
+        Kirigami.Icon {
+            id: iconImage
+            anchors.centerIn: parent
+            width: isZooming ? Math.max(1, Math.ceil(taskItem.abilities.metrics.iconSize * taskItem.abilities.parabolic.factor.zoom)) : taskIconItem.size
+            height: width
+            scale: taskIconItem.size / Math.max(1, width)
+            source: decoration
+
+            readonly property bool isZooming: taskItem.parabolicItem.zoom > 1
+        }
 
         ///states for launcher animation
         states: [
@@ -436,7 +450,6 @@ Item {
                     script: {
                         taskItem.abilities.animations.needThickness.addEvent(draggingNeedThicknessEvent);
                         taskItem.inBlockingAnimation = true;
-                        taskItem.abilities.parabolic.setDirectRenderingEnabled(false);
                     }
                 }
 
@@ -496,12 +509,6 @@ Item {
             property int speed: taskItem.abilities.animations.speedFactor.current * taskItem.abilities.animations.duration.large
 
             SequentialAnimation{
-                ScriptAction{
-                    script: {
-                        taskItem.abilities.parabolic.setDirectRenderingEnabled(false);
-                    }
-                }
-
                 ParallelAnimation{
                     PropertyAnimation {
                         target: draggedRectangle

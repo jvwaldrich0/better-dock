@@ -35,8 +35,8 @@ TestCase {
     // The RowLayout (textElement) holds Header, SubHeader, Label in order. Reach
     // them through it so we can assert which one is visible per level.
     function textElement(obj) {
-        // obj -> row (children[0]) -> textElement (children[0])
-        return obj.children[0].children[0];
+        // obj -> card (children[0]), row (children[1]) -> textElement (children[0])
+        return obj.children[1].children[0];
     }
     function headerChild(obj) { return textElement(obj).children[0]; }
     function subHeaderChild(obj) { return textElement(obj).children[1]; }
@@ -48,6 +48,7 @@ TestCase {
         compare(headerChild(m).visible, true);
         compare(subHeaderChild(m).visible, false);
         compare(labelChild(m).visible, false);
+        verify(m.children[0].visible, "the options of a section sit on a card");
         // text propagates to the visible Header.
         compare(headerChild(m).text, "Top");
     }
@@ -60,6 +61,7 @@ TestCase {
         compare(labelChild(m).visible, false);
         compare(subHeaderChild(m).text, "Mid");
         compare(subHeaderChild(m).isFirstSubCategory, true);
+        verify(!m.children[0].visible, "only a section has a card");
     }
 
     // level > 2 shows the plain Label only.
@@ -96,7 +98,7 @@ TestCase {
     // on the right). At other levels both collapse to 0.
     function test_layoutMargins_onlyAtLevel1() {
         const m = make({level: 1, text: "X"});
-        // LTR default: rightMargin = 2*smallSpacing (>0), leftMargin = 0.
+        // LTR default: rightMargin > 0, leftMargin = 0.
         verify(m.Layout.rightMargin > 0, "level-1 LTR rightMargin should be > 0");
         compare(m.Layout.leftMargin, 0);
 

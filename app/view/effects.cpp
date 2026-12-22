@@ -14,8 +14,12 @@
 #include "../wm/abstractwindowinterface.h"
 #include "../wm/windowgeometrypredicates.h"
 
+// C++
+#include <cmath>
+
 // Qt
 #include <QRegion>
+#include <QtMath>
 
 // KDE
 #include <KWindowEffects>
@@ -46,6 +50,7 @@ void Effects::init()
     connect(this, &Effects::backgroundOpacityChanged, this, &Effects::updateBackgroundContrastValues);
     connect(this, &Effects::backgroundCornersMaskChanged, this, &Effects::updateEffects);
     connect(this, &Effects::backgroundRadiusEnabledChanged, this, &Effects::updateEffects);
+    connect(this, &Effects::backgroundEarSizeChanged, this, &Effects::updateEffects);
     connect(this, &Effects::drawEffectsChanged, this, &Effects::updateEffects);
     connect(this, &Effects::enabledBordersChanged, this, &Effects::updateEffects);
     connect(this, &Effects::rectChanged, this, &Effects::updateEffects);
@@ -170,6 +175,23 @@ void Effects::setForceTopBorder(bool draw)
 
     m_forceTopBorder = draw;
     updateEnabledBorders();
+}
+
+int Effects::backgroundEarSize() const
+{
+    return m_backgroundEarSize;
+}
+
+void Effects::setBackgroundEarSize(int size)
+{
+    size = qMax(0, size);
+
+    if (m_backgroundEarSize == size) {
+        return;
+    }
+
+    m_backgroundEarSize = size;
+    Q_EMIT backgroundEarSizeChanged();
 }
 
 int Effects::backgroundRadius()
@@ -369,6 +391,33 @@ QRegion Effects::customMask(const QRect &rect)
         QRegion bl = m_cornersMaskRegion.bottomLeft;
         bl.translate(rect.x(), rect.y() + dy);
         result = result.subtracted(bl);
+    }
+
+    if (m_backgroundEarSize > 0) {
+        const bool horizontal = m_view->location() == Plasma::Types::TopEdge || m_view->location() == Plasma::Types::BottomEdge;
+        const bool atStart = m_view->location() == Plasma::Types::TopEdge || m_view->location() == Plasma::Types::LeftEdge;
+        const auto before = horizontal ? KSvg::FrameSvg::LeftBorder : KSvg::FrameSvg::TopBorder;
+        const auto after = horizontal ? KSvg::FrameSvg::RightBorder : KSvg::FrameSvg::BottomBorder;
+
+        for (int i = 0; i < m_backgroundEarSize; ++i) {
+            //! how far the ear reaches at this distance from the screen edge
+            const qreal rest = m_backgroundEarSize - i - 0.5;
+            const int reach = qFloor(m_backgroundEarSize - std::sqrt(m_backgroundEarSize * m_backgroundEarSize - rest * rest));
+
+            if (reach <= 0) {
+                break;
+            }
+
+            const int line = atStart ? i : (horizontal ? rect.height() : rect.width()) - 1 - i;
+
+            if (m_enabledBorders & before) {
+                result += horizontal ? QRect(rect.x() - reach, rect.y() + line, reach, 1) : QRect(rect.x() + line, rect.y() - reach, 1, reach);
+            }
+
+            if (m_enabledBorders & after) {
+                result += horizontal ? QRect(rect.x() + rect.width(), rect.y() + line, reach, 1) : QRect(rect.x() + line, rect.y() + rect.height(), 1, reach);
+            }
+        }
     }
 
     return result;

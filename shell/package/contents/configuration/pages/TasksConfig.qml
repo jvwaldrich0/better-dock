@@ -17,27 +17,31 @@ import org.kde.kirigami 2.20 as Kirigami
 
 PlasmaComponents.Page {
     id: _tasksPage
-    width: content.width + content.Layout.leftMargin * 2
-    height: content.height + Kirigami.Units.smallSpacing * 2
+    width: dialog.pageWidth
+    height: content.height + 24
+    background: null
 
-    property bool disableAllWindowsFunctionality: tasks.configuration.hideAllTasks
+    //! the model hands out the item of the applet, its options are in the applet itself
+    readonly property QtObject tasksApplet: tasks.plasmoid
+
+    property bool disableAllWindowsFunctionality: tasksApplet.configuration.hideAllTasks
 
     readonly property bool isCurrentPage: (dialog.currentPage === _tasksPage)
 
     onIsCurrentPageChanged: {
         if (isCurrentPage && latteView.extendedInterface.latteTasksModel.count>1) {
-            latteView.extendedInterface.appletRequestedVisualIndicator(tasks.id);
+            latteView.extendedInterface.appletRequestedVisualIndicator(tasksApplet.id);
         }
     }
 
     ColumnLayout {
         id: content
 
-        width: (dialog.appliedWidth - Kirigami.Units.smallSpacing * 2) - Layout.leftMargin * 2
+        width: dialog.pageWidth
         spacing: dialog.subGroupSpacing
         anchors.horizontalCenter: parent.horizontalCenter
-        Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-        Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+        Layout.leftMargin: dialog.cardPadding
+        Layout.rightMargin: dialog.cardPadding
 
         //! BEGIN: Badges
         ColumnLayout {
@@ -50,14 +54,14 @@ PlasmaComponents.Page {
             }
 
             LatteComponents.CheckBoxesColumn {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Notifications from tasks")
                     tooltip: i18n("Show unread messages or notifications from tasks")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showInfoBadge"
                 }
 
@@ -65,7 +69,7 @@ PlasmaComponents.Page {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Progress information for tasks")
                     tooltip: i18n("Show a progress animation for tasks e.g. when copying files with Dolphin")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showProgressBadge"
                 }
 
@@ -73,25 +77,25 @@ PlasmaComponents.Page {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Audio playing from tasks")
                     tooltip: i18n("Show audio playing from tasks")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showAudioBadge"
                 }
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Prominent color for notification badge")
-                    enabled: tasks.configuration.showInfoBadge
+                    enabled: tasksApplet.configuration.showInfoBadge
                     tooltip: i18n("Notification badge uses a more prominent background which is usually red")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "infoBadgeProminentColorEnabled"
                 }
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Change volume when scrolling audio badge")
-                    enabled: tasks.configuration.showAudioBadge
+                    enabled: tasksApplet.configuration.showAudioBadge
                     tooltip: i18n("The user is able to mute/unmute with click or change the volume with mouse wheel")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "audioBadgeActionsEnabled"
                 }
             }
@@ -108,14 +112,14 @@ PlasmaComponents.Page {
             }
 
             LatteComponents.CheckBoxesColumn {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Launchers are added only in current tasks applet")
                     tooltip: i18n("Launchers are added only in current tasks applet and not as regular applets or in any other applet")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "isPreferredForDroppedLaunchers"
                 }
 
@@ -125,7 +129,7 @@ PlasmaComponents.Page {
                     text: i18n("Window actions in the context menu")
                     visible: dialog.advancedLevel
                     enabled: !disableAllWindowsFunctionality
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showWindowActions"
                 }
 
@@ -135,7 +139,7 @@ PlasmaComponents.Page {
                     text: i18n("Preview window behaves as popup")
                     visible: dialog.advancedLevel
                     enabled: !disableAllWindowsFunctionality
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "previewWindowAsPopup"
                 }
 
@@ -143,11 +147,11 @@ PlasmaComponents.Page {
                     id: unifyGlobalShortcutsChk
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Based on position shortcuts apply only on current tasks")
-                    // checked: tasks.configuration.isPreferredForPositionShortcuts //! Disabled because it was not updated between multiple Tasks
+                    // checked: tasksApplet.configuration.isPreferredForPositionShortcuts //! Disabled because it was not updated between multiple Tasks
                     tooltip: i18n("Based on position global shortcuts are enabled only for current tasks and not for other applets")
                     visible: dialog.advancedLevel
                     enabled: latteView.isPreferredForShortcuts || (!latteView.layout.preferredForShortcutsTouched && latteView.isHighestPriorityView())
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "isPreferredForPositionShortcuts"
                 }
             }
@@ -164,14 +168,14 @@ PlasmaComponents.Page {
             }
 
             LatteComponents.CheckBoxesColumn {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Show only tasks from the current screen")
                     enabled: !disableAllWindowsFunctionality
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showOnlyCurrentScreen"
                 }
 
@@ -179,7 +183,7 @@ PlasmaComponents.Page {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Show only tasks from the current desktop")
                     enabled: !disableAllWindowsFunctionality
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showOnlyCurrentDesktop"
                 }
 
@@ -187,7 +191,7 @@ PlasmaComponents.Page {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Show only tasks from the current activity")
                     enabled: !disableAllWindowsFunctionality
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showOnlyCurrentActivity"
                 }
 
@@ -196,7 +200,7 @@ PlasmaComponents.Page {
                     text: i18n("Show only tasks from launchers")
                     visible: dialog.advancedLevel
                     enabled: !disableAllWindowsFunctionality
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "showWindowsOnlyFromLaunchers"
                 }
 
@@ -205,7 +209,7 @@ PlasmaComponents.Page {
                     text: i18n("Show only launchers and hide all tasks")
                     tooltip: i18n("Tasks become hidden and only launchers are shown")
                     visible: dialog.advancedLevel
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "hideAllTasks"
                 }
 
@@ -215,7 +219,7 @@ PlasmaComponents.Page {
                     tooltip: i18n("By default group tasks of the same application")
                     visible: dialog.advancedLevel
                     enabled: !disableAllWindowsFunctionality
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "groupTasksByDefault"
                 }
             }
@@ -234,13 +238,13 @@ PlasmaComponents.Page {
             }
 
             LatteComponents.CheckBoxesColumn {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Bounce launchers when triggered")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "animationLauncherBouncing"
                     enabled: !latteView.indicator.info.providesTaskLauncherAnimation
                 }
@@ -248,7 +252,7 @@ PlasmaComponents.Page {
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Bounce tasks that need attention")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "animationWindowInAttention"
                     enabled: !latteView.indicator.info.providesInAttentionAnimation
                 }
@@ -256,14 +260,14 @@ PlasmaComponents.Page {
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Slide in and out single windows")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "animationNewWindowSliding"
                 }
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Grouped tasks bounce their new windows")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "animationWindowAddedInGroup"
                     enabled: !latteView.indicator.info.providesGroupedWindowAddedAnimation
                 }
@@ -271,7 +275,7 @@ PlasmaComponents.Page {
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth
                     text: i18n("Grouped tasks slide out their closed windows")
-                    bindTarget: tasks.configuration
+                    bindTarget: tasksApplet.configuration
                     bindProperty: "animationWindowRemovedFromGroup"
                     enabled: !latteView.indicator.info.providesGroupedWindowRemovedAnimation
                 }
@@ -290,21 +294,21 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 RowLayout {
                     Layout.fillWidth: true
 
-                    spacing: 2
+                    spacing: 6
 
-                    property int group: tasks.configuration.launchersGroup
+                    property int group: tasksApplet.configuration.launchersGroup
 
                     readonly property int buttonsCount: layoutGroupButton.visible ? 3 : 2
                     readonly property int buttonSize: (dialog.optionsWidth - (spacing * (buttonsCount - 1))) / buttonsCount
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         Layout.minimumWidth: parent.buttonSize
                         Layout.maximumWidth: Layout.minimumWidth
                         text: i18nc("unique launchers group","Unique Group")
@@ -316,11 +320,11 @@ PlasmaComponents.Page {
                         readonly property int group: LatteCore.Types.UniqueLaunchers
 
                         onClicked: {
-                            tasks.configuration.launchersGroup = group;
+                            tasksApplet.configuration.launchersGroup = group;
                         }
                     }
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: layoutGroupButton
                         Layout.minimumWidth: parent.buttonSize
                         Layout.maximumWidth: Layout.minimumWidth
@@ -330,16 +334,16 @@ PlasmaComponents.Page {
                         QQC2.ToolTip.text: i18n("Use the current layout set of launchers for this latteView. This group provides launchers <b>synchronization</b> between different views in the <b>same layout</b>")
                         QQC2.ToolTip.visible: hovered
                         //! it is shown only when the user has activated that option manually from the text layout file
-                        visible: tasks.configuration.launchersGroup === group
+                        visible: tasksApplet.configuration.launchersGroup === group
 
                         readonly property int group: LatteCore.Types.LayoutLaunchers
 
                         onClicked: {
-                            tasks.configuration.launchersGroup = group;
+                            tasksApplet.configuration.launchersGroup = group;
                         }
                     }
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         Layout.minimumWidth: parent.buttonSize
                         Layout.maximumWidth: Layout.minimumWidth
                         text: i18nc("global launchers group","Global Group")
@@ -351,7 +355,7 @@ PlasmaComponents.Page {
                         readonly property int group: LatteCore.Types.GlobalLaunchers
 
                         onClicked: {
-                            tasks.configuration.launchersGroup = group;
+                            tasksApplet.configuration.launchersGroup = group;
                         }
                     }
                 }
@@ -366,24 +370,24 @@ PlasmaComponents.Page {
 
             LatteComponents.HeaderSwitch {
                 id: scrollingHeader
-                Layout.minimumWidth: dialog.optionsWidth + 2 *Kirigami.Units.smallSpacing
+                Layout.bottomMargin: 12
+                Layout.minimumWidth: dialog.pageWidth - dialog.cardPadding
                 Layout.maximumWidth: Layout.minimumWidth
                 Layout.minimumHeight: implicitHeight
-                Layout.bottomMargin: Kirigami.Units.smallSpacing
                 enabled: LatteCore.WindowSystem.compositingActive
 
-                checked: tasks.configuration.scrollTasksEnabled
+                checked: tasksApplet.configuration.scrollTasksEnabled
                 text: i18n("Scrolling")
                 tooltip: i18n("Enable tasks scrolling when they overflow and exceed the available space");
 
                 onPressed: {
-                    tasks.configuration.scrollTasksEnabled = !tasks.configuration.scrollTasksEnabled;;
+                    tasksApplet.configuration.scrollTasksEnabled = !tasksApplet.configuration.scrollTasksEnabled;;
                 }
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
                 enabled: scrollingHeader.checked
 
@@ -407,8 +411,8 @@ PlasmaComponents.Page {
                             dialog.panelIsVertical ? i18n("Only vertical scrolling") : i18n("Only horizontal scrolling"),
                             i18n("Horizontal and vertical scrolling")]
 
-                        currentIndex: tasks.configuration.manualScrollTasksType
-                        onCurrentIndexChanged: tasks.configuration.manualScrollTasksType = currentIndex;
+                        currentIndex: tasksApplet.configuration.manualScrollTasksType
+                        onCurrentIndexChanged: tasksApplet.configuration.manualScrollTasksType = currentIndex;
                     }
 
                     PlasmaComponents.Label {
@@ -426,12 +430,12 @@ PlasmaComponents.Page {
                             i18n("Enabled")
                         ]
 
-                        currentIndex: tasks.configuration.autoScrollTasksEnabled
+                        currentIndex: tasksApplet.configuration.autoScrollTasksEnabled
                         onCurrentIndexChanged: {
                             if (currentIndex === 0) {
-                                tasks.configuration.autoScrollTasksEnabled = false;
+                                tasksApplet.configuration.autoScrollTasksEnabled = false;
                             } else {
-                                tasks.configuration.autoScrollTasksEnabled = true;
+                                tasksApplet.configuration.autoScrollTasksEnabled = true;
                             }
                         }
                     }
@@ -451,8 +455,8 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 GridLayout {
@@ -476,7 +480,7 @@ PlasmaComponents.Page {
                             i18n("Preview Windows")]
 
                         currentIndex: {
-                            switch(tasks.configuration.leftClickAction) {
+                            switch(tasksApplet.configuration.leftClickAction) {
                             case LatteTasks.Types.PresentWindows:
                                 return 0;
                             case LatteTasks.Types.CycleThroughTasks:
@@ -491,13 +495,13 @@ PlasmaComponents.Page {
                         onCurrentIndexChanged: {
                             switch(currentIndex) {
                             case 0:
-                                tasks.configuration.leftClickAction = LatteTasks.Types.PresentWindows;
+                                tasksApplet.configuration.leftClickAction = LatteTasks.Types.PresentWindows;
                                 break;
                             case 1:
-                                tasks.configuration.leftClickAction = LatteTasks.Types.CycleThroughTasks;
+                                tasksApplet.configuration.leftClickAction = LatteTasks.Types.CycleThroughTasks;
                                 break;
                             case 2:
-                                tasks.configuration.leftClickAction = LatteTasks.Types.PreviewWindows;
+                                tasksApplet.configuration.leftClickAction = LatteTasks.Types.PreviewWindows;
                                 break;
                             }
                         }
@@ -520,8 +524,8 @@ PlasmaComponents.Page {
                             i18n("Toggle Task Grouping")
                         ]
 
-                        currentIndex: tasks.configuration.middleClickAction
-                        onCurrentIndexChanged: tasks.configuration.middleClickAction = currentIndex
+                        currentIndex: tasksApplet.configuration.middleClickAction
+                        onCurrentIndexChanged: tasksApplet.configuration.middleClickAction = currentIndex
                     }
 
                     PlasmaComponents.Label {
@@ -539,7 +543,7 @@ PlasmaComponents.Page {
                         ]
 
                         currentIndex: {
-                            switch(tasks.configuration.hoverAction) {
+                            switch(tasksApplet.configuration.hoverAction) {
                             case LatteTasks.Types.NoneAction:
                                 return 0;
                             case LatteTasks.Types.PreviewWindows:
@@ -556,16 +560,16 @@ PlasmaComponents.Page {
                         onCurrentIndexChanged: {
                             switch(currentIndex) {
                             case 0:
-                                tasks.configuration.hoverAction = LatteTasks.Types.NoneAction;
+                                tasksApplet.configuration.hoverAction = LatteTasks.Types.NoneAction;
                                 break;
                             case 1:
-                                tasks.configuration.hoverAction = LatteTasks.Types.PreviewWindows;
+                                tasksApplet.configuration.hoverAction = LatteTasks.Types.PreviewWindows;
                                 break;
                             case 2:
-                                tasks.configuration.hoverAction = LatteTasks.Types.HighlightWindows;
+                                tasksApplet.configuration.hoverAction = LatteTasks.Types.HighlightWindows;
                                 break;
                             case 3:
-                                tasks.configuration.hoverAction = LatteTasks.Types.PreviewAndHighlightWindows;
+                                tasksApplet.configuration.hoverAction = LatteTasks.Types.PreviewAndHighlightWindows;
                                 break;
                             }
                         }
@@ -584,8 +588,8 @@ PlasmaComponents.Page {
                             i18n("Cycle And Minimize Tasks")
                         ]
 
-                        currentIndex: tasks.configuration.taskScrollAction
-                        onCurrentIndexChanged: tasks.configuration.taskScrollAction = currentIndex
+                        currentIndex: tasksApplet.configuration.taskScrollAction
+                        onCurrentIndexChanged: tasksApplet.configuration.taskScrollAction = currentIndex
                     }
 
                     RowLayout {
@@ -600,8 +604,8 @@ PlasmaComponents.Page {
                             Layout.fillWidth: true
                             model: ["Shift", "Ctrl", "Alt", "Meta"]
 
-                            currentIndex: tasks.configuration.modifier
-                            onCurrentIndexChanged: tasks.configuration.modifier = currentIndex
+                            currentIndex: tasksApplet.configuration.modifier
+                            onCurrentIndexChanged: tasksApplet.configuration.modifier = currentIndex
                         }
 
                         PlasmaComponents.Label {
@@ -621,8 +625,8 @@ PlasmaComponents.Page {
                             Layout.maximumWidth: parent.maxSize
                             model: [i18n("Left Click"), i18n("Middle Click"), i18n("Right Click")]
 
-                            currentIndex: tasks.configuration.modifierClick
-                            onCurrentIndexChanged: tasks.configuration.modifierClick = currentIndex
+                            currentIndex: tasksApplet.configuration.modifierClick
+                            onCurrentIndexChanged: tasksApplet.configuration.modifierClick = currentIndex
                         }
 
                         PlasmaComponents.Label {
@@ -635,8 +639,8 @@ PlasmaComponents.Page {
                             model: [i18nc("The click action", "None"), i18n("Close Window or Group"),
                                 i18n("New Instance"), i18n("Minimize/Restore Window or Group"),  i18n("Cycle Through Tasks"), i18n("Toggle Task Grouping")]
 
-                            currentIndex: tasks.configuration.modifierClickAction
-                            onCurrentIndexChanged: tasks.configuration.modifierClickAction = currentIndex
+                            currentIndex: tasksApplet.configuration.modifierClickAction
+                            onCurrentIndexChanged: tasksApplet.configuration.modifierClickAction = currentIndex
                         }
                     }
                 }
@@ -662,11 +666,11 @@ PlasmaComponents.Page {
                 text: i18n("Recycling")
             }
 
-            PlasmaComponents.Button {
+            LatteComponents.Button {
                 Layout.minimumWidth: dialog.optionsWidth
                 Layout.maximumWidth: Layout.minimumWidth
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 Layout.topMargin: Kirigami.Units.smallSpacing
 
                 text: i18n("Remove Better Dock Tasks Applet")

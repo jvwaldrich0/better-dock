@@ -1,7 +1,7 @@
 // Coverage spike for the basicitem ParabolicEventsArea. The real component is a
 // Loader sourceComponent inside BasicItem and reads a pile of free identifiers
 // from that enclosing scope (abilityItem, parabolicItem, parabolicEventsAreaLoader,
-// index, hiddenSpacerLeft/Right, restoreAnimation). We reproduce that scope here
+// index, hiddenSpacerLeft/Right). We reproduce that scope here
 // with a wrapper Component that declares those ids and loads the *instrumented*
 // staged copy via a nested Loader, so each function/handler we drive fires a Cov tick.
 import QtQuick
@@ -32,11 +32,9 @@ TestCase {
         id: parabolicAbility
         property var currentParabolicItem: null
         property bool restoreZoomIsBlocked: false
-        property bool directRenderingEnabled: false
         property var factor: parabolicFactor
 
         property var lastSetItem: null
-        property int lastSetIndex: -1
         property var lastEffectArgs: null
         property int lowerSignals: 0
         property int higherSignals: 0
@@ -45,7 +43,6 @@ TestCase {
         signal sglUpdateHigherItemScale(int delegateIndex, var newScales)
 
         function setCurrentParabolicItem(item) { lastSetItem = item; currentParabolicItem = item; }
-        function setCurrentParabolicItemIndex(idx) { lastSetIndex = idx; }
         function applyParabolicEffect(itemIndex, mousePos, len) {
             lastEffectArgs = { index: itemIndex, pos: mousePos, len: len };
             return [1.5, 1.2, 1.0];
@@ -101,6 +98,7 @@ TestCase {
         property bool isParabolicEventBlocked: false
         property bool isUpdatingOnlySpacers: false
         property real zoom: 1
+        function zoomTo(value) { zoom = value; }
     }
 
     QtObject {
@@ -133,11 +131,6 @@ TestCase {
         id: spacerRightMock
         property real nScale: 0
     }
-    QtObject {
-        id: restoreAnimationMock
-        property int stopped: 0
-        function stop() { stopped++; }
-    }
 
     // The wrapper that re-creates the enclosing BasicItem scope. The free
     // identifiers in the staged component resolve against the ids declared here
@@ -154,7 +147,6 @@ TestCase {
             property var parabolicEventsAreaLoader: loaderMock
             property var hiddenSpacerLeft: spacerLeftMock
             property var hiddenSpacerRight: spacerRightMock
-            property var restoreAnimation: restoreAnimationMock
 
             Loader {
                 id: innerLoader
@@ -326,13 +318,12 @@ TestCase {
         compare(parabolicItemMock.zoom, 1, "neighbour-clear higher resets zoom to 1");
     }
 
-    // onParabolicEntered handler: sets last pos, stops restore animation, shows
+    // onParabolicEntered handler: sets last pos, shows
     // tooltip, runs calculateParabolicScales (horizontal -> uses mouseX).
     function test_parabolicEntered_signal() {
         const r = makeArea();
         const area = r.area;
 
-        restoreAnimationMock.stopped = 0;
         thinTooltipAbility.shown = 0;
         parabolicFactor.zoom = 1.6;
         parabolicItemMock.isParabolicEventBlocked = false;
@@ -342,7 +333,6 @@ TestCase {
         area.parabolicEntered(42, 7);
         compare(area.lastMouseX, 42);
         compare(area.lastMouseY, 7);
-        verify(restoreAnimationMock.stopped >= 1, "restoreAnimation.stop called");
         verify(thinTooltipAbility.shown >= 1, "thin tooltip shown");
         compare(area.lastParabolicPos, 42, "horizontal -> lastParabolicPos = mouseX");
         verify(parabolicAbility.lastEffectArgs !== null, "calculateParabolicScales ran");
@@ -359,7 +349,6 @@ TestCase {
         myViewAbility.isReady = true;
         myViewAbility.isShownFully = true;
         parabolicItemMock.zoom = 1;                     // == 1 satisfies the gate
-        parabolicAbility.directRenderingEnabled = false;
         animationsAbility.hoverPixelSensitivity = 1;
         area.lastParabolicPos = 0;
         parabolicFactor.zoom = 1.6;
@@ -381,14 +370,12 @@ TestCase {
         compare(parabolicAbility.lastEffectArgs, null, "not-shown-fully early-returns");
         myViewAbility.isShownFully = true;
 
-        // directRendering branch
-        parabolicAbility.directRenderingEnabled = true;
-        parabolicItemMock.zoom = 1.42;                   // not 1, but directRender path taken
+        // a move is followed also while the item is still growing
+        parabolicItemMock.zoom = 1.42;
         area.lastParabolicPos = 0;
         parabolicAbility.lastEffectArgs = null;
         area.parabolicMove(70, 9);
-        verify(parabolicAbility.lastEffectArgs !== null, "directRendering path recalculated");
-        parabolicAbility.directRenderingEnabled = false;
+        verify(parabolicAbility.lastEffectArgs !== null, "move while growing recalculated");
     }
 
     // onParabolicExited handler: resets pos and hides tooltip.
@@ -405,7 +392,7 @@ TestCase {
     // The Connections onIsParabolicEventBlockedChanged + onIsShownFullyChanged.
     // We make containsMouse true by marking this area the current parabolic item,
     // then flip the watched properties to fire the handlers and assert their
-    // downstream effects (parabolicEntered stops restore + recalcs; parabolicMove
+    // downstream effects (parabolicEntered recalcs; parabolicMove
     // recalcs).
     function test_connections_handlers() {
         const r = makeArea();
@@ -429,12 +416,10 @@ TestCase {
         area.lastParabolicPos = 0;
 
         // onIsParabolicEventBlockedChanged: the false edge with containsMouse
-        // fires parabolicEntered, which stops the restore animation and recalcs.
-        restoreAnimationMock.stopped = 0;
+        // fires parabolicEntered, which recalcs.
         parabolicAbility.lastEffectArgs = null;
         parabolicItemMock.isParabolicEventBlocked = true;
         parabolicItemMock.isParabolicEventBlocked = false;   // handler -> parabolicEntered
-        verify(restoreAnimationMock.stopped >= 1, "blocked->unblocked fired parabolicEntered (stop ran)");
         verify(parabolicAbility.lastEffectArgs !== null, "blocked->unblocked recalculated scales");
 
         // onIsShownFullyChanged: the false->true edge with containsMouse fires
@@ -467,7 +452,6 @@ TestCase {
         verify(ma, "found inner MouseArea");
 
         parabolicAbility.lastSetItem = null;
-        parabolicAbility.lastSetIndex = -1;
         loaderMock.isThinTooltipEnabled = true;
         loaderMock.isParabolicEnabled = true;
         thinTooltipAbility.shown = 0;
@@ -475,7 +459,6 @@ TestCase {
         ma.entered();   // invoke the signal -> onEntered handler
 
         compare(parabolicAbility.lastSetItem, area, "onEntered set current parabolic item");
-        verify(parabolicAbility.lastSetIndex !== -1, "onEntered set current parabolic item index");
         verify(thinTooltipAbility.shown >= 1, "onEntered showed thin tooltip");
     }
 }

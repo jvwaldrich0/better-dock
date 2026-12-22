@@ -10,21 +10,20 @@ import QtQuick.Layouts 1.3
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
 import "." as LatteExtraControls
-import org.kde.kirigami 2.20 as Kirigami
 
 Item {
     id: item
 
     Layout.rightMargin: {
         if (level === 1) {
-            return Qt.application.layoutDirection === Qt.RightToLeft ? 0 : 2 * Kirigami.Units.smallSpacing
+            return Qt.application.layoutDirection === Qt.RightToLeft ? 0 : 14
         }
 
         return 0;
     }
     Layout.leftMargin: {
         if (level === 1) {
-            return Qt.application.layoutDirection === Qt.RightToLeft ? 2 * Kirigami.Units.smallSpacing : 0
+            return Qt.application.layoutDirection === Qt.RightToLeft ? 14 : 0
         }
 
         return 0;
@@ -51,6 +50,11 @@ Item {
 
     signal pressed();
 
+    SectionCard {
+        header: item
+        visible: item.level === 1
+    }
+
     Item {
         id: row
         width: parent.width
@@ -59,8 +63,7 @@ Item {
 
         RowLayout {
             id: textElement
-            anchors.left: level !== 2 ? parent.left : undefined
-            anchors.horizontalCenter: level === 2 ? parent.horizontalCenter : undefined
+            anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
 
             LatteExtraControls.Header {
@@ -68,6 +71,8 @@ Item {
                 text: item.text
                 enabled: item.checked && item.enabled
                 visible: level === 1
+                hasCard: false
+                Layout.bottomMargin: 0
             }
 
             LatteExtraControls.SubHeader {

@@ -18,7 +18,7 @@ AbilityHost.MyView {
     readonly property int itemShadowOpacity: (Plasmoid.configuration.shadowOpacity/100) * 255
     readonly property int itemShadowMaxSize: itemShadow.isEnabled ? (0.5*metrics.maxIconSize) * (Plasmoid.configuration.shadowSize/100) : 0
 
-    readonly property real backgroundStoredOpacity: background.themeExtendedBackground && Plasmoid.configuration.panelTransparency === -1 ?
+    readonly property real backgroundStoredOpacity: background.isStyled && Plasmoid.configuration.panelTransparency === -1 ? 1 : background.themeExtendedBackground && Plasmoid.configuration.panelTransparency === -1 ?
                                                       background.themeExtendedBackground.maxOpacity : Plasmoid.configuration.panelTransparency / 100
 
     readonly property string itemShadowCurrentColor: {

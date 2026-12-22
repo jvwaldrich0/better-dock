@@ -58,7 +58,7 @@ Item{
 
     Behavior on nHiddenSize {
         id: animatedBehavior
-        enabled: abilityItem.isHiddenSpacerAnimated || restoreAnimation.running
+        enabled: abilityItem.isHiddenSpacerAnimated
         NumberAnimation{ duration: 3 * abilityItem.animationTime }
     }
 

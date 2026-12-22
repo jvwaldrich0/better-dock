@@ -43,6 +43,7 @@ class Effects: public QObject
     Q_PROPERTY(bool backgroundAllCorners READ backgroundAllCorners WRITE setBackgroundAllCorners NOTIFY backgroundAllCornersChanged)
     Q_PROPERTY(bool backgroundRadiusEnabled READ backgroundRadiusEnabled WRITE setBackgroundRadiusEnabled NOTIFY backgroundRadiusEnabledChanged)
     Q_PROPERTY(int backgroundRadius READ backgroundRadius WRITE setBackgroundRadius NOTIFY backgroundRadiusChanged)
+    Q_PROPERTY(int backgroundEarSize READ backgroundEarSize WRITE setBackgroundEarSize NOTIFY backgroundEarSizeChanged)
     Q_PROPERTY(float backgroundOpacity READ backgroundOpacity WRITE setBackgroundOpacity NOTIFY backgroundOpacityChanged)
 
     Q_PROPERTY(int popUpMargin READ popUpMargin NOTIFY popUpMarginChanged)
@@ -80,6 +81,10 @@ public:
 
     int innerShadow() const;
     void setInnerShadow(int shadow);
+
+    //! size of the curves that join a notch to the screen edge, outside of the background rect
+    int backgroundEarSize() const;
+    void setBackgroundEarSize(int size);
 
     int backgroundRadius();
     void setBackgroundRadius(const int &radius);
@@ -119,6 +124,7 @@ Q_SIGNALS:
     void appletsLayoutGeometryChanged();
     void backgroundAllCornersChanged();
     void backgroundCornersMaskChanged();
+    void backgroundEarSizeChanged();
     void backgroundOpacityChanged();
     void backgroundRadiusEnabledChanged();
     void backgroundRadiusChanged();
@@ -162,6 +168,7 @@ private:
     int m_innerShadow{0};
 
     int m_backgroundRadius{-1};
+    int m_backgroundEarSize{0};
     float m_backgroundOpacity{1.0};
 
     qreal m_backEffectContrast{1};

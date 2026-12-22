@@ -27,7 +27,19 @@ PlasmaComponents.TextField {
             text = ""
     }
 
-    font.italic: true
+    color: Look.text
+    placeholderTextColor: Look.subtleText
+    implicitHeight: 30
+    leftPadding: 10
+    opacity: enabled ? 1 : 0.4
+
+    background: Rectangle {
+        radius: Look.buttonRadius
+        color: Look.button
+        border.width: textField.activeFocus ? 2 : 0
+        border.color: Look.accent
+    }
+
     inputMethodHints: Qt.ImhDigitsOnly
     placeholderText: i18n("none")
     horizontalAlignment: Text.AlignLeft
@@ -38,7 +50,7 @@ PlasmaComponents.TextField {
     property int step: 100
     property int minValue: 0
     property int maxValue: 3000
-    property color textColor: Kirigami.Theme.textColor
+    property color textColor: Look.text
 
     function increment() {
         var val = text === "" ? minValue : parseInt(text)
@@ -65,11 +77,11 @@ PlasmaComponents.TextField {
             Layout.alignment: Qt.AlignVCenter
             color: textField.textColor
             text: i18n("ms.")
-            font.italic: true
             opacity: value === 0 ? 0 : 0.6
         }
-        PlasmaComponents.Button {
+        Button {
             id: downButton
+            isGhost: true
 
             Layout.fillHeight: true
             Layout.preferredWidth: height
@@ -80,8 +92,9 @@ PlasmaComponents.TextField {
             text: "-"
             onClicked: decrement()
         }
-        PlasmaComponents.Button {
+        Button {
             id: upButton
+            isGhost: true
 
             Layout.fillHeight: true
             Layout.preferredWidth: height

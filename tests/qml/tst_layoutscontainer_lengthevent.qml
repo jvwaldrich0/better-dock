@@ -72,7 +72,7 @@ TestCase {
 
     property Item parabolic: Item {
         property bool isEnabled: false
-        property bool directRenderingEnabled: false
+        property real followRate: 0
         property int spread: 0
         property QtObject factor: QtObject {
             property real zoom: 1.0

@@ -2517,14 +2517,14 @@ void SourceGuardTest::parabolicRelaysDropTheirUnreadScales()
 void SourceGuardTest::stackViewSlidesShareOneTransition()
 {
     // The settings dialog and the indicator sub-options run the same page slide. Written
-    // inline it was eight copies of `duration: 350` across two files, so retuning the slide
+    // inline it was eight copies of the same duration across two files, so retuning the slide
     // meant finding all eight; miss one and the two halves of a swap disagree.
     const QString componentRel = QStringLiteral("shell/package/contents/controls/SlidingReplaceTransition.qml");
     const QString component = withoutComments(readRepoFile(componentRel));
     QVERIFY2(!component.isEmpty(), qPrintable(QStringLiteral("%1 unreadable").arg(componentRel)));
-    QCOMPARE(component.count(QStringLiteral("350")), 1);
+    QCOMPARE(component.count(QStringLiteral("260")), 1);
 
-    const QRegularExpression duration(QStringLiteral("duration\\s*:\\s*350"));
+    const QRegularExpression duration(QStringLiteral("duration\\s*:\\s*260"));
     const QRegularExpression inlineReplace(QStringLiteral("replace(Enter|Exit)\\s*:\\s*Transition\\b"));
 
     QStringList strays;
@@ -2539,7 +2539,7 @@ void SourceGuardTest::stackViewSlidesShareOneTransition()
 
         const QString src = withoutComments(readFile(abs));
         if (src.contains(duration)) {
-            strays << QStringLiteral("%1  writes a raw 350ms animation; the page slide's duration belongs to the shared component").arg(rel);
+            strays << QStringLiteral("%1  writes a raw 260ms animation; the page slide's duration belongs to the shared component").arg(rel);
         }
         if (src.contains(inlineReplace)) {
             strays << QStringLiteral("%1  declares a replace transition inline").arg(rel);
@@ -2726,17 +2726,6 @@ void SourceGuardTest::comboBoxDropsItsDeadMobileTextMachinery()
         QVERIFY2(!raw.contains(name), qPrintable(QStringLiteral("ComboBox.qml still carries the dead %1").arg(name)));
     }
 
-    // The trap: TextFieldFocus reads exactly as dead as the rest -- it is only ever visible when
-    // `editable` is set, which nothing does -- but the background's opacity binding reads its id, so
-    // removing it turns that binding into a ReferenceError and the transparent button stops hiding.
-    const QString live = stripped(withoutComments(raw));
-    QVERIFY2(live.contains(QStringLiteral("Private.TextFieldFocus{id:textFieldPrivate")),
-             "ComboBox.qml must keep Private.TextFieldFocus: its id is read by the background opacity binding");
-    QVERIFY2(live.contains(QStringLiteral("textFieldPrivate.state!==\"hover\"")),
-             "the background opacity binding must still read textFieldPrivate.state");
-    QVERIFY2(live.contains(QStringLiteral("Private.ButtonShadow{")),
-             "ComboBox.qml must keep the live Private.ButtonShadow");
-
     // ItemDelegate's only tie to private/ was a commented-out background line. The import has to go
     // with it, or the file keeps importing a directory it no longer takes anything from.
     const QString delegate = readRepoFile(QStringLiteral("declarativeimports/components/ItemDelegate.qml"));
@@ -2745,10 +2734,6 @@ void SourceGuardTest::comboBoxDropsItsDeadMobileTextMachinery()
              "ItemDelegate.qml still names the deleted DefaultListItemBackground");
     QVERIFY2(!delegate.contains(QStringLiteral("import \"private\"")),
              "ItemDelegate.qml imports private/ but instantiates nothing from it");
-
-    // Slider is the other live consumer of private/, and the reason the directory has to survive.
-    QVERIFY2(withoutComments(readRepoFile(QStringLiteral("declarativeimports/components/Slider.qml"))).contains(QStringLiteral("Private.RoundShadow")),
-             "Slider.qml must keep the live Private.RoundShadow");
 }
 
 void SourceGuardTest::plasmaScreenPoolHasOneOwner()
@@ -3012,7 +2997,6 @@ void SourceGuardTest::unreadAbilityMembersAndHostApiAreGone()
         {"containment/package/contents/ui/abilities/Metrics.qml", "mask.thickness.zoomed:", "read by plasmoid main.qml, and it sits between two deleted bindings"},
         {"containment/package/contents/ui/abilities/Metrics.qml", "mask.thickness.maxZoomedForItemsWithoutScreenEdge:", "feeds maxZoomedForItems, which the plasmoid clips against"},
         {"containment/package/contents/ui/abilities/privates/MetricsPrivate.qml", "readonlypropertyrealmaxMarginsFactor:", "still read by the zoomed and maxZoomedForItemsWithoutScreenEdge bindings"},
-        {"declarativeimports/abilities/host/ParabolicEffect.qml", "readonlypropertybooldirectRenderingEnabled:", "ten live readers across the containment, items and client layers"},
         {"declarativeimports/abilities/definition/metrics/mask/Thickness.qml", "propertyintzoomed:", "live, and spelled like the deleted maxZoomed"},
         {"declarativeimports/abilities/definition/metrics/mask/Thickness.qml", "propertyintmaxZoomedForItems:", "live, and spelled like the deleted maxMediumForItems"},
         {"declarativeimports/components/IndicatorItem.qml", "level.indicator", "the branch that actually resolves an indicator"},
@@ -3205,7 +3189,7 @@ void SourceGuardTest::checkBoxBindPropertiesResolveToABoolConfigKey()
     };
 
     static const Page pages[] = {
-        {"shell/package/contents/configuration/pages/TasksConfig.qml", "tasks.configuration", "plasmoid/package/contents/config/main.xml"},
+        {"shell/package/contents/configuration/pages/TasksConfig.qml", "tasksApplet.configuration", "plasmoid/package/contents/config/main.xml"},
         {"shell/package/contents/configuration/pages/BehaviorConfig.qml", "plasmoid.configuration", "containment/package/contents/config/main.xml"},
         {"shell/package/contents/configuration/pages/AppearanceConfig.qml", "plasmoid.configuration", "containment/package/contents/config/main.xml"},
         {"indicators/default/package/config/config.qml", "root.indicatorConfig", "indicators/default/package/config/main.xml"},

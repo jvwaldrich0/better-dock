@@ -39,6 +39,8 @@ RowLayout {
 
     PlasmaComponents.Label {
         text: row.label
+        elide: Text.ElideRight
+        Layout.preferredWidth: 0.27 * row.width
         horizontalAlignment: Text.AlignLeft
     }
 

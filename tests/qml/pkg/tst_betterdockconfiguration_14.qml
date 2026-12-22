@@ -332,23 +332,6 @@ TestCase {
         compare(dialog.userScaleHeight, 0.4);
     }
 
-    // The luminance arithmetic moved to the LatteCore.Tools singleton. What still
-    // matters here is that the Advanced label reaches it and derives its basic-mode
-    // opacity from the resulting brightness.
-    function test_advancedLabelBrightnessComesFromTheSingleton() {
-        const loader = make();
-        const all = collectAll(loader);
-        const lbl = findOne(all, function (o) {
-            return o.hasOwnProperty("textColorBrightness") && o.hasOwnProperty("basicOpacity");
-        });
-        verify(lbl, "advanced label not found");
-
-        fuzzyCompare(lbl.textColorBrightness,
-                     LatteCore.Tools.colorBrightness(Kirigami.Theme.textColor), 0.001);
-        verify(lbl.textColorBrightness >= 0 && lbl.textColorBrightness <= 255);
-        compare(lbl.basicOpacity, lbl.textColorBrightness > 127 ? 0.7 : 0.3);
-    }
-
     // pinButton.Component.onCompleted seeds the toggle from the saved sticker
     // state and pushes it back through viewConfig.setSticker(). Constructing with
     // the sticker on should leave the button checked and record the setSticker call.
@@ -359,7 +342,7 @@ TestCase {
         const loader = make();
         const all = collectAll(loader);
         const pin = findOne(all, function (o) {
-            return o.checkable === true && o.hasOwnProperty("inStartup");
+            return o.checkable === true && o.icon !== undefined && o.icon.name === "window-pin";
         });
         verify(pin, "pinButton not found");
 
@@ -390,7 +373,7 @@ TestCase {
                 continue;
             if (!o.hasOwnProperty("text") || o.text !== "")
                 continue;
-            if (o.hasOwnProperty("inStartup"))   // that's the pin button
+            if (o.icon !== undefined && o.icon.name === "window-pin")   // that's the pin button
                 continue;
             const was = universalSettings.inAdvancedModeForEditSettings;
             o.checked = !o.checked;
@@ -411,7 +394,7 @@ TestCase {
         const loader = make();
         const all = collectAll(loader);
         const pin = findOne(all, function (o) {
-            return o.checkable === true && o.hasOwnProperty("inStartup");
+            return o.checkable === true && o.icon !== undefined && o.icon.name === "window-pin";
         });
         verify(pin, "pinButton not found");
 

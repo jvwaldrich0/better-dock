@@ -53,6 +53,7 @@ TestCase {
         property bool plasmaBackgroundForPopups: false
         property bool floatingInternalGapIsForced: false
         property int backgroundRadius: 7
+        property int backgroundStyle: 2
         property int backgroundShadowSize: 7
     }
     QtObject { id: plasmoid; property var configuration: configuration }
@@ -77,6 +78,7 @@ TestCase {
         configuration.plasmaBackgroundForPopups = false;
         configuration.floatingInternalGapIsForced = false;
         configuration.backgroundRadius = 7;
+        configuration.backgroundStyle = 2;
         configuration.backgroundShadowSize = 7;
     }
 
@@ -119,6 +121,7 @@ TestCase {
         compare(visibilityObj.mode, LatteCore.Types.AlwaysVisible);
         compare(configuration.alignment, LatteCore.Types.Justify);
         compare(configuration.useThemePanel, true);
+        compare(configuration.backgroundStyle, 0, "a panel uses the background of the theme");
         compare(configuration.panelSize, 100);
         compare(configuration.panelShadows, true);
         compare(configuration.appletShadowsEnabled, false);

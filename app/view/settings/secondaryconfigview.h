@@ -79,9 +79,6 @@ private:
     QRect m_geometryWhenVisible;
 
     QPointer<PrimaryConfigView> m_parent;
-
-    //only for the mask on disabled compositing, not to actually paint
-    KSvg::FrameSvg *m_background{nullptr};
 };
 
 }

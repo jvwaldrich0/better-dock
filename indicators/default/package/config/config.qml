@@ -34,14 +34,14 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        spacing: 2
+        spacing: 6
 
         property int indicatorType: indicator.configuration.activeStyle
 
         readonly property int buttonsCount: 2
         readonly property int buttonSize: (dialog.optionsWidth - (spacing * (buttonsCount - 1))) / buttonsCount
 
-        PlasmaComponents.Button {
+        LatteComponents.Button {
             Layout.minimumWidth: parent.buttonSize
             Layout.maximumWidth: Layout.minimumWidth
             text: i18nc("line indicator","Line")
@@ -57,7 +57,7 @@ ColumnLayout {
             }
         }
 
-        PlasmaComponents.Button {
+        LatteComponents.Button {
             Layout.minimumWidth: parent.buttonSize
             Layout.maximumWidth: Layout.minimumWidth
             text: i18nc("dots indicator", "Dots")
@@ -136,7 +136,7 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        spacing: 2
+        spacing: 6
         enabled: indicator.configuration.glowEnabled
 
         property int option: indicator.configuration.glowApplyTo
@@ -144,7 +144,7 @@ ColumnLayout {
         readonly property int buttonsCount: 2
         readonly property int buttonSize: (dialog.optionsWidth - (spacing * (buttonsCount - 1))) / buttonsCount
 
-        PlasmaComponents.Button {
+        LatteComponents.Button {
             Layout.minimumWidth: parent.buttonSize
             Layout.maximumWidth: Layout.minimumWidth
             text: i18nc("glow only to active task/applet indicators","On Active")
@@ -160,7 +160,7 @@ ColumnLayout {
             }
         }
 
-        PlasmaComponents.Button {
+        LatteComponents.Button {
             Layout.minimumWidth: parent.buttonSize
             Layout.maximumWidth: Layout.minimumWidth
             text: i18nc("glow to all task/applet indicators","All")
@@ -179,7 +179,7 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        spacing: 2
+        spacing: 6
 
         enabled: indicator.configuration.glowEnabled
 

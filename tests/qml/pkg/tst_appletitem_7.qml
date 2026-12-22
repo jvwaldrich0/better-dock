@@ -242,31 +242,25 @@ TestCase {
     }
 
     // sltClearZoom: communicator.parabolicEffectIsSupported is false by default,
-    // so the else branch calls restoreAnimation.start(). The restore animation
-    // tweens wrapper.zoomScale back to 1, so it only "runs" when zoomScale is
-    // off 1 — bump it first, then assert the animation is running.
+    // so the else branch sends the wrapper's zoom back to 1.
     function test_sltClearZoom_restores() {
         const a = make();
         const w = findWrapper(a);
         verify(w, "could not find ItemWrapper");
         w.zoomScale = 1.6;
-        verify(!a.restoreAnimation.running);
         a.sltClearZoom();
-        verify(a.restoreAnimation.running, "restore animation should be started");
-        a.restoreAnimation.stop();
+        tryCompare(w, "zoomScale", 1, 3000);
     }
 
     // The parabolic.sglClearZoom signal is connected to sltClearZoom in
-    // onCompleted; emitting it must also start the restore animation.
+    // onCompleted; emitting it must also send the zoom back.
     function test_sglClearZoom_connected() {
         const a = make();
         const w = findWrapper(a);
         verify(w, "could not find ItemWrapper");
         w.zoomScale = 1.6;
-        verify(!a.restoreAnimation.running);
         parabolicMock.sglClearZoom();
-        verify(a.restoreAnimation.running, "sglClearZoom should drive sltClearZoom");
-        a.restoreAnimation.stop();
+        tryCompare(w, "zoomScale", 1, 3000);
     }
 
     // updateParabolicEffectIsSupported() starts parabolicEffectIsSupportedTimer.

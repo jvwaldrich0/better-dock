@@ -44,7 +44,6 @@ TestCase {
 
     // ---- the taskItem the animation drives ----
     property int _invkClearZoomCalls: 0
-    property int _directRenderingCalls: 0
     property int _addThicknessEvents: 0
     property int _removeThicknessEvents: 0
     property int _animationStartedCalls: 0
@@ -90,7 +89,6 @@ TestCase {
             }
             property QtObject parabolic: QtObject {
                 function invkClearZoom() { root._invkClearZoomCalls++; }
-                function setDirectRenderingEnabled(v) { root._directRenderingCalls++; }
             }
             property QtObject indicators: QtObject {
                 property QtObject info: QtObject {
@@ -120,7 +118,6 @@ TestCase {
         root._removeWaitingCalls = 0;
         root._lastRemoveWaitingUrl = "";
         root._invkClearZoomCalls = 0;
-        root._directRenderingCalls = 0;
         root._addThicknessEvents = 0;
         root._removeThicknessEvents = 0;
         root._animationStartedCalls = 0;
@@ -148,7 +145,6 @@ TestCase {
         compare(taskItem.inBouncingAnimation, true);
         compare(root._invkClearZoomCalls, 1);
         compare(root._addThicknessEvents, 1);
-        compare(root._directRenderingCalls, 1);
         compare(root._lastBlockingArg, true);
         obj.init();
         compare(root.noTasksInAnimation, 1);
@@ -215,7 +211,6 @@ TestCase {
         compare(root._removeThicknessEvents, 1);
         compare(root._lastBlockingArg, false);
         compare(root._animationEndedCalls, 1);
-        compare(root._directRenderingCalls, 2);    // init + stop handler
     }
 
     // A vertical task bounces on iconAnimatedOffsetX; the stop handler resets

@@ -327,7 +327,6 @@ PlasmoidItem {
             //! triggered together.
             if (containsMouse) {
                 hidePreviewWinTimer.stop();
-                appletAbilities.parabolic.setDirectRenderingEnabled(false);
             } else {
                 hide(7.3);
             }

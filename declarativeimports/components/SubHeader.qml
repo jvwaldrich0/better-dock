@@ -13,8 +13,13 @@ PlasmaComponents.Label {
     Layout.fillWidth: true
     Layout.topMargin: isFirstSubCategory ? 0 : Kirigami.Units.smallSpacing * 2
     Layout.bottomMargin: Kirigami.Units.smallSpacing
-    horizontalAlignment: Text.AlignHCenter
-    opacity: 0.4
+    Layout.leftMargin: 0
+    horizontalAlignment: Text.AlignLeft
+
+    color: Look.subtleText
+    opacity: enabled ? 1 : 0.5
+    font.weight: Font.DemiBold
+    font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.9
 
     property bool isFirstSubCategory: false
 }

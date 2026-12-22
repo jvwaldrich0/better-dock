@@ -18,8 +18,9 @@ import org.kde.kirigami 2.20 as Kirigami
 
 PlasmaComponents.Page {
     id: page
-    width: content.width + content.Layout.leftMargin * 2
-    height: content.height + Kirigami.Units.smallSpacing
+    width: dialog.pageWidth
+    height: content.height + 24
+    background: null
 
     TextMetrics {
         id: defaultFontMetrics
@@ -30,8 +31,8 @@ PlasmaComponents.Page {
     ColumnLayout {
         id: content
         anchors.horizontalCenter: parent.horizontalCenter
-        Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-        width: (dialog.appliedWidth - Kirigami.Units.smallSpacing * 2) - Layout.leftMargin * 2
+        Layout.leftMargin: dialog.cardPadding
+        width: dialog.pageWidth
         spacing: dialog.subGroupSpacing
 
         //! BEGIN: Shadows
@@ -43,9 +44,9 @@ PlasmaComponents.Page {
 
             LatteComponents.HeaderSwitch {
                 id: showAppletShadow
+                Layout.bottomMargin: 12
                 Layout.fillWidth: true
                 Layout.minimumHeight: implicitHeight
-                Layout.topMargin: Kirigami.Units.smallSpacing
 
                 checked: plasmoid.configuration.appletShadowsEnabled
                 text: i18n("Shadows")
@@ -55,8 +56,8 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 RowLayout{
@@ -66,6 +67,8 @@ PlasmaComponents.Page {
                         enabled: showAppletShadow.checked
                         text: i18n("Size")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -101,8 +104,8 @@ PlasmaComponents.Page {
                         enabled: showAppletShadow.checked
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", shadowSizeSlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
 
@@ -114,6 +117,8 @@ PlasmaComponents.Page {
                         enabled: showAppletShadow.checked
                         text: i18n("Opacity")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -149,8 +154,8 @@ PlasmaComponents.Page {
                         enabled: showAppletShadow.checked
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", shadowOpacitySlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
 
@@ -158,7 +163,7 @@ PlasmaComponents.Page {
                     id: shadowColorRow
                     Layout.fillWidth: true
                     Layout.topMargin: Kirigami.Units.smallSpacing
-                    spacing: 2
+                    spacing: 6
                     enabled: showAppletShadow.checked
 
                     readonly property string defaultShadow: "080808"
@@ -168,7 +173,7 @@ PlasmaComponents.Page {
                         return strC.indexOf("#") === 0 ? strC.substr(1) : strC;
                     }
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: defaultShadowBtn
                         Layout.fillWidth: true
 
@@ -185,7 +190,7 @@ PlasmaComponents.Page {
                         }
                     }
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: themeShadowBtn
                         Layout.fillWidth: true
 
@@ -203,7 +208,7 @@ PlasmaComponents.Page {
                     }
 
                     //overlayed button
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: userShadowBtn
                         Layout.fillWidth: true
                         Layout.minimumWidth: shadowOpacityLbl.width
@@ -225,12 +230,14 @@ PlasmaComponents.Page {
                             anchors.fill: parent
                             anchors.margins: 1.5*Kirigami.Units.smallSpacing
 
+                            radius: 4
                             color: "#" + plasmoid.configuration.shadowColor;
 
                             opacity: shadowColorRow.enabled ? 1 : 0.6
 
                             Rectangle{
                                 anchors.fill: parent
+                                radius: 4
                                 color: "transparent"
                                 border.width: 1
                                 border.color: Kirigami.Theme.textColor
@@ -288,9 +295,9 @@ PlasmaComponents.Page {
 
             LatteComponents.HeaderSwitch {
                 id: animationsHeader
+                Layout.bottomMargin: 12
                 Layout.fillWidth: true
                 Layout.minimumHeight: implicitHeight
-                Layout.topMargin: Kirigami.Units.smallSpacing
 
                 checked: plasmoid.configuration.animationsEnabled
                 text: i18n("Animations")
@@ -302,8 +309,8 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
                 enabled: plasmoid.configuration.animationsEnabled
 
@@ -313,11 +320,11 @@ PlasmaComponents.Page {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 2
+                        spacing: 6
 
                         property int duration: plasmoid.configuration.durationTime
 
-                        PlasmaComponents.Button {
+                        LatteComponents.Button {
                             Layout.fillWidth: true
                             text: i18n("x1")
                             checked: parent.duration === duration
@@ -329,7 +336,7 @@ PlasmaComponents.Page {
                                 plasmoid.configuration.durationTime = duration;
                             }
                         }
-                        PlasmaComponents.Button {
+                        LatteComponents.Button {
                             Layout.fillWidth: true
                             text: i18n("x2")
                             checked: parent.duration === duration
@@ -341,7 +348,7 @@ PlasmaComponents.Page {
                                 plasmoid.configuration.durationTime = duration;
                             }
                         }
-                        PlasmaComponents.Button {
+                        LatteComponents.Button {
                             Layout.fillWidth: true
                             text: i18n("x3")
                             checked: parent.duration === duration
@@ -365,6 +372,7 @@ PlasmaComponents.Page {
 
             LatteComponents.HeaderSwitch {
                 id: indicatorsSwitch
+                Layout.bottomMargin: 12
                 Layout.fillWidth: true
                 Layout.minimumHeight: implicitHeight
 
@@ -378,8 +386,8 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: Kirigami.Units.smallSpacing
                 enabled: indicatorsSwitch.checked
 
@@ -391,13 +399,13 @@ PlasmaComponents.Page {
                     Layout.fillWidth: true
                     Layout.minimumHeight: tabBar.height
 
-                    PlasmaComponents.TabBar {
+                    LatteComponents.TabBar {
                         id: tabBar
                         width: parent.width
 
                         property string type: latteView.indicator.type
 
-                        PlasmaComponents.TabButton {
+                        LatteComponents.TabButton {
                             id: latteBtn
                             text: i18nc("latte indicator style", "Better Dock")
                             readonly property string type: "lu.waldrich.betterdock.default"
@@ -408,7 +416,7 @@ PlasmaComponents.Page {
                                 }
                             }
                         }
-                        PlasmaComponents.TabButton {
+                        LatteComponents.TabButton {
                             id: plasmaBtn
                             text: i18nc("plasma indicator style", "Plasma")
                             readonly property string type: "lu.waldrich.betterdock.plasma"
@@ -420,7 +428,7 @@ PlasmaComponents.Page {
                             }
                         }
 
-                        PlasmaComponents.TabButton {
+                        LatteComponents.TabButton {
                             id: customBtn
 
                             onCheckedChanged: {
@@ -468,15 +476,6 @@ PlasmaComponents.Page {
                         }
                     }
 
-                    Rectangle {
-                        anchors.bottom: tabBar.bottom
-                        anchors.left: tabBar.left
-                        anchors.leftMargin: 2
-                        width: tabBar.width - 2*2
-                        height: 2
-                        color: Kirigami.Theme.textColor
-                        opacity: 0.25
-                    }
                 }
 
                 //! BEGIN: Indicator specific sub-options

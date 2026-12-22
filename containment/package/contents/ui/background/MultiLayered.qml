@@ -15,6 +15,7 @@ import org.kde.ksvg 1.0 as KSvg
 import org.kde.kquickcontrolsaddons 2.0
 
 import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 import "../colorizer" as Colorizer
 
@@ -39,10 +40,11 @@ BackgroundProperties{
     hasTopBorder: hasAllBorders || ((solidBackground.enabledBorders & KSvg.FrameSvg.TopBorder) > 0)
     hasBottomBorder: hasAllBorders || ((solidBackground.enabledBorders & KSvg.FrameSvg.BottomBorder) > 0)
 
-    shadows.left: hasLeftBorder && root.behaveAsDockWithMask ? (customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.left) : 0
-    shadows.right: hasRightBorder && root.behaveAsDockWithMask ? (customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.right) : 0
-    shadows.top: hasTopBorder && root.behaveAsDockWithMask ? (customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.top) : 0
-    shadows.bottom: hasBottomBorder && root.behaveAsDockWithMask ? (customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.bottom) : 0
+    //! the ears of the Notch are drawn past the ends of the background, in the room of the shadows
+    shadows.left: hasLeftBorder && root.behaveAsDockWithMask ? Math.max(root.isHorizontal ? earSize : 0, customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.left) : 0
+    shadows.right: hasRightBorder && root.behaveAsDockWithMask ? Math.max(root.isHorizontal ? earSize : 0, customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.right) : 0
+    shadows.top: hasTopBorder && root.behaveAsDockWithMask ? Math.max(root.isVertical ? earSize : 0, customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.top) : 0
+    shadows.bottom: hasBottomBorder && root.behaveAsDockWithMask ? Math.max(root.isVertical ? earSize : 0, customShadowIsEnabled ? customShadow : shadowsSvgItem.margins.bottom) : 0
 
     shadows.fixedLeft: (customDefShadowIsEnabled || customUserShadowIsEnabled) ? customShadow : shadowsSvgItem.fixedMargins.left
     shadows.fixedRight: (customDefShadowIsEnabled || customUserShadowIsEnabled) ? customShadow : shadowsSvgItem.fixedMargins.right
@@ -198,6 +200,16 @@ BackgroundProperties{
     //! Metrics related
     readonly property bool isGreaterThanItemThickness: root.useThemePanel && (totals.visualThickness >= (metrics.iconSize + metrics.margin.tailThickness))
 
+    //! Notch and Island, the backgrounds that match Dynamic Island
+    readonly property bool isNotch: root.backgroundStyle === 1
+    readonly property bool isIsland: root.backgroundStyle === 2
+    //! not from the two above: going from one to the other, both would be false for a moment
+    readonly property bool isStyled: root.backgroundStyle > 0
+    readonly property color styleColor: isStyled ? Plasmoid.configuration.backgroundStyleColor : "transparent"
+    readonly property int earSize: isNotch && root.behaveAsDockWithMask ? Math.max(0, Plasmoid.configuration.notchEarSize) : 0
+    //! percentages of the thickness, the same proportions Dynamic Island has
+    readonly property int styleRadius: isIsland ? 50 : 38
+
     //! CustomShadowedRectangle  properties
     readonly property bool customShadowedRectangleIsEnabled: customRadiusIsEnabled || (customDefShadowIsEnabled || customUserShadowIsEnabled)
 
@@ -209,11 +221,16 @@ BackgroundProperties{
     readonly property bool customDefShadowIsEnabled: customShadowIsSupported && !customUserShadowIsEnabled && customRadiusIsEnabled
     readonly property bool customUserShadowIsEnabled: customShadowIsSupported && Plasmoid.configuration.backgroundShadowSize >= 0
 
-    readonly property bool customRadiusIsEnabled: Plasmoid.configuration.backgroundRadius >= 0
+    readonly property bool customRadiusIsEnabled: isStyled || Plasmoid.configuration.backgroundRadius >= 0
 
     readonly property int customRadius: {
         if (customDefShadowIsEnabled && !customRadiusIsEnabled && themeExtendedBackground) {
             return themeExtendedBackground.roundness;
+        }
+
+        if (isStyled) {
+            var percentage = Plasmoid.configuration.backgroundRadius >= 0 ? Math.min(50, Plasmoid.configuration.backgroundRadius) : styleRadius;
+            return percentage/100 * (root.isHorizontal ? solidBackground.height : solidBackground.width);
         }
 
         return Plasmoid.formFactor === PlasmaCore.Types.Horizontal ?
@@ -513,7 +530,8 @@ BackgroundProperties{
             return 0;
         }
 
-        backgroundColor: colorizerManager.backgroundColor
+        //! the Notch and the Island are drawn from the layer above, this one only gives them the shadow
+        backgroundColor: barLine.isStyled ? "transparent" : colorizerManager.backgroundColor
         shadowColor: customShadowColor
         shadowSize: customShadowIsEnabled ? customShadow : 0
 
@@ -548,7 +566,7 @@ BackgroundProperties{
         }
 
         Behavior on backgroundColor{
-            enabled: LatteCore.WindowSystem.compositingActive
+            enabled: LatteCore.WindowSystem.compositingActive && !barLine.isStyled
             ColorAnimation { duration: barLine.animationTime }
         }
 
@@ -558,12 +576,44 @@ BackgroundProperties{
         }
     }
 
-    //! Layer 5: Plasma theme design does not provide a way to draw background outline on demand. This layer
+    //! Layer 5: Notch and Island
+    Loader {
+        anchors.fill: solidBackground
+        active: barLine.isStyled
+        sourceComponent: LatteComponents.IslandShape {
+            location: Plasmoid.location
+            pill: barLine.isIsland ? 1 : 0
+            radius: barLine.customRadius
+            earSize: barLine.isNotch ? barLine.earSize : lastEarSize
+            startIsFree: root.isHorizontal ? barLine.hasLeftBorder : barLine.hasTopBorder
+            endIsFree: root.isHorizontal ? barLine.hasRightBorder : barLine.hasBottomBorder
+            opacity: overlayedBackground.backgroundOpacity
+            fillColor: colorizerManager.backgroundColor
+            edgeColor: {
+                if (root.panelOutline) {
+                    return colorizerManager.outlineColor;
+                }
+                return colorizerManager.backgroundColorBrightness > 127.5 ? Qt.rgba(0, 0, 0, 0.14) : "transparent";
+            }
+
+            //! the ears shrink while the Notch turns into the Island
+            readonly property int lastEarSize: Math.max(0, Plasmoid.configuration.notchEarSize)
+
+            Behavior on pill {
+                NumberAnimation { duration: 450 * animations.speedFactor.current; easing.type: Easing.InOutCubic }
+            }
+            Behavior on fillColor {
+                ColorAnimation { duration: barLine.animationTime }
+            }
+        }
+    }
+
+    //! Layer 6: Plasma theme design does not provide a way to draw background outline on demand. This layer
     //!          solves this by providing a custom background layer that only draws an outline on top of all
     //!          previous layers
     Loader{
         anchors.fill: solidBackground
-        active: root.panelOutline && !(root.hasExpandedApplet && root.plasmaBackgroundForPopups)
+        active: root.panelOutline && !barLine.isStyled && !(root.hasExpandedApplet && root.plasmaBackgroundForPopups)
         sourceComponent: Colorizer.CustomBackground{
             backgroundColor: "transparent"
             borderColor: colorizerManager.outlineColor

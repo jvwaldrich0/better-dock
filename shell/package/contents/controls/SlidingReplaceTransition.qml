@@ -17,7 +17,7 @@ Transition {
     property bool forward: true
     property real slideWidth: 0
 
-    readonly property int slideDuration: 350
+    readonly property int slideDuration: 260
 
     ParallelAnimation {
         PropertyAnimation {
@@ -25,6 +25,7 @@ Transition {
             from: slide.entering ? (slide.forward ? -slide.slideWidth : slide.slideWidth) : 0
             to: slide.entering ? 0 : (slide.forward ? slide.slideWidth : -slide.slideWidth)
             duration: slide.slideDuration
+            easing.type: Easing.OutCubic
         }
 
         PropertyAnimation {

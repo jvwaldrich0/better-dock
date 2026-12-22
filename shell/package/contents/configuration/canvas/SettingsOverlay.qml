@@ -43,6 +43,10 @@ Item{
                         themeExtended.darkTheme.textColor;
         }
 
+        if (imageTiler.isIsland) {
+            return LatteComponents.Look.text;
+        }
+
         return latteView && latteView.layout ? latteView.layout.textColor : "#D7E3FF";
     }
 

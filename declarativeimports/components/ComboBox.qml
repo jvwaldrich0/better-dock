@@ -9,24 +9,22 @@ import QtQuick.Templates 2.2 as T
 import QtQuick.Controls 2.2 as Controls
 import QtQuick.Layouts 1.3
 import QtQuick.Effects
-import org.kde.ksvg 1.0 as KSvg
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kirigami 2.2 as Kirigami
-import "private" as Private
 
 T.ComboBox {
     id: control
 
     implicitWidth: Math.max(background ? background.implicitWidth : 0,
                             contentItem.implicitWidth + leftPadding + rightPadding) + indicator.implicitWidth + rightPadding
-    implicitHeight: Kirigami.Units.gridUnit * 1.6
+    implicitHeight: 30
     baselineOffset: contentItem.y + contentItem.baselineOffset
 
     hoverEnabled: true
-    topPadding: surfaceNormal.margins.top
-    leftPadding: surfaceNormal.margins.left
-    rightPadding: surfaceNormal.margins.right + Kirigami.Units.gridUnit * 2
-    bottomPadding: surfaceNormal.margins.bottom
+    topPadding: 4
+    leftPadding: 6
+    rightPadding: 28
+    bottomPadding: 4
 
     wheelEnabled: false
 
@@ -79,26 +77,22 @@ T.ComboBox {
                 if (!pressed) {
                     control.currentIndex = index;
                     control.down = false;
-                    control.pressed = false;
                     control.popup.visible = false;
                 }
             }
         }
     }
 
-    indicator: KSvg.SvgItem {
-        implicitWidth: Kirigami.Units.iconSizes.small
-        implicitHeight: implicitWidth
-        anchors {
-            right: parent.right
-            rightMargin: control.buttonIsTransparent ? 0 : surfaceNormal.margins.right
-            verticalCenter: parent.verticalCenter
-        }
-        svg: KSvg.Svg {
-            imagePath: "widgets/arrows"
-            colorSet: KSvg.Svg.Button
-        }
-        elementId: "down-arrow"
+    opacity: enabled ? 1 : 0.4
+
+    indicator: Kirigami.Icon {
+        implicitWidth: 14
+        implicitHeight: 14
+        x: control.hideDisplayText ? (control.width - width) / 2 : (control.mirrored ? 8 : control.width - width - 8)
+        anchors.verticalCenter: parent.verticalCenter
+        source: "arrow-down"
+        color: control.forcePressed ? Look.accentText : Look.text
+        isMask: true
     }
 
     contentItem: MouseArea {
@@ -123,7 +117,6 @@ T.ComboBox {
         onReleased: onGenericReleased()
         onCanceled: {
             control.down = false;
-            control.pressed = false;
         }
         onPositionChanged: (mouse) => {
             var pos = listView.mapFromItem(this, mouse.x, mouse.y);
@@ -136,7 +129,6 @@ T.ComboBox {
             target: popup
             onClosed: {
                 control.down = false;
-                control.pressed = false;
             }
         }
 
@@ -144,14 +136,12 @@ T.ComboBox {
             indexUnderMouse = -1;
             listView.currentIndex = control.highlightedIndex;
             control.down = true;
-            control.pressed = true;
             control.popup.visible = !control.popup.visible;
         }
 
         function onGenericReleased() {
             if (!containsMouse && !hiddenTooltipButton.hovered) {
                 control.down = false;
-                control.pressed = false;
                 control.popup.visible = false;
             }
             if (indexUnderMouse > -1) {
@@ -191,8 +181,8 @@ T.ComboBox {
             spacing: 0
 
             anchors {
-                leftMargin: !control.mirrored ? 1 : 0
-                rightMargin: control.mirrored ? 1 : 0
+                leftMargin: control.mirrored ? 28 : 6
+                rightMargin: control.mirrored ? 6 : 28
             }
 
             Kirigami.Icon {
@@ -225,61 +215,39 @@ T.ComboBox {
                 Layout.leftMargin: !selectedIcon.visible && !control.mirrored ? Kirigami.Units.smallSpacing : 0
                 Layout.rightMargin: !selectedIcon.visible && control.mirrored ? Kirigami.Units.smallSpacing : 0
 
-                Kirigami.Theme.colorSet: Kirigami.Theme.Button
-                Kirigami.Theme.inherit: false
-
                 text: control.displayText
                 font: control.font
-                color: control.pressed ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+                color: Look.text
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
-                opacity: control.enabled ? 1 : 0.6
 
                 visible: !control.hideDisplayText
             }
         }
     }
 
-    background: KSvg.FrameSvgItem {
+    background: Rectangle {
         id: surfaceNormal
-        //retrocompatibility with old controls
         implicitWidth: Kirigami.Units.gridUnit * 6
-        width: parent.width
-        height: parent.height
-
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.rightMargin: control.buttonIsTransparent ? -margins.right : 0
-        readonly property bool editable: control.hasOwnProperty("editable") && control.editable
-        imagePath: editable ? "widgets/lineedit" : "widgets/button"
-        prefix: editable
-                ? "base"
-                : (control.pressed || control.forcePressed ? "pressed" : "normal")
-
-        opacity: control.buttonIsTransparent && prefix !== "pressed" && textFieldPrivate.state !== "hover" && !control.popup.visible ? 0 : 1
-
-        Private.TextFieldFocus {
-            id: textFieldPrivate
-            visible: parent.editable
-            z: -1
-            state: control.activeFocus ? "focus" : (control.hovered ? "hover" : "hidden")
-            anchors.fill: parent
-        }
-        Private.ButtonShadow {
-            z: -1
-            visible: !parent.editable
-            anchors.fill: parent
-            state: {
-                if (control.pressed) {
-                    return "hidden"
-                } else if (control.hovered) {
-                    return "hover"
-                } else if (control.activeFocus) {
-                    return "focus"
-                } else {
-                    return "shadow"
-                }
+        radius: Look.buttonRadius
+        //! next to a button it is the arrow of that button and has no fill of its own
+        color: {
+            if (control.hovered || control.popup.visible) {
+                return control.forcePressed ? Qt.darker(Look.accent, 1.2) : Look.buttonHover;
             }
+            return control.hideDisplayText ? "transparent" : Look.button;
+        }
+        border.width: control.visualFocus ? 2 : 0
+        border.color: Look.accent
+
+        Behavior on color { ColorAnimation { duration: Look.duration } }
+
+        Rectangle {
+            visible: control.hideDisplayText && !control.buttonIsTransparent
+            width: 1
+            height: parent.height - 12
+            anchors.verticalCenter: parent.verticalCenter
+            color: Look.line
         }
 
         MouseArea {
@@ -323,7 +291,7 @@ T.ComboBox {
                 }
             }
         }
-        y: control.height
+        y: control.height + 8
         width: Math.max(control.width, control.minimumPopUpWidth)
         implicitHeight: contentItem.implicitHeight
         topMargin: 6
@@ -355,15 +323,11 @@ T.ComboBox {
             id: popupBackground
             anchors {
                 fill: parent
-                margins: -1
+                margins: -4
             }
-            radius: 2
-
-            Kirigami.Theme.colorSet: Kirigami.Theme.View
-            Kirigami.Theme.inherit: false
-
-            color: Kirigami.Theme.backgroundColor
-            border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.3)
+            radius: Look.buttonRadius + 2
+            color: "#232326"
+            border.color: Look.line
 
             // RectangularShadow draws the halo itself, so it sits behind the card
             // as a sibling rather than as a layer effect applied over it.
@@ -371,10 +335,10 @@ T.ComboBox {
                 anchors.fill: popupBackground
                 z: -1
                 radius: popupBackground.radius
-                blur: 4
+                blur: 18
                 spread: 0
-                offset: Qt.point(2, 2)
-                color: Qt.rgba(0, 0, 0, 0.3)
+                offset: Qt.point(0, 4)
+                color: Qt.rgba(0, 0, 0, 0.6)
             }
         }
     }

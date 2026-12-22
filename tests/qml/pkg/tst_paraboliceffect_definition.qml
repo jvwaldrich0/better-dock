@@ -1,5 +1,5 @@
 // Drives the abilities ParabolicEffect definition through its three pure
-// scale functions: scaleLinear, scaleForItem, and applyParabolicEffect.
+// scale functions: scaleCurve, scaleForItem, and applyParabolicEffect.
 // The component is loaded from the staged (instrumented) package by file URL,
 // and every assertion pins an observable effect: a return value, a computed
 // scale, or a signal emission with its arguments.
@@ -34,24 +34,29 @@ TestCase {
         return obj;
     }
 
-    // scaleLinear(x) = (factor.zoom - 1) * x. Assert the default-zoom result
-    // and that changing factor.zoom changes the slope (proves the read of
-    // factor.zoom, not a constant).
-    function test_scaleLinear() {
+    // scaleCurve is a smoothstep of height factor.zoom - 1: flat at both ends, and symmetric, so
+    // that the two neighbours of the hovered item always add up to the same length.
+    function test_scaleCurve() {
         const m = make();
         compare(m.factor.zoom, 1.6);
-        fuzzyCompare(m.scaleLinear(0.0), 0.0, 1e-9);
-        fuzzyCompare(m.scaleLinear(0.5), 0.6 * 0.5, 1e-9);
-        fuzzyCompare(m.scaleLinear(1.0), 0.6, 1e-9);
+        fuzzyCompare(m.scaleCurve(0.0), 0.0, 1e-9);
+        fuzzyCompare(m.scaleCurve(0.5), 0.6 * 0.5, 1e-9);
+        fuzzyCompare(m.scaleCurve(1.0), 0.6, 1e-9);
 
         m.factor.zoom = 2.0;
-        fuzzyCompare(m.scaleLinear(1.0), 1.0, 1e-9);
-        fuzzyCompare(m.scaleLinear(0.25), 0.25, 1e-9);
+        fuzzyCompare(m.scaleCurve(1.0), 1.0, 1e-9);
+        fuzzyCompare(m.scaleCurve(0.25), 0.15625, 1e-9);
+
+        for (var x = 0; x <= 1; x += 0.05) {
+            fuzzyCompare(m.scaleCurve(x) + m.scaleCurve(1 - x), 1.0, 1e-9);
+        }
+        verify(m.scaleCurve(0.01) < 0.001, "the curve must start flat");
+        verify(m.scaleCurve(0.99) > 0.999, "the curve must end flat");
     }
 
-    // scaleForItem maps a slice of the x axis and returns 1 + scaleLinear(curX).
+    // scaleForItem maps a slice of the x axis and returns 1 + scaleCurve(curX).
     // For a single-item slice (itemsCount=1, itemIndex=1) curX == the mouse
-    // percentage, so the result is 1 + 0.6*percentage at the default zoom.
+    // percentage.
     function test_scaleForItem() {
         const m = make();
         // itemsCount=1: xSliceLength=1, minX=0, maxX=1, curX=percentage.

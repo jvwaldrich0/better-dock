@@ -34,7 +34,6 @@ Item{
                 tasksExtendedManager.removeWaitingLauncher(taskItem.launcherUrl);
             }
 
-            taskItem.abilities.parabolic.setDirectRenderingEnabled(false);
             clearAnimationsSignals();
 
             taskItem.setBlockingAnimation(false);
@@ -67,7 +66,6 @@ Item{
             launchedAlready = true;
             taskItem.abilities.animations.needThickness.addEvent(needThicknessEvent);
 
-            taskItem.abilities.parabolic.setDirectRenderingEnabled(false);
 
             root.noTasksInAnimation++;
             taskItem.inBouncingAnimation = true;

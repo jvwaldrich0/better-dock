@@ -109,8 +109,6 @@ TestCase {
             property QtObject factor: QtObject {
                 property real zoom: 1.0
             }
-            property bool directRenderingEnabled: false
-            function setDirectRenderingEnabled(value) { directRenderingEnabled = value; }
             function invkClearZoom() {}
         }
 

@@ -1,5 +1,4 @@
-// Coverage for the settings dialog's DragCorner resize handle: a rotated
-// Rectangle whose MouseArea rescales the dialog while dragging and resets the
+// Coverage for the settings dialog's DragCorner resize handle: an arc whose MouseArea rescales the dialog while dragging and resets the
 // scale on double click. Everything it touches is an unqualified context name
 // (plasmoid, dialog, viewConfig, universalSettings, latteView), declared here
 // as document ids shaped like the real objects. MouseArea responds to
@@ -37,11 +36,11 @@ TestCase {
         function syncGeometry() { syncCalls++; }
     }
 
-    QtObject {
+    Item {
         id: dialog
         property bool advancedLevel: true
-        property int width: 400
-        property int height: 300
+        width: 400
+        height: 300
         property real userScaleWidth: 1.4
         property real userScaleHeight: 1.2
     }

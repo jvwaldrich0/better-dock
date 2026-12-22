@@ -22,7 +22,24 @@ AbilityHost.ParabolicEffect {
     readonly property bool horizontal: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
 
     property bool restoreZoomIsBlockedFromApplet: false
-    property int lastParabolicItemIndex: -1
+
+    //! Gentle when the pointer arrives or leaves, then quick enough to stick to it
+    readonly property real arrivalRate: 13
+    readonly property real trackingRate: 30
+    property real currentRate: arrivalRate
+
+    followRate: animations && animations.speedFactor.current > 0 ? currentRate / animations.speedFactor.current : 0
+
+    states: State {
+        name: "tracking"
+        when: parabolic.currentParabolicItem !== null
+        PropertyChanges { target: parabolic; currentRate: parabolic.trackingRate }
+    }
+
+    transitions: Transition {
+        to: "tracking"
+        NumberAnimation { property: "currentRate"; duration: 380; easing.type: Easing.InQuad }
+    }
 
     Connections {
         target: parabolic
@@ -112,24 +129,8 @@ AbilityHost.ParabolicEffect {
         }
     }
 
-    function setDirectRenderingEnabled(value) {
-        _privates.directRenderingEnabled = value;
-    }
-
     function setCurrentParabolicItem(item) {
         view.parabolic.currentItem = item;
-    }
-
-    function setCurrentParabolicItemIndex(index) {
-        if (!directRenderingEnabled
-                && lastParabolicItemIndex > -1
-                && index > -1
-                && Math.abs(lastParabolicItemIndex-index) >=2 ) {
-            //! rapid movement
-            setDirectRenderingEnabled(true);
-        }
-
-        lastParabolicItemIndex = index;
     }
 
     //! TIMERS
@@ -144,8 +145,6 @@ AbilityHost.ParabolicEffect {
                 return;
             }
 
-            parabolic.lastParabolicItemIndex = -1;
-            parabolic.setDirectRenderingEnabled(false);
             parabolic.sglClearZoom();
 
             if (debug.timersEnabled) {

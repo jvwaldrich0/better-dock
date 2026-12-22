@@ -24,8 +24,8 @@ TestCase {
 
     function resetLog() {
         hostLog = {
-            startTimer: 0, stopTimer: 0, directRendering: undefined,
-            currentItem: undefined, currentIndex: undefined, clearZoom: 0,
+            startTimer: 0, stopTimer: 0,
+            currentItem: undefined, clearZoom: 0,
             lowerScales: undefined, higherScales: undefined, client: undefined
         };
     }
@@ -51,8 +51,7 @@ TestCase {
             property var currentParabolicItem: null
             property bool isEnabled: true
             property int spread: 5
-            // _privates.directRenderingEnabled is read for `directRenderingEnabled`
-            property QtObject _privates: QtObject { property bool directRenderingEnabled: false }
+            property real followRate: 21
             // factor is bound to by the client (`factor: ref.parabolic.factor`)
             property QtObject factor: QtObject {
                 property real zoom: 1.6
@@ -62,9 +61,7 @@ TestCase {
             }
             function startRestoreZoomTimer() { tc.hostLog.startTimer++; }
             function stopRestoreZoomTimer() { tc.hostLog.stopTimer++; }
-            function setDirectRenderingEnabled(v) { tc.hostLog.directRendering = v; }
             function setCurrentParabolicItem(i) { tc.hostLog.currentItem = i; }
-            function setCurrentParabolicItemIndex(i) { tc.hostLog.currentIndex = i; }
             function sglClearZoom() { tc.hostLog.clearZoom++; }
         }
     }
@@ -111,12 +108,9 @@ TestCase {
         verify(!p.restoreZoomIsBlocked);
     }
 
-    function test_local_timers_and_directRendering() {
+    function test_local_timers() {
         resetLog();
         const p = makeLocal();
-        // setDirectRenderingEnabled -> local._privates.directRenderingEnabled
-        p.setDirectRenderingEnabled(true);
-        p.setDirectRenderingEnabled(false);
         // start/stop restoreZoomTimer take the local (timer) branch
         p.startRestoreZoomTimer();
         verify(restoreZoomTimerRunning(p));
@@ -239,7 +233,7 @@ TestCase {
         p.sglClearZoom.connect(function() { cleared++; });
         t.interval = 1;
         t.restart();
-        // onTriggered: setDirectRenderingEnabled(false) + invkClearZoom() (no
+        // onTriggered: invkClearZoom() (no
         // bridge -> emits sglClearZoom).
         tryVerify(function() { return cleared >= 1; }, 2000, "restoreZoomTimer onTriggered did not fire");
     }
@@ -262,15 +256,13 @@ TestCase {
         compare(tc.hostLog.stopTimer, 1);
     }
 
-    function test_bridged_directRendering_and_items_delegate() {
+    function test_bridged_items_and_followRate_delegate() {
         resetLog();
         const p = makeBridged();
-        p.setDirectRenderingEnabled(true);
-        compare(tc.hostLog.directRendering, true);
+        // the tasks follow the pointer at the same pace as the rest of the dock
+        compare(p.followRate, 21);
         p.setCurrentParabolicItem(mockLayout);
         compare(tc.hostLog.currentItem, mockLayout);
-        p.setCurrentParabolicItemIndex(7);
-        compare(tc.hostLog.currentIndex, 7);
     }
 
     function test_bridged_invkClearZoom_delegates() {

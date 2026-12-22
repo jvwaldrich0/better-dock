@@ -35,15 +35,7 @@ Item{
     property real nScale: 0
 
     Behavior on nHiddenSize {
-        id: animatedBehavior
-        enabled: !appletItem.parabolic.directRenderingEnabled || restoreAnimation.running
         NumberAnimation { duration: 3 * appletItem.animationTime }
-    }
-
-    Behavior on nHiddenSize {
-        id: directBehavior
-        enabled: !animatedBehavior.enabled
-        NumberAnimation { duration: 0 }
     }
 
     Connections{

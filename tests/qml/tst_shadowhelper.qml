@@ -49,11 +49,19 @@ TestCase {
         const e = make(0);
         compare(e.shadowBlur, 0.0);
     }
-    // The default blurMaxPx (256) sits above the 0.5*512 icon-size shadow cap, so a
-    // mid-range size scales proportionally instead of clamping early (a 64 ceiling
-    // would wrongly report 1.0 at 128px).
-    function test_blurScalesToDefaultCeiling() {
-        compare(make(128).shadowBlur, 0.5);
-        compare(make(256).shadowBlur, 1.0);
+    // The blur is as wide as the shadow asked for, and its ceiling, which is what it costs to draw,
+    // is no bigger than that shadow needs.
+    function test_blurCeilingFollowsTheShadow_data() {
+        return [
+            {tag: "small", size: 13, ceiling: 16},
+            {tag: "medium", size: 40, ceiling: 64},
+            {tag: "largest", size: 256, ceiling: 256}
+        ];
+    }
+
+    function test_blurCeilingFollowsTheShadow(data) {
+        const e = make(data.size);
+        compare(e.blurMax, data.ceiling);
+        fuzzyCompare(e.shadowBlur * e.blurMax, data.size, 0.001);
     }
 }

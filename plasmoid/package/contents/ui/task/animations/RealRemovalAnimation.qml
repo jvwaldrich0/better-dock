@@ -208,11 +208,6 @@ SequentialAnimation {
             //send signal that the launcher is really removing
             if (taskItem.hasAddedWaitingLauncher) {
                 tasksExtendedManager.removeWaitingLauncher(taskItem.launcherUrl);
-
-                if (!taskItem.abilities.indicators.info.providesTaskLauncherAnimation) {
-                    //! this is needed only from in-built launcher animation to restore zoom smoothly to neighbour tasks
-                    taskItem.abilities.parabolic.setDirectRenderingEnabled(false);
-                }
             }
         }
     }

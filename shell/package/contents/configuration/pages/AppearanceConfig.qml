@@ -15,10 +15,13 @@ import lu.waldrich.betterdock.components 1.0 as LatteComponents
 import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 import org.kde.kirigami 2.20 as Kirigami
 
+import "../../controls" as LatteExtraControls
+
 PlasmaComponents.Page {
     id: page
-    width: content.width + content.Layout.leftMargin * 2
-    height: content.height + Kirigami.Units.smallSpacing * 2
+    width: dialog.pageWidth
+    height: content.height + 24
+    background: null
 
     TextMetrics {
         id: defaultFontMetrics
@@ -38,10 +41,30 @@ PlasmaComponents.Page {
     ColumnLayout {
         id: content
 
-        width: (dialog.appliedWidth - Kirigami.Units.smallSpacing * 2) - Layout.leftMargin * 2
+        width: dialog.pageWidth
         spacing: dialog.subGroupSpacing
         anchors.horizontalCenter: parent.horizontalCenter
-        Layout.leftMargin: Kirigami.Units.smallSpacing * 2
+        Layout.leftMargin: dialog.cardPadding
+
+        //! BEGIN: Style
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+
+            LatteComponents.Header {
+                text: i18nc("background style of the dock", "Style")
+            }
+
+            LatteExtraControls.StylePicker {
+                id: stylePicker
+                enabled: LatteCore.WindowSystem.compositingActive
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
+                Layout.minimumWidth: dialog.optionsWidth
+                Layout.maximumWidth: Layout.minimumWidth
+            }
+        }
+        //! END: Style
 
         //! BEGIN: Items
         ColumnLayout {
@@ -55,8 +78,8 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 RowLayout {
@@ -68,6 +91,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18nc("absolute size","Absolute size")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -103,8 +128,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18nc("number in pixels, e.g. 12 px.", "%1 px.", appletsSizeSlider.value)//.arg(appletsSizeSlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
 
@@ -117,6 +142,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18nc("relative size", "Relative size")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                         enabled: proportionSizeSlider.value !== proportionSizeSlider.from
                     }
 
@@ -154,8 +181,8 @@ PlasmaComponents.Page {
 
                     PlasmaComponents.Label {
                         id: absoluteSizeLbl
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
 
                         text: proportionSizeSlider.value !== proportionSizeSlider.from ?
                                   (absoluteSizeLblMouseArea.containsMouse ?
@@ -182,6 +209,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18n("Zoom on hover")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -216,8 +245,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", Number((zoomSlider.value * 100) - 100).toFixed(0))
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
             }
@@ -236,8 +265,8 @@ PlasmaComponents.Page {
 
             ColumnLayout {
                 id: lengthColumn
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 readonly property int labelsMaxWidth: Math.max(maxLengthLbl.implicitWidth,
@@ -253,6 +282,8 @@ PlasmaComponents.Page {
                         id: maxLengthLbl
                         text: i18n("Maximum")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -323,8 +354,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", maxLengthSlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
 
                         LatteComponents.ScrollArea {
                             anchors.fill: parent
@@ -364,6 +395,8 @@ PlasmaComponents.Page {
                         id: minLengthLbl
                         text: i18n("Minimum")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -406,8 +439,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", minLengthSlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
 
                         LatteComponents.ScrollArea {
                             anchors.fill: parent
@@ -447,6 +480,8 @@ PlasmaComponents.Page {
                         id: offsetLbl
                         text: i18n("Offset")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -538,8 +573,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", offsetSlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
 
                         LatteComponents.ScrollArea {
                             anchors.fill: parent
@@ -569,12 +604,14 @@ PlasmaComponents.Page {
                 }
             }
             LatteComponents.SubHeader {
+                Layout.leftMargin: dialog.cardPadding
                 visible: dialog.advancedLevel
                 text: i18nc("@label dynamic length configuration", "Dynamic Length Adjustments")
                 enabled: true
             }
 
             LatteComponents.CheckBoxesColumn {
+                Layout.leftMargin: dialog.cardPadding
                 enabled: dialog.advancedLevel;
                 LatteComponents.CheckBox {
                     id: maximizeWhenMaximizedChk
@@ -605,8 +642,8 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout{
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 RowLayout {
@@ -618,6 +655,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18n("Length")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -642,8 +681,8 @@ PlasmaComponents.Page {
                                   i18nc("number in pixels, e.g. 8 px.","%1 px.", currentValueInPixels) :
                                   i18nc("number in percentage, e.g. 85 %","%1 %", lengthExtMarginSlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
 
                         readonly property int currentValueInPixels: (lengthExtMarginSlider.value/100) * latteView.metrics.maxIconSize
 
@@ -663,6 +702,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18n("Thickness")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -688,8 +729,8 @@ PlasmaComponents.Page {
                                   i18nc("number in pixels, e.g. 8 px.","%1 px.", currentValueInPixels) :
                                   i18nc("number in percentage, e.g. 85 %","%1 %", currentValue)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
 
                         readonly property int currentValue: Math.max(thickMarginSlider.minimumInternalValue, thickMarginSlider.value)
                         readonly property int currentValueInPixels: (currentValue/100) * latteView.metrics.maxIconSize
@@ -710,11 +751,15 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18n("Floating gap")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
                         id: screenEdgeMarginSlider
                         Layout.fillWidth: true
+                        //! a notch is part of the screen edge
+                        enabled: stylePicker.style !== 1
 
                         value: plasmoid.configuration.screenEdgeMargin
                         from: -1
@@ -732,8 +777,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: currentValue < 0 ? "---" : i18nc("number in pixels, e.g. 85 px.","%1 px.", currentValue)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
 
                         readonly property int currentValue: screenEdgeMarginSlider.value
                     }
@@ -756,8 +801,8 @@ PlasmaComponents.Page {
                 id: colorsGridLayout
                 Layout.minimumWidth: dialog.optionsWidth
                 Layout.maximumWidth: Layout.minimumWidth
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 Layout.topMargin: Kirigami.Units.smallSpacing
                 columnSpacing: Kirigami.Units.smallSpacing
                 rowSpacing: Kirigami.Units.smallSpacing
@@ -771,6 +816,8 @@ PlasmaComponents.Page {
 
                 LatteComponents.ComboBox {
                     Layout.fillWidth: true
+                    //! the Notch and the Island take their colors from the color they have
+                    enabled: !stylePicker.isStyled
                     model: [
                         {
                             name: i18nc("plasma theme colors", "Plasma Theme Colors"),
@@ -862,10 +909,10 @@ PlasmaComponents.Page {
 
             LatteComponents.HeaderSwitch {
                 id: showBackground
-                Layout.minimumWidth: dialog.optionsWidth + 2 *Kirigami.Units.smallSpacing
+                Layout.bottomMargin: 12
+                Layout.minimumWidth: dialog.pageWidth - dialog.cardPadding
                 Layout.maximumWidth: Layout.minimumWidth
                 Layout.minimumHeight: implicitHeight
-                Layout.bottomMargin: Kirigami.Units.smallSpacing
                 enabled: LatteCore.WindowSystem.compositingActive
 
                 checked: plasmoid.configuration.useThemePanel
@@ -878,8 +925,8 @@ PlasmaComponents.Page {
             }
 
             ColumnLayout {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 RowLayout {
@@ -891,6 +938,8 @@ PlasmaComponents.Page {
                         enabled: showBackground.checked
                         text: i18n("Thickness")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                     }
 
                     LatteComponents.Slider {
@@ -926,8 +975,8 @@ PlasmaComponents.Page {
                         enabled: showBackground.checked
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", panelSizeSlider.value)
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
 
@@ -940,6 +989,8 @@ PlasmaComponents.Page {
                         text: plasmoid.configuration.backgroundOnlyOnMaximized && plasmoid.configuration.solidBackgroundForMaximized ?
                                   i18nc("opacity when desktop background is busy from contrast point of view","Busy Opacity") : i18n("Opacity")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                         enabled: transparencySlider.enabled
                     }
 
@@ -976,8 +1027,8 @@ PlasmaComponents.Page {
                         enabled: transparencySlider.enabled
                         text: transparencySlider.value >= 0 ? i18nc("number in percentage, e.g. 85 %","%1 %", transparencySlider.value) : i18nc("Default word abbreviation", "Def.")
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
 
@@ -989,6 +1040,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18n("Radius")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                         enabled: radiusSlider.enabled
                     }
 
@@ -1018,8 +1071,8 @@ PlasmaComponents.Page {
                         enabled: radiusSlider.enabled
                         text: radiusSlider.value >= 0 ? i18nc("number in percentage, e.g. 85 %","%1 %", radiusSlider.value) : i18nc("Default word abbreviation", "Def.")
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
 
@@ -1032,6 +1085,8 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         text: i18n("Shadow")
                         horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
                         enabled: shadowSlider.enabled
                     }
 
@@ -1061,8 +1116,8 @@ PlasmaComponents.Page {
                         enabled: shadowSlider.enabled
                         text: shadowSlider.value >= 0 ? i18nc("number in pixels, e.g. 12 px.", "%1 px.", shadowSlider.value ) : i18nc("Default word abbreviation", "Def.")
                         horizontalAlignment: Text.AlignRight
-                        Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
-                        Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
                     }
                 }
 
@@ -1070,12 +1125,12 @@ PlasmaComponents.Page {
                     Layout.minimumWidth: dialog.optionsWidth
                     Layout.maximumWidth: Layout.minimumWidth
                     Layout.topMargin: Kirigami.Units.smallSpacing
-                    spacing: 2
+                    spacing: 6
                     visible: dialog.advancedLevel
 
                     readonly property int buttonSize: (dialog.optionsWidth - ((children.length - 1) * spacing)) / children.length
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: panelBlur
                         Layout.minimumWidth: parent.buttonSize
                         Layout.maximumWidth: Layout.minimumWidth
@@ -1094,7 +1149,7 @@ PlasmaComponents.Page {
                         }
                     }
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: panelShadows
                         Layout.minimumWidth: parent.buttonSize
                         Layout.maximumWidth: Layout.minimumWidth
@@ -1113,7 +1168,7 @@ PlasmaComponents.Page {
                         }
                     }
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: solidBackground
                         Layout.minimumWidth: parent.buttonSize
                         Layout.maximumWidth: Layout.minimumWidth
@@ -1129,7 +1184,7 @@ PlasmaComponents.Page {
                         }
                     }
 
-                    PlasmaComponents.Button {
+                    LatteComponents.Button {
                         id: allCorners
                         Layout.minimumWidth: parent.buttonSize
                         Layout.maximumWidth: Layout.minimumWidth
@@ -1137,6 +1192,7 @@ PlasmaComponents.Page {
                         checkable: true
                         checked: plasmoid.configuration.backgroundAllCorners
                         enabled: showBackground.checked
+                                 && stylePicker.style !== 1
                                  && ((plasmoid.configuration.screenEdgeMargin===-1) /*no-floating*/
                                      || (plasmoid.configuration.screenEdgeMargin > -1 /*floating with justify alignment and 100% maxlength*/
                                          && plasmoid.configuration.alignment ===LatteCore.Types.Justify

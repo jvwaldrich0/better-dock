@@ -172,7 +172,7 @@ Item {
         target: latteView && latteView.effects ? latteView.effects : null
         property: "backgroundAllCorners"
         when: latteView && latteView.effects
-        value: Plasmoid.configuration.backgroundAllCorners
+        value: Plasmoid.configuration.backgroundAllCorners && !background.isNotch
                && (!root.screenEdgeMarginEnabled /*no-floating*/
                    || (root.screenEdgeMarginEnabled /*floating with justify alignment and 100% maxlength*/
                        && Plasmoid.configuration.maxLength===100
@@ -185,6 +185,13 @@ Item {
         property: "backgroundRadius"
         when: latteView && latteView.effects
         value: background.customRadius
+    }
+
+    Binding{
+        target: latteView && latteView.effects ? latteView.effects : null
+        property: "backgroundEarSize"
+        when: latteView && latteView.effects
+        value: Math.min(background.earSize, background.thickness - background.customRadius)
     }
 
     Binding{

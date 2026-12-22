@@ -34,7 +34,7 @@ T.CheckDelegate {
     property int textHorizontalAlignment: Text.AlignLeft
 
     readonly property bool isHovered: hovered || iconMouseArea.containsMouse
-    readonly property int margin: isSeparator ? 1 : 4
+    readonly property int margin: isSeparator ? 1 : 6
 
     contentItem: RowLayout {
         Layout.leftMargin: control.mirrored && !isSeparator ? (control.indicator ? control.indicator.width : 0) + control.spacing : 0
@@ -48,7 +48,7 @@ T.CheckDelegate {
             Layout.minimumHeight: parent.height
             Layout.maximumHeight: parent.height
             visible: !isSeparator && control.iconSource && (!control.iconOnlyWhenHovered || (control.iconOnlyWhenHovered && control.isHovered))
-            color: control.iconToolTip && iconMouseArea.containsMouse ? Kirigami.Theme.highlightColor : "transparent"
+            color: control.iconToolTip && iconMouseArea.containsMouse ? LatteComponents.Look.accent : "transparent"
 
             Kirigami.Icon {
                 id: iconElement
@@ -84,12 +84,9 @@ T.CheckDelegate {
         Label {
             Layout.fillWidth: true
 
-            Kirigami.Theme.colorSet: Kirigami.Theme.View
-            Kirigami.Theme.inherit: false
-
             text: control.text
             font: control.font
-            color: Kirigami.Theme.textColor
+            color: LatteComponents.Look.text
             elide: Text.ElideRight
             visible: !isSeparator && control.text
             horizontalAlignment: control.textHorizontalAlignment
@@ -99,25 +96,26 @@ T.CheckDelegate {
         Rectangle {
             width: parent.width
             height: 1
-            color: Kirigami.Theme.textColor
+            color: LatteComponents.Look.text
             opacity: 0.25
             visible: isSeparator
         }
     }
 
     background: Rectangle {
+        radius: LatteComponents.Look.buttonRadius - 2
         visible: isSeparator ? false : (control.ListView.view ? control.ListView.view.highlight === null : true)
         enabled: control.enabled
         opacity: {
             if (control.highlighted || control.pressed) {
-                return 0.6;
+                return 1;
             } else if (control.isHovered && !control.pressed) {
-                return 0.3;
+                return 0.35;
             }
 
             return 0;
         }
 
-        color: Kirigami.Theme.highlightColor
+        color: LatteComponents.Look.accent
     }
 }

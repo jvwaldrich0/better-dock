@@ -3,11 +3,49 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+import QtQuick
 import QtQuick.Controls 2.15 as QQC2
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
 PlasmaComponents.CheckBox {
     id: checkBox
+
+    implicitHeight: 28
+    spacing: 9
+
+    indicator: Rectangle {
+        x: checkBox.mirrored ? checkBox.width - width - checkBox.rightPadding : checkBox.leftPadding
+        anchors.verticalCenter: parent.verticalCenter
+        width: 18
+        height: 18
+        radius: 5
+        color: checkBox.checkState === Qt.Unchecked ? (checkBox.hovered ? Look.buttonHover : Look.button) : Look.accent
+        opacity: checkBox.enabled ? 1 : 0.4
+        border.width: checkBox.visualFocus ? 2 : 1
+        border.color: checkBox.visualFocus ? Look.text : Look.line
+
+        Behavior on color { ColorAnimation { duration: Look.duration } }
+
+        Text {
+            anchors.centerIn: parent
+            text: checkBox.checkState === Qt.PartiallyChecked ? "–" : "✓"
+            visible: checkBox.checkState !== Qt.Unchecked
+            color: Look.accentText
+            font.pixelSize: 13
+            font.bold: true
+        }
+    }
+
+    contentItem: Text {
+        leftPadding: checkBox.mirrored ? 0 : 18 + checkBox.spacing
+        rightPadding: checkBox.mirrored ? 18 + checkBox.spacing : 0
+        verticalAlignment: Text.AlignVCenter
+        text: checkBox.text
+        font: checkBox.font
+        color: Look.text
+        opacity: checkBox.enabled ? 1 : 0.4
+        elide: Text.ElideRight
+    }
 
     //! The config key this checkbox reads and writes, named once. Sites whose state is
     //! computed from more than one source leave these unset, assign `value` themselves and

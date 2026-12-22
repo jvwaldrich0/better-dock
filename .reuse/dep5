@@ -11,6 +11,10 @@ Files: shell/package/contents/images/canvas/*
 Copyright: 2017 Michail Vourlakos
 License: GPL-2.0-or-later
 
+Files: shell/package/contents/images/canvas/island.svg
+Copyright: 2026 João V. Waldrich
+License: GPL-2.0-or-later
+
 Files: icons/* logo.png docs/* shell/package/contents/images/trademarkicon.svgz
 Copyright: 2026 João V. Waldrich
 License: GPL-2.0-or-later

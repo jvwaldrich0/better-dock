@@ -3,7 +3,7 @@
 //
 // ParabolicArea reads a pile of unqualified context names (appletItem,
 // parabolic, communicator, wrapper, applet, index, parabolicAreaLoader,
-// restoreAnimation, the separator flags, parabolicEffectIsSupported, and root).
+// the separator flags, parabolicEffectIsSupported, and root).
 // QML resolves those against the component's creation context, so this TestCase
 // is `id: root` and declares every one of those names as a real mock shaped
 // like the object the component actually pokes at. With the context supplied,
@@ -44,7 +44,6 @@ TestCase {
     function resetLog() {
         log = {
             tooltipShow: 0, tooltipHide: 0, setCurrentItem: undefined,
-            setCurrentIndex: undefined, restoreStop: 0,
             lowerEmits: [], higherEmits: [],
             hostLower: undefined, hostHigher: undefined,
             applyParabolicArgs: undefined
@@ -62,14 +61,12 @@ TestCase {
         property QtObject factor: QtObject { property real zoom: 1.6 }
         property bool restoreZoomIsBlocked: false
         property var currentParabolicItem: null
-        property bool directRenderingEnabled: false
 
         function applyParabolicEffect(itemIndex, itemMousePosition, itemLength) {
             root.log.applyParabolicArgs = { index: itemIndex, pos: itemMousePosition, len: itemLength };
             return [1.6];
         }
         function setCurrentParabolicItem(item) { root.log.setCurrentItem = item; }
-        function setCurrentParabolicItemIndex(idx) { root.log.setCurrentIndex = idx; }
     }
 
     // communicator: indexer support off (so the local, non-bridge slot path is
@@ -94,6 +91,7 @@ TestCase {
     QtObject {
         id: wrapper
         property real zoomScale: 1
+        function zoomTo(value) { zoomScale = value; }
     }
 
     // applet.plasmoid.status gates updateScale; .title is read by onParabolicEntered.
@@ -111,12 +109,6 @@ TestCase {
         property bool hasParabolicMessagesEnabled: true
         property bool isParabolicEnabled: true
         property bool isThinTooltipEnabled: true
-    }
-
-    QtObject {
-        id: restoreAnimation
-        property bool running: false
-        function stop() { root.log.restoreStop++; }
     }
 
     // myView is the Connections target for onIsShownFullyChanged. The handler
@@ -369,12 +361,9 @@ TestCase {
         const p = make();
         const ma = findMouseArea(p);
         verify(ma, "could not find parabolicMouseArea");
-        // Emitting entered() runs onEntered: setCurrentParabolicItem(_parabolicArea),
-        // then (isParabolicEnabled) setCurrentParabolicItemIndex(visibleIndex(index)).
+        // Emitting entered() runs onEntered: setCurrentParabolicItem(_parabolicArea).
         ma.entered();
         compare(root.log.setCurrentItem, p);
-        // indexer.visibleIndex returns its arg; index resolves to root.index.
-        compare(root.log.setCurrentIndex, root.index);
     }
 
     // ----- Connections onIsShownFullyChanged ----------------------------------

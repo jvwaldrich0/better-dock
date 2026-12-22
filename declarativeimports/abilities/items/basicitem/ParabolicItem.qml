@@ -67,18 +67,15 @@ Item{
             color: "transparent"
         }*/
 
-    Behavior on zoom {
-        id: animatedBehavior
-        enabled: !abilityItem.abilities.parabolic.directRenderingEnabled || restoreAnimation.running
-        NumberAnimation{
-            duration: 3 * abilityItem.animationTime
-            easing.type: Easing.OutCubic
-        }
+    function zoomTo(value) {
+        zoomFollower.follow(value);
     }
 
-    Behavior on zoom {
-        enabled: !animatedBehavior.enabled
-        NumberAnimation { duration: 0 }
+    LatteComponents.SmoothFollower {
+        id: zoomFollower
+        target: parabolicItem
+        property: "zoom"
+        rate: abilityItem.abilities.parabolic.followRate
     }
 
     Item{
@@ -247,10 +244,6 @@ Item{
     }
 
     onZoomChanged: {
-        if ((zoom === abilityItem.abilities.parabolic.factor.zoom) && !abilityItem.abilities.parabolic.directRenderingEnabled) {
-            abilityItem.abilities.parabolic.setDirectRenderingEnabled(true);
-        }
-
         if ((zoom > 1) && !isZoomed) {
             isZoomed = true;
             abilityItem.abilities.animations.needBothAxis.addEvent(bothAxisZoomEvent);

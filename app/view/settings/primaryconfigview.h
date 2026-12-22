@@ -156,9 +156,6 @@ private:
     QPointer<CanvasConfigView> m_canvasConfigView;
 
     Config::IndicatorUiManager *m_indicatorUiManager{nullptr};
-
-    //only for the mask on disabled compositing, not to actually paint
-    KSvg::FrameSvg *m_background{nullptr};
 };
 
 }

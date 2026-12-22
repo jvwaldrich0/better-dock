@@ -5,6 +5,7 @@
 
 import QtQuick 2.7
 import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 Item {
     id: edgeSpacer
@@ -20,36 +21,17 @@ Item {
     readonly property bool isTailSpacer: index < parent.beginIndex
     readonly property bool isHeadSpacer: index >= parent.beginIndex
 
-    readonly property int animationTime: animations.speedFactor.normal * (1.2*animations.duration.small)
     readonly property int hiddenItemsCount: (parabolic.spread - 1)/2
 
     property int index: -1
     property real length: 0
 
-    Behavior on length {
-        id: animatedLengthBehavior
-        enabled: !parabolic.directRenderingEnabled || restoreAnimation.running
-        NumberAnimation {
-            duration: 3 * edgeSpacer.animationTime
-            easing.type: Easing.OutCubic
-        }
-    }
-
-    Behavior on length {
-        enabled: !animatedLengthBehavior.enabled
-        NumberAnimation { duration: 0 }
-    }
-
-    ParallelAnimation{
-        id: restoreAnimation
-
-        PropertyAnimation {
-            target: edgeSpacer
-            property: "length"
-            to: 0
-            duration: 4 * edgeSpacer.animationTime
-            easing.type: Easing.InCubic
-        }
+    LatteComponents.SmoothFollower {
+        id: lengthFollower
+        target: edgeSpacer
+        property: "length"
+        rate: parabolic.followRate
+        epsilon: 0.05
     }
 
     function updateScale(istail, newScales) {
@@ -60,7 +42,7 @@ Item {
             }
         }
 
-        length = nextFactor * metrics.totals.length;
+        lengthFollower.follow(nextFactor * metrics.totals.length);
     }
 
     function sltUpdateLowerItemScale(delegateIndex, newScales) {
@@ -71,7 +53,7 @@ Item {
         if (myView.alignment === LatteCore.Types.Center || myView.alignment === LatteCore.Types.Justify) {
             updateScale(isTailSpacer, newScales);
         } else {
-            length = 0;
+            lengthFollower.follow(0);
         }
 
         //! clear side neighbours
@@ -86,7 +68,7 @@ Item {
         if (myView.alignment === LatteCore.Types.Center || myView.alignment === LatteCore.Types.Justify) {
             updateScale(isHeadSpacer, newScales);
         } else {
-            length = 0;
+            lengthFollower.follow(0);
         }
 
         //! clear side neighbours
@@ -94,7 +76,7 @@ Item {
     }
 
     function sltClearZoom(){
-        restoreAnimation.start();
+        lengthFollower.follow(0);
     }
 
     Component.onCompleted: {

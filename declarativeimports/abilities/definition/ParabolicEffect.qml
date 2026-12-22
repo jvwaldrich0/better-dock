@@ -22,9 +22,8 @@ Item {
         marginThicknessZoomInPercentage: 1.0
     }
 
-    readonly property ParabolicEffectTypes.PrivateProperties _privates: ParabolicEffectTypes.PrivateProperties {
-        directRenderingEnabled: false
-    }
+    //! how fast the items follow the pointer, see SmoothFollower
+    property real followRate: 26
 
     property Item currentParabolicItem: null
 
@@ -72,11 +71,12 @@ Item {
         var maxX = itemIndex * xSliceLength;
         //! use minimum and maximum values in order to adjust mousePorPercentage and provide the current x for that slice
         var curX = minX + (maxX-minX) * mousePosPercentage;
-        return 1+scaleLinear(curX);
+        return 1+scaleCurve(curX);
     }
 
-    function scaleLinear(x) {
-        //! just a simple linear function y=a*x where [a = maxZoom - 1]
-        return (factor.zoom - 1) * x;
+    function scaleCurve(x) {
+        //! smoothstep: flat at both ends, so an item doesn't change speed abruptly when the pointer
+        //! enters or leaves it. curve(x) + curve(1-x) = 1, so the total length stays constant.
+        return (factor.zoom - 1) * x * x * (3 - 2*x);
     }
 }

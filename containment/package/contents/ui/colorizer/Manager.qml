@@ -86,6 +86,10 @@ Loader{
             }
         }
 
+        if (themeExtended && background.isStyled) {
+            return LatteCore.Tools.colorBrightness(background.styleColor) > 127.5 ? themeExtended.lightTheme : themeExtended.darkTheme;
+        }
+
         if (themeExtended) {
             if (root.userShowPanelBackground && root.plasmaBackgroundForPopups && root.hasExpandedApplet /*for expanded popups when it is enabled*/
                     || root.plasmaStyleBusyForTouchingBusyVerticalView
@@ -135,7 +139,7 @@ Loader{
 
     property color applyColor: textColor
 
-    readonly property color backgroundColor: applyTheme ? applyTheme.backgroundColor : Kirigami.Theme.backgroundColor
+    readonly property color backgroundColor: background.isStyled && !applyingWindowColors ? background.styleColor : applyTheme ? applyTheme.backgroundColor : Kirigami.Theme.backgroundColor
     readonly property color textColor: {
         if (latteView && latteView.layout
                 && root.inConfigureAppletsMode

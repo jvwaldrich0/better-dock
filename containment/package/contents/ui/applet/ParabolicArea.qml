@@ -43,11 +43,6 @@ Item {
         onEntered: {
             appletItem.parabolic.setCurrentParabolicItem(_parabolicArea);
 
-            if (isParabolicEnabled) {
-                var vIndex = appletItem.indexer.visibleIndex(index);
-                appletItem.parabolic.setCurrentParabolicItemIndex(vIndex);
-            }
-
             //! mouseX/Y can be trusted in that case in comparison to tasks that the relevant ParabolicAreaMouseArea does not
             _parabolicArea.parabolicEntered(mouseX, mouseY);
         }
@@ -59,10 +54,6 @@ Item {
 
         if (isThinTooltipEnabled && !(isSeparator || isSpacer || isMarginsAreaSeparator)) {
             appletItem.thinTooltip.show(appletItem.tooltipVisualParent, applet.plasmoid.title);
-        }
-
-        if (restoreAnimation.running) {
-            restoreAnimation.stop();
         }
 
         if (!appletItem.myView.isShownFully
@@ -97,21 +88,11 @@ Item {
         }
 
         if (isParabolicEnabled) {
-            if( ((wrapper.zoomScale === 1 || wrapper.zoomScale === appletItem.parabolic.factor.zoom) && !parabolic.directRenderingEnabled) || parabolic.directRenderingEnabled) {
-                if (root.isHorizontal){
-                    var step = Math.abs(appletItem.layouts.currentSpot-mouseX);
-                    if (step >= appletItem.animations.hoverPixelSensitivity){
-                        appletItem.layouts.currentSpot = Math.round(mouseX);
-                        calculateParabolicScales(mouseX);
-                    }
-                }
-                else{
-                    var step = Math.abs(appletItem.layouts.currentSpot-mouseY);
-                    if (step >= appletItem.animations.hoverPixelSensitivity){
-                        appletItem.layouts.currentSpot = Math.round(mouseY);
-                        calculateParabolicScales(mouseY);
-                    }
-                }
+            var current = root.isHorizontal ? mouseX : mouseY;
+            var step = Math.abs(appletItem.layouts.currentSpot-current);
+            if (step >= appletItem.animations.hoverPixelSensitivity){
+                appletItem.layouts.currentSpot = Math.round(current);
+                calculateParabolicScales(current);
             }
         }
     }
@@ -151,7 +132,7 @@ Item {
 
         //use the new parabolic effect manager in order to handle all parabolic effect messages
         parabolic.applyParabolicEffect(index, currentMousePosition, length);
-        wrapper.zoomScale = parabolic.factor.zoom;
+        wrapper.zoomTo(parabolic.factor.zoom);
     } //scale
 
 
@@ -159,7 +140,7 @@ Item {
         if(appletItem && (appletItem.index === nIndex) /*&& !appletItem.containsMouse*/){ /*disable it in order to increase parabolic effect responsiveness*/
             if ( (parabolicEffectIsSupported && !appletItem.originalAppletBehavior && !appletItem.communicator.indexerIsSupported)
                     && (applet && applet.plasmoid.status !== PlasmaCore.Types.HiddenStatus)){
-                    wrapper.zoomScale = Math.max(1, nScale);
+                    wrapper.zoomTo(Math.max(1, nScale));
             }
         }
     }

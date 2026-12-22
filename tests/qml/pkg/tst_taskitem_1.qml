@@ -245,7 +245,6 @@ TestCase {
                 property bool isEnabled: false
                 property QtObject factor: QtObject { property real zoom: 1.5 }
                 signal sglClearZoom()
-                function setDirectRenderingEnabled(v) {}
                 function setCurrentParabolicItem(i) {}
             }
             property QtObject metrics: QtObject {

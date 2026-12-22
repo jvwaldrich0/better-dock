@@ -256,10 +256,6 @@ Item{
     }
 
     onZoomScaleChanged: {
-        if ((zoomScale === appletItem.parabolic.factor.zoom) && !appletItem.parabolic.directRenderingEnabled) {
-            appletItem.parabolic.setDirectRenderingEnabled(true);
-        }
-
         if ((zoomScale > 1) && !appletItem.isZoomed) {
             appletItem.isZoomed = true;
             appletItem.animations.needBothAxis.addEvent(appletItem);
@@ -707,17 +703,14 @@ Item{
         }
     }
 
-    Behavior on zoomScale {
-        id: animatedScaleBehavior
-        enabled: !appletItem.parabolic.directRenderingEnabled || restoreAnimation.running
-        NumberAnimation {
-            duration: 3 * appletItem.animationTime
-            easing.type: Easing.OutCubic
-        }
+    function zoomTo(value) {
+        zoomFollower.follow(value);
     }
 
-    Behavior on zoomScale {
-        enabled: !animatedScaleBehavior.enabled
-        NumberAnimation { duration: 0 }
+    LatteComponents.SmoothFollower {
+        id: zoomFollower
+        target: wrapper
+        property: "zoomScale"
+        rate: appletItem.parabolic.followRate
     }
 }// Main task area // id:wrapper

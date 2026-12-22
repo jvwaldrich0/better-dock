@@ -35,10 +35,6 @@ Item {
                 abilityItem.abilities.thinTooltip.show(abilityItem.tooltipVisualParent, abilityItem.thinTooltipText);
             }
 
-            if (isParabolicEnabled) {
-                var vIndex = abilityItem.abilities.shortcuts.shortcutIndex(abilityItem.itemIndex);
-                abilityItem.abilities.parabolic.setCurrentParabolicItemIndex(vIndex);
-            }
 
             // mouseX/Y can not be trusted at this point
             //_parabolicArea.parabolicEntered(mouseX, mouseY);
@@ -72,7 +68,6 @@ Item {
         lastMouseX = mouseX;
         lastMouseY = mouseY;
 
-        restoreAnimation.stop();
 
         if (isThinTooltipEnabled) {
             abilityItem.abilities.thinTooltip.show(abilityItem.tooltipVisualParent, abilityItem.thinTooltipText);
@@ -101,15 +96,10 @@ Item {
                 return;
             }
 
-            if( ((abilityItem.parabolicItem.zoom === 1 || abilityItem.parabolicItem.zoom === abilityItem.abilities.parabolic.factor.zoom)
-                 && !abilityItem.abilities.parabolic.directRenderingEnabled)
-                    || abilityItem.abilities.parabolic.directRenderingEnabled) {
-
-                var step = Math.abs(lastParabolicPos-mousePos);
-                if (step >= abilityItem.abilities.animations.hoverPixelSensitivity){
-                    lastParabolicPos = mousePos;
-                    calculateParabolicScales(mousePos);
-                }
+            var step = Math.abs(lastParabolicPos-mousePos);
+            if (step >= abilityItem.abilities.animations.hoverPixelSensitivity){
+                lastParabolicPos = mousePos;
+                calculateParabolicScales(mousePos);
             }
         }
     }
@@ -141,7 +131,7 @@ Item {
         abilityItem.abilities.parabolic.applyParabolicEffect(index, currentMousePosition, length);
 
         if (!parabolicItem.isUpdatingOnlySpacers) {
-            abilityItem.parabolicItem.zoom = abilityItem.abilities.parabolic.factor.zoom;
+            abilityItem.parabolicItem.zoomTo(abilityItem.abilities.parabolic.factor.zoom);
         } else {
             var subSpacerScale = (abilityItem.abilities.parabolic.factor.zoom-1)/2;
 
@@ -158,7 +148,7 @@ Item {
                 hiddenSpacerLeft.nScale = subSpacerScale;
                 hiddenSpacerRight.nScale = subSpacerScale;
             } else {
-                abilityItem.parabolicItem.zoom = Math.max(1, nScale);
+                abilityItem.parabolicItem.zoomTo(Math.max(1, nScale));
             }
         }
     }

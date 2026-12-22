@@ -13,7 +13,7 @@
 
 [Install](#install) · [Using it](#using-it) · [Make it yours](#make-it-yours) · [Coming from Latte Dock](#coming-from-latte-dock) · [Credits](#credits)
 
-<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="The pointer slides along the dock and each icon grows as it passes; a click opens the calculator and another one minimizes it" width="820"></a>
+<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="The pointer slides along the dock and each icon grows as it passes; then, in the edit window, the dock changes from Island to Notch and back" width="820"></a>
 
 <sub>Recorded on X11. Click it for the video.</sub>
 
@@ -23,15 +23,16 @@
 
 Latte Dock was the dock many people used on Plasma, and its development stopped. A port brought it to Plasma 6, but only for Wayland. Better Dock picks it up from there.
 
-- **Zoom that follows the pointer.** Icons grow and shrink smoothly around it, by as much as you like.
+- **Zoom that follows the pointer.** Icons grow and shrink smoothly around it, by as much as you like, and never jump.
+- **Notch and Island.** A dock that grows out of the screen edge, or one that floats as a pill, made to match Dynamic Island.
 - **Wayland and X11.** The same build runs on both. Plasma itself supports X11 up to version 6.7.
 - **Apps and widgets together.** Any Plasma widget can sit next to your apps.
 - **Out of your way.** Always visible, hidden until you need it, or dodging only the windows that touch it.
 - **On any edge.** One dock or several, at the bottom, top, left or right, as a dock or as a full panel.
 
 <div align="center">
-<img src="docs/rest.webp" alt="The dock at rest, centered at the bottom of the screen" width="49%">
-<img src="docs/zoom.webp" alt="The same dock with the icons under the pointer zoomed in" width="49%">
+<img src="docs/island.webp" alt="Island: the dock floats as a black pill, with the icons under the pointer zoomed in" width="49%">
+<img src="docs/notch.webp" alt="Notch: the dock is joined to the bottom edge by two small curves" width="49%">
 </div>
 
 ## What this adds to the port
@@ -41,6 +42,10 @@ Latte Dock was the dock many people used on Plasma, and its development stopped.
 | **X11** | Zoom, auto-hide, dodging, blur and reserved space work on X11 again. |
 | **Blur in the right place** | On X11, the blur sits behind the dock instead of floating above it. |
 | **A dock that always comes back** | Some icon sizes, such as 58 px, could leave the dock hidden after a restart. |
+| **A new zoom** | Every icon follows the pointer as a spring: it starts softly, keeps its speed when you change direction and is the same at any refresh rate. |
+| **Notch and Island** | Two backgrounds next to the one of the Plasma theme, with eight colors or your own, on any edge of the screen. |
+| **A new edit window** | Dark, with the pages on the side and the backgrounds drawn, so you see what you pick. |
+| **Task options that work** | On Plasma 6, the Tasks page and the lists of the edit window didn't respond. |
 | **Its own identity** | Its own name, icon and settings, so it doesn't touch the ones from Latte Dock. |
 
 ## Install
@@ -114,7 +119,7 @@ Plasma's own panel may already use <kbd>Meta</kbd>+<kbd>1</kbd> to <kbd>9</kbd>.
 Right-click the dock and choose **Edit Dock…**. Changes show on the dock as you make them.
 
 <div align="center">
-<img src="docs/edit.webp" alt="Edit window over the dock, with location, alignment and visibility" width="49%">
+<img src="docs/edit.webp" alt="Edit window over the dock, on the Appearance page, with the three backgrounds, their colors and the size of the icons" width="49%">
 <img src="docs/layouts.webp" alt="Settings window with the list of layouts" width="49%">
 </div>
 
@@ -123,17 +128,19 @@ Right-click the dock and choose **Edit Dock…**. Changes show on the dock as yo
 | **Place** | The edge of the screen, the alignment, and which screen it follows. |
 | **Visibility** | Always visible, auto hide, dodge the active window, dodge maximized windows, windows go below, or a sidebar on demand, with its own delays. |
 | **Size** | Icon size, zoom, length, and the distance from the edge of the screen. |
-| **Look** | Background opacity, blur, rounded corners, shadows and colors that follow the window underneath. |
+| **Look** | Plasma theme, Notch or Island, and its color; background opacity, blur, rounded corners, shadows and colors that follow the window underneath. |
 | **Tasks** | What each mouse button does, window previews, grouping and badges. |
 | **Indicators** | The mark under open apps: Better Dock's own, Plasma's, or a tab style. |
 | **Layouts** | Save complete sets of docks and panels, switch between them, or give each Plasma activity its own. |
 
 <div align="center">
-<img src="docs/left.webp" alt="The dock on the left edge of the screen, zooming vertically" width="49%">
+<img src="docs/left.webp" alt="The dock as a Notch on the left edge of the screen, zooming vertically" width="49%">
 <img src="docs/menu.webp" alt="The dock's menu" width="49%">
 </div>
 
-Turn on **Advanced** at the top of the edit window to see every option.
+To change the background, open **Appearance** and pick one under **Style**. Going back to the Plasma theme brings back the size, corners and distance it had.
+
+Turn on **Advanced** at the bottom of the edit window to see every option.
 
 ## Coming from Latte Dock
 

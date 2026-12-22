@@ -5,8 +5,6 @@
 
 import QtQuick 2.7
 import QtQuick.Templates 2.0 as T
-import org.kde.ksvg 1.0 as KSvg
-import "private" as Private
 import org.kde.kirigami 2.20 as Kirigami
 
 T.Slider {
@@ -30,98 +28,56 @@ T.Slider {
     readonly property bool minimumInternalValueIsSet: (minimumInternalValue!==from && minimumInternalValue !== -10000)
     property int minimumInternalValue: -10000
 
-    KSvg.Svg {
-        id: grooveSvg
-        imagePath: "widgets/slider"
-        colorSet: KSvg.Svg.View
-    }
+    readonly property bool isUnderMinimum: minimumInternalValueIsSet && value < minimumInternalValue
 
-    KSvg.FrameSvgItem {
-        id: minimumValueGroove
-        imagePath: "widgets/slider"
-        prefix: "groove-highlight"
-        x: limitedX - width/2
-        y: parent.height/2 - height/2
-        width: parent.height * 0.6
-        height: 2
-        rotation: 90
-        visible: minimumInternalValueIsSet
+    hoverEnabled: true
+    opacity: enabled ? 1 : 0.4
 
-        readonly property int limitedX: limitedPer * parent.width
-        readonly property real limitedPer: ((minimumInternalValue-from)/(to-from))
-
-        opacity: {
-            if (control.enabled && minimumInternalValueIsSet && value < minimumInternalValue) {
-                return 0.3
-            }
-
-            if (control.enabled) {
-                return 1;
-            }
-
-            return 0.4;
-        }
-    }
-
-    handle: Item {
-        property bool horizontal: control.orientation === Qt.Horizontal
-        x: leftFixedPadding + (horizontal ? control.visualPosition * (control.availableWidth - width / 2) : (control.availableWidth - width) / 2)
-        y: topFixedPadding + (horizontal ? (control.availableHeight - height) / 2 : control.visualPosition * (control.availableHeight - height / 2))
-
-        width: firstHandle.naturalSize.width
-        height: firstHandle.naturalSize.height
-
-        property int leftFixedPadding: horizontal && control.visualPosition === 0 ? 0 : control.leftPadding
-        property int topFixedPadding: !horizontal && control.visualPosition === 0 ? 0 : control.topPadding
-
-        Private.RoundShadow {
-            anchors.fill: parent
-            imagePath: "widgets/slider"
-            focusElement: parent.horizontal ? "horizontal-slider-focus" : "vertical-slider-focus"
-            hoverElement: parent.horizontal ? "horizontal-slider-hover" : "vertical-slider-hover"
-            shadowElement: parent.horizontal ? "horizontal-slider-shadow" : "vertical-slider-shadow"
-            state: control.activeFocus ? "focus" : (control.hovered ? "hover" : "shadow")
-        }
-        KSvg.SvgItem {
-            id: firstHandle
-            anchors.fill: parent
-            svg: grooveSvg
-            elementId: parent.horizontal ? "horizontal-slider-handle" : "vertical-slider-handle"
-        }
-    }
-
-    background: KSvg.FrameSvgItem {
-        imagePath: "widgets/slider"
-        prefix: "groove"
+    handle: Rectangle {
         readonly property bool horizontal: control.orientation === Qt.Horizontal
-        implicitWidth: horizontal ? Kirigami.Units.gridUnit * 8 : margins.left + margins.right
-        implicitHeight: horizontal ? margins.top + margins.bottom : Kirigami.Units.gridUnit * 8
+        x: control.leftPadding + (horizontal ? control.visualPosition * (control.availableWidth - width) : (control.availableWidth - width) / 2)
+        y: control.topPadding + (horizontal ? (control.availableHeight - height) / 2 : control.visualPosition * (control.availableHeight - height))
+        implicitWidth: 16
+        implicitHeight: 16
+        radius: 8
+        color: Look.text
+        scale: control.pressed ? 1.2 : (control.hovered ? 1.1 : 1)
+        border.width: control.visualFocus ? 2 : 0
+        border.color: Look.accent
+
+        Behavior on scale { NumberAnimation { duration: Look.duration; easing.type: Easing.OutCubic } }
+    }
+
+    background: Rectangle {
+        readonly property bool horizontal: control.orientation === Qt.Horizontal
+        x: control.leftPadding + (horizontal ? 0 : (control.availableWidth - width) / 2)
+        y: control.topPadding + (horizontal ? (control.availableHeight - height) / 2 : 0)
+        implicitWidth: horizontal ? Kirigami.Units.gridUnit * 8 : 4
+        implicitHeight: horizontal ? 4 : Kirigami.Units.gridUnit * 8
         width: horizontal ? control.availableWidth : implicitWidth
         height: horizontal ? implicitHeight : control.availableHeight
-        anchors.centerIn: parent
-        scale: horizontal && control.mirrored ? -1 : 1
+        radius: 2
+        color: Look.buttonHover
 
-        KSvg.FrameSvgItem {
-            id: grooveHighlight
-            imagePath: "widgets/slider"
-            prefix: "groove-highlight"
-            x: parent.horizontal ? 0 : (parent.width - width) / 2
-            y: parent.horizontal ? (parent.height - height) / 2 : control.visualPosition * parent.height
-            width: parent.horizontal ? control.position * parent.width + invisibleSpacer : parent.width
-            height: parent.horizontal ? parent.height : control.position * parent.height + invisibleSpacer
-            opacity: {
-                if (control.enabled && minimumInternalValueIsSet && value < minimumInternalValue) {
-                    return 0.3
-                }
+        Rectangle {
+            x: parent.horizontal && control.mirrored ? parent.width - width : 0
+            y: parent.horizontal ? 0 : parent.height - height
+            width: parent.horizontal ? control.position * parent.width : parent.width
+            height: parent.horizontal ? parent.height : control.position * parent.height
+            radius: 2
+            color: Look.accent
+            opacity: control.isUnderMinimum ? 0.4 : 1
+        }
 
-                if (control.enabled) {
-                    return 1;
-                }
-
-                return 0.4;
-            }
-
-            property int invisibleSpacer: control.position === 0 ? 4 : 0
+        //! the smallest value that takes effect
+        Rectangle {
+            visible: control.minimumInternalValueIsSet
+            x: (control.minimumInternalValue - control.from) / (control.to - control.from) * parent.width
+            anchors.verticalCenter: parent.verticalCenter
+            width: 2
+            height: 12
+            radius: 1
+            color: Look.accent
         }
     }
 }

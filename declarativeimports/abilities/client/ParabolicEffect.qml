@@ -21,11 +21,9 @@ AbilityDefinition.ParabolicEffect {
     restoreZoomIsBlocked: bridge ? (bridge.parabolic.host.restoreZoomIsBlocked || local.restoreZoomIsBlocked) : local.restoreZoomIsBlocked
     currentParabolicItem: ref.parabolic.currentParabolicItem
     spread: ref.parabolic.spread
+    followRate: ref.parabolic.followRate
 
     readonly property bool isActive: bridge !== null
-    //! private properties can not go to definition because can not be made readonly in there
-    //! special care must be taken in order to be redefined in local properties
-    readonly property bool directRenderingEnabled: ref.parabolic._privates.directRenderingEnabled
     readonly property bool horizontal: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
     readonly property bool isHovered: {
         if (bridge && bridge.parabolic.host.currentParabolicItem) {
@@ -37,7 +35,6 @@ AbilityDefinition.ParabolicEffect {
 
     readonly property AbilityDefinition.ParabolicEffect local: AbilityDefinition.ParabolicEffect {
         id: _localref
-        readonly property bool directRenderingEnabled: _localref._privates.directRenderingEnabled
         spread: 3
     }
 
@@ -113,14 +110,6 @@ AbilityDefinition.ParabolicEffect {
         }
     }
 
-    function setDirectRenderingEnabled(value) {
-        if (bridge) {
-            bridge.parabolic.host.setDirectRenderingEnabled(value);
-        } else {
-            local._privates.directRenderingEnabled = value;
-        }
-    }
-
     function setCurrentParabolicItem(item) {
         if (bridge) {
             bridge.parabolic.host.setCurrentParabolicItem(item);
@@ -163,12 +152,6 @@ AbilityDefinition.ParabolicEffect {
         }
     }
 
-    function setCurrentParabolicItemIndex(index) {
-        if (bridge) {
-            bridge.parabolic.host.setCurrentParabolicItemIndex(index);
-        }
-    }
-
     function invkClearZoom() {
         if (parabolic.restoreZoomIsBlocked) {
             return
@@ -196,7 +179,6 @@ AbilityDefinition.ParabolicEffect {
                 return;
             }
 
-            setDirectRenderingEnabled(false);
             parabolic.invkClearZoom();
         }
     }

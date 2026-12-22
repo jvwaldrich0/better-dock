@@ -10,6 +10,8 @@ import QtQuick.Layouts 1.1
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kirigami 2.20 as Kirigami
 
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
+
 Item{
     id: button
     width: visibleButton.width
@@ -30,30 +32,13 @@ Item{
     readonly property color appliedBackgroundColor: checked ? checkedBackgroundColor : backgroundColor
     readonly property color appliedBorderColor: checked ? checkedBorderColor : borderColor
 
-    readonly property color textColor: containsMouse ? latteView.colorizer.buttonTextColor : settingsRoot.textColor
-    readonly property color backgroundColor: containsMouse ? hoveredBackground :  normalBackground
-    readonly property color borderColor: containsMouse ? hoveredBorder : normalBorder// "transparent"
+    readonly property color textColor: LatteComponents.Look.text
+    readonly property color backgroundColor: containsMouse ? LatteComponents.Look.buttonHover : LatteComponents.Look.window
+    readonly property color borderColor: LatteComponents.Look.line
 
-    readonly property color checkedTextColor: latteView.colorizer.buttonTextColor
-    readonly property color checkedBackgroundColor: latteView.colorizer.buttonFocusColor
-    readonly property color checkedBorderColor: hoveredBorder //"transparent" //checkedTextColor
-
-    readonly property color normalBackground: Qt.rgba(latteView.colorizer.buttonHoverColor.r,
-                                                      latteView.colorizer.buttonHoverColor.g,
-                                                      latteView.colorizer.buttonHoverColor.b,
-                                                      0.04)
-
-    readonly property color hoveredBackground: Qt.rgba(latteView.colorizer.buttonHoverColor.r,
-                                                       latteView.colorizer.buttonHoverColor.g,
-                                                       latteView.colorizer.buttonHoverColor.b,
-                                                       0.7)
-
-    readonly property color normalBorder: Qt.rgba(settingsRoot.textColor.r,
-                                                  settingsRoot.textColor.g,
-                                                  settingsRoot.textColor.b,
-                                                  0.7)
-
-    readonly property color hoveredBorder: "#222222"
+    readonly property color checkedTextColor: LatteComponents.Look.accentText
+    readonly property color checkedBackgroundColor: LatteComponents.Look.accent
+    readonly property color checkedBorderColor: checkedBackgroundColor
 
     property Component icon
 
@@ -64,12 +49,14 @@ Item{
 
         Rectangle {
             id: visibleButton
-            width: buttonRow.width + 4 * margin
+            width: buttonRow.width + 6 * margin
             height: buttonRow.height + 2 * margin
-            radius: 2
+            radius: height / 2
             color: appliedBackgroundColor
             border.width: 1
             border.color: appliedBorderColor
+
+            Behavior on color { ColorAnimation { duration: LatteComponents.Look.duration } }
 
             readonly property int margin: Kirigami.Units.smallSpacing
 

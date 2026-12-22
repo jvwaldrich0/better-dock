@@ -233,28 +233,10 @@ void SecondaryConfigView::updateEffects()
         return;
     }
 
-    if (!m_background) {
-        m_background = new KSvg::FrameSvg(this);
-    }
-
-    if (m_background->imagePath() != QStringLiteral("dialogs/background")) {
-        m_background->setImagePath(QStringLiteral("dialogs/background"));
-    }
-
-    m_background->setEnabledBorders(m_enabledBorders);
-    m_background->resizeFrame(size());
-
-    QRegion mask = m_background->mask();
-
-    QRegion fixedMask = mask.isNull() ? QRegion(QRect(0,0,width(),height())) : mask;
-
-    if (!fixedMask.isEmpty()) {
-        setMask(fixedMask);
-    } else {
-        setMask(QRegion());
-    }
-
-    KWindowEffects::enableBlurBehind(this, true, fixedMask);
+    //! The window is transparent and draws its own rounded panel, shadow included. Without
+    //! compositing the panel fills the window. Neither case needs a mask.
+    setMask(QRegion());
+    KWindowEffects::enableBlurBehind(this, false);
 }
 
 //!BEGIN borders
@@ -289,8 +271,6 @@ void SecondaryConfigView::updateEnabledBorders()
 
     if (m_enabledBorders != borders) {
         m_enabledBorders = borders;
-
-        m_corona->dialogShadows()->addWindow(this, m_enabledBorders);
 
         Q_EMIT enabledBordersChanged();
     }

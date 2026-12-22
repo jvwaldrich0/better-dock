@@ -1,6 +1,6 @@
 // Coverage for the containment's ParabolicEffectPrivate ability. The component
 // extends AbilityHost.ParabolicEffect (so restoreZoomIsBlocked, currentParabolicItem,
-// directRenderingEnabled, sglClearZoom and the start/stopRestoreZoomTimer methods are
+// sglClearZoom and the start/stopRestoreZoomTimer methods are
 // real inherited members) and adds the restore-zoom bookkeeping plus a 50ms restore
 // timer. It reads a handful of unqualified context names — root (Connections fallback
 // target + the isBindingUpdateEnabled drag guard), animations, debug, layouts, view,
@@ -40,7 +40,10 @@ TestCase {
     // `animations` and `settings` are declared slots on the component (Item/QtObject)
     // that this file never dereferences itself; supply benign mocks so they're non-null
     // and shaped like the real abilities rather than catch-alls.
-    Item { id: animations }
+    Item {
+        id: animations
+        property QtObject speedFactor: QtObject { property real current: 1 }
+    }
     QtObject { id: settings }
 
     // `layouts` is the component's `property Item layouts` slot. It feeds the
@@ -129,16 +132,6 @@ TestCase {
         compare(t.running, false);
     }
 
-    // setDirectRenderingEnabled writes _privates.directRenderingEnabled, observable via
-    // the inherited readonly directRenderingEnabled alias.
-    function test_setDirectRenderingEnabled() {
-        const m = make();
-        m.setDirectRenderingEnabled(true);
-        compare(m.directRenderingEnabled, true);
-        m.setDirectRenderingEnabled(false);
-        compare(m.directRenderingEnabled, false);
-    }
-
     // setCurrentParabolicItem forwards into view.parabolic.currentItem.
     function test_setCurrentParabolicItem() {
         const m = make();
@@ -148,28 +141,24 @@ TestCase {
         compare(viewParabolicObj.currentItem, marker);
     }
 
-    // setCurrentParabolicItemIndex records lastParabolicItemIndex every call, and on a
-    // rapid jump (>=2 indices, direct-rendering off, both indices valid) flips
-    // direct-rendering on via setDirectRenderingEnabled.
-    function test_setCurrentParabolicItemIndex() {
+    // followRate: gentle until the pointer has been over an item for a moment, then quicker; the
+    // user's animation speed divides it, and without animations it is 0, which means instant.
+    function test_followRate_pacesArrivalAndTracking() {
         const m = make();
-        m.setDirectRenderingEnabled(false);
-        m.lastParabolicItemIndex = -1;
+        compare(m.followRate, m.arrivalRate);
 
-        // first call: lastIndex was -1 so the rapid-movement guard is skipped, index recorded.
-        m.setCurrentParabolicItemIndex(0);
-        compare(m.lastParabolicItemIndex, 0);
-        compare(m.directRenderingEnabled, false);
+        m.currentParabolicItem = animations;
+        verify(m.followRate < m.trackingRate, "the rate must not jump when the pointer arrives");
+        tryCompare(m, "followRate", m.trackingRate, 3000);
 
-        // small step (0 -> 1): abs diff 1 < 2, no direct rendering.
-        m.setCurrentParabolicItemIndex(1);
-        compare(m.lastParabolicItemIndex, 1);
-        compare(m.directRenderingEnabled, false);
+        m.currentParabolicItem = null;
+        tryCompare(m, "followRate", m.arrivalRate, 3000);
 
-        // rapid jump (1 -> 5): abs diff 4 >= 2 -> direct rendering switches on.
-        m.setCurrentParabolicItemIndex(5);
-        compare(m.lastParabolicItemIndex, 5);
-        compare(m.directRenderingEnabled, true);
+        animations.speedFactor.current = 2;
+        compare(m.followRate, m.arrivalRate / 2);
+        animations.speedFactor.current = 0;
+        compare(m.followRate, 0);
+        animations.speedFactor.current = 1;
     }
 
     // onRestoreZoomIsBlockedChanged: clearing the blocked flag starts the restore timer
@@ -250,9 +239,8 @@ TestCase {
     }
 
     // restoreZoomTimer onTriggered (full body, not the early return): with the zoom not
-    // blocked and no current item, it resets lastParabolicItemIndex, turns direct
-    // rendering off, and emits sglClearZoom. Shrink the interval and assert the signal
-    // fired plus the side effects.
+    // blocked and no current item, it emits sglClearZoom. Shrink the interval and assert
+    // the signal fired.
     function test_restoreZoomTimer_triggered() {
         const m = make();
         const t = restoreTimer(m);
@@ -260,8 +248,6 @@ TestCase {
 
         m.restoreZoomIsBlocked = false;
         m.currentParabolicItem = null;
-        m.setDirectRenderingEnabled(true);
-        m.lastParabolicItemIndex = 7;
         debug.timersEnabled = false;
 
         const spy = createTemporaryObject(spyComp, root,
@@ -274,12 +260,10 @@ TestCase {
 
         tryVerify(function() { return spy.count >= 1; }, 2000,
                   "restore timer never emitted sglClearZoom");
-        compare(m.lastParabolicItemIndex, -1);
-        compare(m.directRenderingEnabled, false);
     }
 
     // restoreZoomTimer onTriggered early-return branch: when a current item is present
-    // the handler returns immediately — no sglClearZoom, lastParabolicItemIndex kept.
+    // the handler returns immediately — no sglClearZoom.
     function test_restoreZoomTimer_triggered_earlyReturn() {
         const m = make();
         const t = restoreTimer(m);
@@ -287,8 +271,6 @@ TestCase {
 
         m.restoreZoomIsBlocked = false;
         m.currentParabolicItem = animations; // present -> early return
-        m.setDirectRenderingEnabled(true);
-        m.lastParabolicItemIndex = 7;
 
         const spy = createTemporaryObject(spyComp, root,
                                           {target: m, signalName: "sglClearZoom"});
@@ -301,8 +283,6 @@ TestCase {
         // Give the timer time to fire; the early-return path leaves everything untouched.
         wait(200);
         compare(spy.count, 0);
-        compare(m.lastParabolicItemIndex, 7);
-        compare(m.directRenderingEnabled, true);
     }
 
     Component {

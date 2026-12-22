@@ -20,15 +20,16 @@ import org.kde.kirigami 2.20 as Kirigami
 
 PlasmaComponents.Page {
     id: page
-    width: content.width + content.Layout.leftMargin * 2
-    height: content.height + Kirigami.Units.smallSpacing * 2
+    width: dialog.pageWidth
+    height: content.height + 24
+    background: null
 
     ColumnLayout {
         id: content       
-        width: (dialog.appliedWidth - Kirigami.Units.smallSpacing * 2) - Layout.leftMargin * 2
+        width: dialog.pageWidth
         spacing: dialog.subGroupSpacing
         anchors.horizontalCenter: parent.horizontalCenter
-        Layout.leftMargin: Kirigami.Units.smallSpacing * 2
+        Layout.leftMargin: dialog.cardPadding
 
         //! BEGIN: Inline Dock/Panel Type, it is used only when the secondary window
         //! overlaps the main dock config window
@@ -72,9 +73,9 @@ PlasmaComponents.Page {
             RowLayout {
                 id: screenRow
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 3
-                spacing: 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
+                spacing: 6
                 visible: screensCount > 1 || dialog.advancedLevel
 
                 property int screensCount: 1
@@ -170,15 +171,15 @@ PlasmaComponents.Page {
             RowLayout {
                 id: locationLayout
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 Layout.topMargin: screenRow.visible ? Kirigami.Units.smallSpacing : 0
                 LayoutMirroring.enabled: false
-                spacing: 2
+                spacing: 6
 
                 readonly property int buttonSize: (dialog.optionsWidth - (spacing * 3)) / 4
 
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     id: bottomEdgeBtn
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
@@ -196,7 +197,7 @@ PlasmaComponents.Page {
                         }
                     }
                 }
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     id: leftEdgeBtn
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
@@ -214,7 +215,7 @@ PlasmaComponents.Page {
                         }
                     }
                 }
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     id: topEdgeBtn
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
@@ -232,7 +233,7 @@ PlasmaComponents.Page {
                         }
                     }
                 }
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     id: rightEdgeBtn
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
@@ -266,15 +267,15 @@ PlasmaComponents.Page {
             RowLayout {
                 id: alignmentRow
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 LayoutMirroring.enabled: false
-                spacing: 2
+                spacing: 6
 
                 readonly property int configAlignment: plasmoid.configuration.alignment
                 readonly property int buttonSize: (dialog.optionsWidth - (spacing * 3)) / 4
 
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
                     text: panelIsVertical ? i18nc("top alignment", "Top") : i18nc("left alignment", "Left")
@@ -288,7 +289,7 @@ PlasmaComponents.Page {
                         latteView.positioner.setNextLocation("", latteView.screensGroup, "", PlasmaCore.Types.Floating, alignment);
                     }
                 }
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
                     text: i18nc("center alignment", "Center")
@@ -302,7 +303,7 @@ PlasmaComponents.Page {
                         latteView.positioner.setNextLocation("", latteView.screensGroup, "", PlasmaCore.Types.Floating, alignment);
                     }
                 }
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
                     text: panelIsVertical ? i18nc("bottom alignment", "Bottom") : i18nc("right alignment", "Right")
@@ -317,7 +318,7 @@ PlasmaComponents.Page {
                     }
                 }
 
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
                     text: i18nc("justify alignment", "Justify")
@@ -346,17 +347,17 @@ PlasmaComponents.Page {
 
             GridLayout {
                 width: parent.width
-                rowSpacing: 1
-                columnSpacing: 2
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                rowSpacing: 6
+                columnSpacing: 6
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
 
                 columns: 2
 
                 property int mode: latteView.visibility.mode
                 readonly property int buttonSize: (dialog.optionsWidth - (columnSpacing)) / 2
 
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     id:alwaysVisibleBtn
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
@@ -370,7 +371,7 @@ PlasmaComponents.Page {
                         latteView.visibility.mode = mode;
                     }
                 }
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
                     text: i18n("Auto Hide")
@@ -383,7 +384,7 @@ PlasmaComponents.Page {
                         latteView.visibility.mode = mode;
                     }
                 }
-                PlasmaComponents.Button {
+                LatteComponents.Button {
                     Layout.minimumWidth: parent.buttonSize
                     Layout.maximumWidth: Layout.minimumWidth
                     text: i18n("Dodge Active")
@@ -502,11 +503,11 @@ PlasmaComponents.Page {
                 width: dialog.optionsWidth
                 Layout.minimumWidth: dialog.optionsWidth
                 Layout.maximumWidth: dialog.optionsWidth
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 Layout.topMargin: Kirigami.Units.smallSpacing
 
-                spacing: 2
+                spacing: 6
 
                 readonly property bool overlap: showContainer.overlap || hideContainer.overlap
 
@@ -587,8 +588,8 @@ PlasmaComponents.Page {
 
             ColumnLayout {
                 id: actionsPropertiesColumn
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 spacing: 0
 
                 readonly property int maxLabelWidth: Math.max(trackActiveLbl.implicitWidth,
@@ -639,7 +640,7 @@ PlasmaComponents.Page {
                             text: i18n("Left Button")
                         }
 
-                        PlasmaComponents.Button {
+                        LatteComponents.Button {
                             Layout.fillWidth: true
                             text: i18n("Drag Active Window")
                             checkable: true
@@ -665,7 +666,7 @@ PlasmaComponents.Page {
                             text: i18n("Middle Button")
                         }
 
-                        PlasmaComponents.Button {
+                        LatteComponents.Button {
                             Layout.fillWidth: true
                             text: i18n("Close Active Window")
                             checkable: true
@@ -781,13 +782,14 @@ PlasmaComponents.Page {
 
             LatteComponents.SubHeader {
                 id: floatingSubCategory
+                Layout.leftMargin: dialog.cardPadding
                 text: i18n("Floating")
                 enabled: plasmoid.configuration.screenEdgeMargin >= 0
             }
 
             LatteComponents.CheckBoxesColumn {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
                 enabled: floatingSubCategory.enabled
 
                 LatteComponents.CheckBoxesColumn {
@@ -845,8 +847,8 @@ PlasmaComponents.Page {
             }
 
             LatteComponents.CheckBoxesColumn {
-                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
-                Layout.rightMargin: Kirigami.Units.smallSpacing * 2
+                Layout.leftMargin: dialog.cardPadding
+                Layout.rightMargin: dialog.cardPadding
 
                 LatteComponents.CheckBox {
                     Layout.maximumWidth: dialog.optionsWidth

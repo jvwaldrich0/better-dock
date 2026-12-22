@@ -5,19 +5,33 @@
 
 import QtQuick 2.7
 import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.kirigami 2.20 as Kirigami
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
-Rectangle {
+//! The corner of the window that resizes it, an arc that follows the rounded edge of the panel
+Item {
     id: _corner
-    width: 22
-    height: width
-    anchors.horizontalCenter: parent.right
-    anchors.verticalCenter: parent.top
-    rotation: 45
-    color: resizeWindowMouseArea.isActive ? Kirigami.Theme.focusColor : Kirigami.Theme.textColor
-    opacity: resizeWindowMouseArea.isActive ? 1 : 0.2
+    width: 30
+    height: 30
+    anchors.top: parent.top
+    anchors.left: atRight ? undefined : parent.left
+    anchors.right: atRight ? parent.right : undefined
+    clip: true
 
+    readonly property bool atRight: plasmoid.location === PlasmaCore.Types.LeftEdge
     readonly property alias isActive: resizeWindowMouseArea.isActive
+
+    Rectangle {
+        x: _corner.atRight ? _corner.width - width : 0
+        width: 80
+        height: 80
+        radius: LatteComponents.Look.windowRadius
+        color: "transparent"
+        border.width: 3
+        border.color: resizeWindowMouseArea.isActive ? LatteComponents.Look.accent : LatteComponents.Look.text
+        opacity: resizeWindowMouseArea.isActive ? 1 : 0.18
+
+        Behavior on opacity { NumberAnimation { duration: LatteComponents.Look.duration } }
+    }
 
     MouseArea {
         id: resizeWindowMouseArea
@@ -41,15 +55,9 @@ Rectangle {
 
         onPressed: (mouse) => {
             if (pressed) {
-                var scenePos = mapToGlobal(mouse.x, mouse.y);
-
-                if (plasmoid.location !== PlasmaCore.Types.LeftEdge) {
-                    initGlobalX = viewConfig.x + mouse.x;
-                    initGlobalY = viewConfig.y + mouse.y;
-                } else {
-                    initGlobalX = viewConfig.x + mouse.x;
-                    initGlobalY = viewConfig.y + mouse.y;
-                }
+                var pos = mapToItem(dialog, mouse.x, mouse.y);
+                initGlobalX = viewConfig.x + pos.x;
+                initGlobalY = viewConfig.y + pos.y;
 
                 initWidth = dialog.width;
                 initHeight = dialog.height;
@@ -61,14 +69,9 @@ Rectangle {
 
         onPositionChanged: (mouse) => {
             if (pressed && initialized) {
-                var scenePos = mapToGlobal(mouse.x, mouse.y);
-                if (plasmoid.location !== PlasmaCore.Types.LeftEdge) {
-                    curGlobalX = viewConfig.x + mouse.x;
-                    curGlobalY = viewConfig.y + mouse.y;
-                } else {
-                    curGlobalX = viewConfig.x + mouse.x;
-                    curGlobalY = viewConfig.y + mouse.y;
-                }
+                var pos = mapToItem(dialog, mouse.x, mouse.y);
+                curGlobalX = viewConfig.x + pos.x;
+                curGlobalY = viewConfig.y + pos.y;
 
                 var differX = 0;
 
@@ -125,43 +128,4 @@ Rectangle {
             viewConfig.syncGeometry();
         }
     }
-
-    states:[
-        State{
-            name: "bottom"
-            when: plasmoid.location === PlasmaCore.Types.BottomEdge
-
-            AnchorChanges{
-                target: _corner;
-                anchors.horizontalCenter: parent.left; anchors.verticalCenter: parent.top;
-            }
-        },
-        State{
-            name: "top"
-            when: plasmoid.location === PlasmaCore.Types.TopEdge
-
-            AnchorChanges{
-                target: _corner;
-                anchors.horizontalCenter: parent.left; anchors.verticalCenter: parent.top;
-            }
-        },
-        State{
-            name: "left"
-            when: plasmoid.location === PlasmaCore.Types.LeftEdge
-
-            AnchorChanges{
-                target: _corner;
-                anchors.horizontalCenter: parent.right; anchors.verticalCenter: parent.top;
-            }
-        },
-        State{
-            name: "right"
-            when: plasmoid.location === PlasmaCore.Types.RightEdge
-
-            AnchorChanges{
-                target: _corner;
-                anchors.horizontalCenter: parent.left; anchors.verticalCenter: parent.top;
-            }
-        }
-    ]
 }

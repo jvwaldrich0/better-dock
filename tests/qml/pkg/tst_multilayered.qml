@@ -36,6 +36,7 @@ TestCase {
     property bool isHorizontal: true
     property bool isVertical: false
     property bool useThemePanel: true
+    property int backgroundStyle: 0
     property bool behaveAsPlasmaPanel: false
     property bool behaveAsDockWithMask: true
     property bool screenEdgeMarginEnabled: false
@@ -104,6 +105,7 @@ TestCase {
         id: colorizerManager
         property color backgroundColor: "black"
         property color outlineColor: "white"
+        property real backgroundColorBrightness: 0
         property bool mustBeShown: false
         property var applyTheme: undefined
     }
@@ -158,6 +160,7 @@ TestCase {
     function cleanup() {
         root.isHorizontal = true;
         root.isVertical = false;
+        root.backgroundStyle = 0;
         metrics.margin.length = 0;
         indicators.info.backgroundCornerMargin = 1;
         latteView.effects.enabledBorders = 0;
@@ -349,5 +352,38 @@ TestCase {
         sb.prefix = "KEEP";             // FrameSvgItem normalizes this to ["KEEP"]
         sb.repaintNeeded();
         compare(sb.prefix, ["KEEP"]);   // gated out, prefix preserved (not reset)
+    }
+
+    function islandShape(obj) {
+        for (var i = 0; i < obj.children.length; ++i) {
+            const item = obj.children[i].item;
+            if (item && item.hasOwnProperty("pill")) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    // Notch and Island are drawn by one shape, which goes from one to the other; the Plasma theme
+    // doesn't have it, and its own frame goes away while the shape is there.
+    function test_backgroundStyles_drawTheShape() {
+        const obj = make();
+        verify(!obj.isStyled);
+        compare(islandShape(obj), null);
+
+        root.backgroundStyle = 1;
+        verify(obj.isNotch);
+        const shape = islandShape(obj);
+        verify(shape, "the Notch is not drawn");
+        compare(shape.pill, 0);
+        verify(Qt.colorEqual(shape.fillColor, colorizerManager.backgroundColor));
+
+        root.backgroundStyle = 2;
+        verify(obj.isIsland);
+        verify(shape.pill < 1, "the Notch must turn into the Island step by step");
+        tryCompare(shape, "pill", 1, 3000);
+
+        root.backgroundStyle = 0;
+        compare(islandShape(obj), null);
     }
 }
