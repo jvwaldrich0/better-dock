@@ -1,28 +1,21 @@
-# <img src="logo.png" width="48"/> Latte Dock
+# Better Dock
 
-Latte is a dock based on plasma frameworks that provides an elegant and intuitive experience for your tasks and plasmoids. It animates its contents by using parabolic zoom effect and tries to be there only when it is needed.
+A dock for KDE Plasma with parabolic zoom, created and maintained by [João V. Waldrich](https://github.com/jvwaldrich0).
 
-**"Art in Coffee"**
+Better Dock is based on [Latte Dock](https://invent.kde.org/plasma/latte-dock), by Michail Vourlakos and contributors, and on its [Plasma 6 port](https://github.com/CaptSilver/latte-dock-qt6), by David Goree. It is an independent project: neither Latte Dock's authors nor KDE maintain or endorse it. See [AUTHORS.md](AUTHORS.md) for the full credits.
 
-> This is the **Plasma 6 port** of Latte Dock, rebuilt on **Qt 6 and KDE Frameworks 6**. The original Latte stopped at Plasma 5 / Qt 5 and never made the jump to Plasma 6, so this fork picks it up from there. It's developed and tested on Wayland. This fork also brings back the X11 session, which Plasma itself supports up to 6.7.
+> **Early days.** The code is still very close to the Plasma 6 port, and the program, its packages and its settings still use the `latte-dock` name. Don't install it next to Latte Dock yet: they would overwrite each other.
 
-Screenshots
+What is different so far
 ===========
 
-![](https://cdn.kde.org/screenshots/latte-dock/latte-dock_regular.png)
-
-![](https://cdn.kde.org/screenshots/latte-dock/latte-dock_settings.png)
-
-Development
-============
-
-- This Plasma 6 fork — open issues and pull requests here: https://github.com/CaptSilver/latte-dock-qt6
-- The original (Plasma 5 / Qt 5) upstream, kept for history: https://invent.kde.org/plasma/latte-dock
+- **X11 sessions work again**, next to Wayland. Plasma itself supports X11 up to 6.7.
+- **The blur sits behind the dock on X11**, instead of floating above it.
 
 Installation
 ============
 
-There aren't any distro packages for the Plasma 6 port yet, so you'll build it yourself. One thing to watch: the `latte-dock` package already in your distro's repos is the old Plasma 5 build — it won't run on Plasma 6.
+There aren't any packages yet, so you'll build it yourself.
 
 ### What you need
 
@@ -43,8 +36,8 @@ Grab the matching `-dev` / `-devel` packages for those. If you're already on a P
 ### Building it
 
 ```
-git clone https://github.com/CaptSilver/latte-dock-qt6.git
-cd latte-dock-qt6
+git clone https://github.com/jvwaldrich0/better-dock.git
+cd better-dock
 cmake -B build -DCMAKE_INSTALL_PREFIX=/usr -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)
 sudo cmake --install build
@@ -58,20 +51,15 @@ The tests are built by default. If you only want the dock, add `-DBUILD_TESTING=
 
 `ctest --test-dir build` runs the suite. The QML tests need `org.kde.plasma.plasmoid` and `org.kde.plasma.configuration` as importable QML modules, which libplasma ships from 6.5 on. Against an older libplasma (openSUSE Leap 16.0 has 6.4.2) the test build also compiles a `qmltestrunner` replacement that makes libplasma register those types itself, and that needs the Qt 6 QuickTest development package (`qt6-quicktest-devel` on openSUSE, `qt6-qtdeclarative-devel` on Fedora, `qt6-declarative-dev` on Debian and Ubuntu). Configure stops with a message if it is missing. On libplasma 6.5 and newer nothing extra is built. The `coveragepytests` entry tests the coverage scripts and needs pytest for the system `python3` (`python3-pytest` on Fedora, Debian and Ubuntu); without it that entry fails.
 
-## Run Latte-Dock
+## Running it
 
-Latte is now ready to be used by executing 
 ```
 latte-dock
 ```
 
-or activating **Latte Dock** from the applications menu.
+or open **Latte Dock** from the applications menu. The name will change along with the rest of the project.
 
-
-Contributors
+License
 ============
-[Michail Vourlakos](https://github.com/psifidotos) and [Smith AR](https://github.com/audoban): original Latte Dock.
 
-[David Goree](https://github.com/CaptSilver): the Qt 6 / Plasma 6 port.
-
-[Varlesh](https://github.com/varlesh): Logos and Icons.
+GPL-2.0-or-later, as in Latte Dock; the text is in [LICENSE](LICENSE). A few files use other compatible licenses, stated at the top of each one or in `.reuse/dep5`, with the texts in [LICENSES](LICENSES).
