@@ -103,7 +103,7 @@ TestCase {
         property var launchers: []
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/Launchers.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/Launchers.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

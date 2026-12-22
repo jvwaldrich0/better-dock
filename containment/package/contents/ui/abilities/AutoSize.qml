@@ -7,7 +7,7 @@ import QtQuick 2.8
 
 import org.kde.plasma.plasmoid 2.0
 
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 
 Item {
     id: sizer
@@ -30,6 +30,7 @@ Item {
     readonly property bool inAutoSizeAnimation: !inCalculatedIconSize
 
     readonly property int automaticStep: 8
+    readonly property int minimumIconSize: 16
     readonly property int historyMaxSize: 10
     readonly property int historyMinSize: 4
 
@@ -148,6 +149,15 @@ Item {
     }
 
 
+    //! Sizes that are not multiples of the step must not jump over the limits
+    function smallerIconSize(size) {
+        return Math.max(minimumIconSize, size - automaticStep);
+    }
+
+    function biggerIconSize(size) {
+        return Math.min(metrics.maxIconSize, size + automaticStep);
+    }
+
     function updateIconSize() {
         if (!isActive && iconSize !== -1) {
             // restore original icon size
@@ -191,11 +201,11 @@ Item {
                 var nextIconSize = metrics.maxIconSize;
 
                 do {
-                    nextIconSize = nextIconSize - automaticStep;
+                    nextIconSize = smallerIconSize(nextIconSize);
                     var factor = nextIconSize / metrics.iconSize;
                     var nextLength = factor * layoutLength;
 
-                } while ( (nextLength>toShrinkLimit) && (nextIconSize !== 16));
+                } while ( (nextLength>toShrinkLimit) && (nextIconSize > minimumIconSize));
 
                 var intLength = Math.round(layoutLength);
                 var intNextLength = Math.round(nextLength);
@@ -212,14 +222,14 @@ Item {
                 var foundGoodSize = -1;
 
                 do {
-                    nextIconSize2 = nextIconSize2 + automaticStep;
+                    nextIconSize2 = biggerIconSize(nextIconSize2);
                     var factor2 = nextIconSize2 / iconSize;
                     var nextLength2 = factor2 * layoutLength;
 
                     if (nextLength2 < toGrowLimit) {
                         foundGoodSize = nextIconSize2;
                     }
-                } while ( (nextLength2<toGrowLimit) && (nextIconSize2 !== metrics.maxIconSize ));
+                } while ( (nextLength2<toGrowLimit) && (nextIconSize2 < metrics.maxIconSize));
 
                 var intLength2 = Math.round(layoutLength);
                 var intNextLength2 = Math.round(nextLength2);

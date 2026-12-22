@@ -6,7 +6,7 @@
 
 import QtQuick 2.0
 
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 
 MouseArea {
     property var modelIndex

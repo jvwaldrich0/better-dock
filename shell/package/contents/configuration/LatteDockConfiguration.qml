@@ -14,8 +14,8 @@ import org.kde.ksvg 1.0 as KSvg
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.plasma.components 3.0 as PlasmaComponents3
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 import "pages" as Pages
 import "../controls" as LatteExtraControls
@@ -171,27 +171,29 @@ Loader {
 
                 spacing: 0
 
-                Item {
+                RowLayout {
                     id: trademark
                     Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                     Layout.fillWidth: false
                     Layout.topMargin: Kirigami.Units.smallSpacing
-                    Layout.preferredWidth: width
-                    Layout.preferredHeight: height
-
-                    width: latteTrademark.width + Kirigami.Units.smallSpacing
-                    height: trademarkHeight
-
-                    readonly property int trademarkHeight: 48
+                    Layout.leftMargin: Kirigami.Units.smallSpacing
+                    spacing: Kirigami.Units.smallSpacing * 2
 
                     KSvg.SvgItem{
-                        id: latteTrademark
-                        width: Qt.application.layoutDirection !== Qt.RightToLeft ? Math.ceil(1.70 * height) : height
-                        height: trademark.height
+                        id: trademarkIcon
+                        Layout.preferredWidth: 48
+                        Layout.preferredHeight: 48
 
                         svg: KSvg.Svg{
-                            imagePath: Qt.application.layoutDirection !== Qt.RightToLeft ? universalSettings.trademarkPath() : universalSettings.trademarkIconPath()
+                            imagePath: universalSettings.trademarkIconPath()
                         }
+                    }
+
+                    PlasmaComponents3.Label {
+                        text: "Better Dock"
+                        textFormat: Text.PlainText
+                        font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.6
+                        font.weight: Font.DemiBold
                     }
                 }
 

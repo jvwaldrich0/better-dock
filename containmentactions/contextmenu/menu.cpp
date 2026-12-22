@@ -75,7 +75,7 @@ void Menu::restore(const KConfigGroup &config)
 
     m_actions[QLatin1String(Latte::Data::ContextMenu::SECTIONACTION)] = new QAction(this);
     m_actions[QLatin1String(Latte::Data::ContextMenu::SECTIONACTION)]->setSeparator(true);
-    m_actions[QLatin1String(Latte::Data::ContextMenu::SECTIONACTION)]->setText(QStringLiteral("Latte"));
+    m_actions[QLatin1String(Latte::Data::ContextMenu::SECTIONACTION)]->setText(QStringLiteral("Better Dock"));
 
     m_actions[QLatin1String(Latte::Data::ContextMenu::SEPARATOR1ACTION)] = new QAction(this);
     m_actions[QLatin1String(Latte::Data::ContextMenu::SEPARATOR1ACTION)]->setSeparator(true);
@@ -105,7 +105,7 @@ void Menu::restore(const KConfigGroup &config)
 
 
     //! Quit Application
-    m_actions[QLatin1String(Latte::Data::ContextMenu::QUITLATTEACTION)] = new QAction(QIcon::fromTheme(QStringLiteral("application-exit")), i18nc("quit application", "Quit &Latte"));
+    m_actions[QLatin1String(Latte::Data::ContextMenu::QUITLATTEACTION)] = new QAction(QIcon::fromTheme(QStringLiteral("application-exit")), i18nc("quit application", "Quit &Better Dock"));
     connect(m_actions[QLatin1String(Latte::Data::ContextMenu::QUITLATTEACTION)], &QAction::triggered, this, &Menu::quitApplication);
 
     //! Layouts submenu
@@ -139,9 +139,9 @@ void Menu::restore(const KConfigGroup &config)
     connect(m_moveToLayoutMenu, &QMenu::triggered, this, &Menu::moveToLayout);
 
     //! Configure Latte
-    m_actions[QLatin1String(Latte::Data::ContextMenu::PREFERENCESACTION)] = new QAction(QIcon::fromTheme(QStringLiteral("configure")), i18nc("global settings window", "&Configure Latte..."), this);
+    m_actions[QLatin1String(Latte::Data::ContextMenu::PREFERENCESACTION)] = new QAction(QIcon::fromTheme(QStringLiteral("configure")), i18nc("global settings window", "&Configure Better Dock..."), this);
     connect(m_actions[QLatin1String(Latte::Data::ContextMenu::PREFERENCESACTION)], &QAction::triggered, [=](){
-        QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+        QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
         if (iface.isValid()) {
             iface.call(QStringLiteral("showSettingsWindow"), (int)PreferencesPage);
@@ -151,7 +151,7 @@ void Menu::restore(const KConfigGroup &config)
     //! Duplicate Action
     m_actions[QLatin1String(Latte::Data::ContextMenu::DUPLICATEVIEWACTION)] = new QAction(QIcon::fromTheme(QStringLiteral("edit-copy")), QStringLiteral("Duplicate Dock as Template"), this);
     connect(m_actions[QLatin1String(Latte::Data::ContextMenu::DUPLICATEVIEWACTION)], &QAction::triggered, [=](){
-        QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+        QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
         if (iface.isValid()) {
             iface.call(QStringLiteral("duplicateView"), containment()->id());
@@ -161,7 +161,7 @@ void Menu::restore(const KConfigGroup &config)
     //! Export View Template Action
     m_actions[QLatin1String(Latte::Data::ContextMenu::EXPORTVIEWTEMPLATEACTION)] = new QAction(QIcon::fromTheme(QStringLiteral("document-export")), QStringLiteral("Export as Template..."), this);
     connect(m_actions[QLatin1String(Latte::Data::ContextMenu::EXPORTVIEWTEMPLATEACTION)], &QAction::triggered, [=](){
-        QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+        QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
         if (iface.isValid()) {
             iface.call(QStringLiteral("exportViewTemplate"), containment()->id());
@@ -171,7 +171,7 @@ void Menu::restore(const KConfigGroup &config)
     //! Remove Action
     m_actions[QLatin1String(Latte::Data::ContextMenu::REMOVEVIEWACTION)] = new QAction(QIcon::fromTheme(QStringLiteral("delete")), QStringLiteral("Remove Dock"), this);
     connect(m_actions[QLatin1String(Latte::Data::ContextMenu::REMOVEVIEWACTION)], &QAction::triggered, [=](){
-        QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+        QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
         if (iface.isValid()) {
             iface.call(QStringLiteral("removeView"), containment()->id());
@@ -211,7 +211,7 @@ QList<QAction *> Menu::contextualActions()
 
     m_data.clear();
     m_viewTemplates.clear();
-    QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+    QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
     if (iface.isValid()) {
         QDBusReply<QStringList> contextData = iface.call(QStringLiteral("contextMenuData"), containment()->id());
@@ -410,7 +410,7 @@ void Menu::addView(QAction *action)
     const QString templateId = action->data().toString();
 
     QTimer::singleShot(400, [this, templateId]() {
-        QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+        QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
         if (iface.isValid()) {
             iface.call(QStringLiteral("addView"), containment()->id(), templateId);
@@ -423,7 +423,7 @@ void Menu::moveToLayout(QAction *action)
     const QString layoutName = action->data().toString();
 
     QTimer::singleShot(400, [this, layoutName]() {
-        QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+        QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
         if (iface.isValid()) {
             iface.call(QStringLiteral("moveViewToLayout"), containment()->id(), layoutName);
@@ -437,7 +437,7 @@ void Menu::switchToLayout(QAction *action)
 
     if (layout == QLatin1String(" _show_latte_settings_dialog_")) {
         QTimer::singleShot(400, [this]() {
-            QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+            QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
             if (iface.isValid()) {
                 iface.call(QStringLiteral("showSettingsWindow"), (int)LayoutPage);
@@ -445,7 +445,7 @@ void Menu::switchToLayout(QAction *action)
         });
     } else {
         QTimer::singleShot(400, [this, layout]() {
-            QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+            QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
             if (iface.isValid()) {
                 iface.call(QStringLiteral("switchToLayout"), layout);
@@ -456,13 +456,13 @@ void Menu::switchToLayout(QAction *action)
 
 void Menu::quitApplication()
 {
-    QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+    QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
 
     if (iface.isValid()) {
         iface.call(QStringLiteral("quitApplication"));
     }
 }
 
-K_PLUGIN_CLASS_WITH_JSON(Menu, "plasma-containmentactions-lattecontextmenu.json")
+K_PLUGIN_CLASS_WITH_JSON(Menu, "plasma-containmentactions-betterdockcontextmenu.json")
 
 #include "menu.moc"

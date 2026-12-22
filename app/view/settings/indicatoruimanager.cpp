@@ -37,7 +37,7 @@ IndicatorUiManager::IndicatorUiManager(Latte::Indicator::Factory *factory, QObje
     : QObject(parent),
       m_factory(factory)
 {
-    qmlRegisterAnonymousType<Latte::ViewPart::Config::IndicatorUiManager>("latte-dock", 1);
+    qmlRegisterAnonymousType<Latte::ViewPart::Config::IndicatorUiManager>("betterdock", 1);
 
     if (m_factory) {
         connect(m_factory, &Latte::Indicator::Factory::indicatorChanged, this, &IndicatorUiManager::onIndicatorChanged);
@@ -175,7 +175,7 @@ void IndicatorUiManager::showUi(const QString &type, QObject *indicator, const s
             uidata.pluginPath = QFileInfo(metadata.fileName()).absolutePath();
             uidata.type = type;
 
-            uidata.ui->setTranslationDomain(QStringLiteral("latte_indicator_") + metadata.pluginId());
+            uidata.ui->setTranslationDomain(QStringLiteral("betterdock_indicator_") + metadata.pluginId());
             uidata.ui->rootContext()->setContextProperty(QStringLiteral("dialog"), m_parentItem);
             uidata.ui->rootContext()->setContextProperty(QStringLiteral("indicator"), indicator);
             uiPath = uidata.pluginPath + QStringLiteral("/package/") + uiPath;
@@ -224,7 +224,7 @@ void IndicatorUiManager::addIndicator()
     fileDialog->setDefaultSuffix(QStringLiteral("indicator.latte"));
 
     QStringList filters;
-    filters << QString(i18nc("add indicator file", "Latte Indicator") + QStringLiteral("(*.indicator.latte)"));
+    filters << QString(i18nc("add indicator file", "Better Dock Indicator") + QStringLiteral("(*.indicator.latte)"));
     fileDialog->setNameFilters(filters);
 
     connect(fileDialog, &QFileDialog::finished, fileDialog, &QFileDialog::deleteLater);

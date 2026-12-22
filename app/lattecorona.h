@@ -74,7 +74,7 @@ namespace Latte {
 class Corona : public Plasma::Corona
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.LatteDock")
+    Q_CLASSINFO("D-Bus Interface", "lu.waldrich.BetterDock")
 
 public:
     Corona(bool defaultLayoutOnStartup = false,

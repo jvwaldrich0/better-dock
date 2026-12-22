@@ -28,7 +28,7 @@ TestCase {
     // of throwing; false keeps the binding active (matches a non-dragging dock).
     property bool appletIsDragged: false
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/privates/IndexerPrivate.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/privates/IndexerPrivate.qml")
 
     // ---- mock applet-item factory ----------------------------------------
     // Each applet item is an Item with the flags/index/communicator the bindings

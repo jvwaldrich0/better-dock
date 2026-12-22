@@ -295,7 +295,7 @@
       "units_total": 7,
       "coverage": 1.0
     },
-    "indicators/org.kde.latte.plasma/package/ui/FrontLayer.qml": {
+    "indicators/lu.waldrich.betterdock.plasma/package/ui/FrontLayer.qml": {
       "loc_hit": 0,
       "loc_total": 61,
       "units_hit": 0,
@@ -449,7 +449,7 @@
       "units_total": 5,
       "coverage": 0.0
     },
-    "indicators/org.kde.latte.plasma/package/ui/main.qml": {
+    "indicators/lu.waldrich.betterdock.plasma/package/ui/main.qml": {
       "loc_hit": 0,
       "loc_total": 33,
       "units_hit": 0,
@@ -554,7 +554,7 @@
       "units_total": 3,
       "coverage": 0.8421052631578947
     },
-    "indicators/org.kde.latte.plasma/package/config/config.qml": {
+    "indicators/lu.waldrich.betterdock.plasma/package/config/config.qml": {
       "loc_hit": 0,
       "loc_total": 19,
       "units_hit": 0,

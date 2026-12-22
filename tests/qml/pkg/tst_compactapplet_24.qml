@@ -23,7 +23,7 @@ TestCase {
     width: 400
     height: 400
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/applet/CompactApplet.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/applet/CompactApplet.qml")
 
     // ---- mocks ---------------------------------------------------------------
 

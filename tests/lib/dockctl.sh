@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DBus plumbing for the harnesses that drive a live latte-dock. Sourced from inside the
+# DBus plumbing for the harnesses that drive a live betterdock. Sourced from inside the
 # generated session scripts, so it runs under the nested compositor with the seeded HOME.
 
 # Call a method on the running dock.
@@ -21,7 +21,7 @@ require_nested_session() {
 
 dctl() {
     require_nested_session || return 1
-    busctl --user call org.kde.lattedock /Latte org.kde.LatteDock "$@"
+    busctl --user call lu.waldrich.betterdock /BetterDock lu.waldrich.BetterDock "$@"
 }
 
 # Block until the dock owns its bus name, then give it time to build its views.
@@ -42,7 +42,7 @@ wait_for_dock() {
     local i
 
     for ((i = 0; i < tries; i++)); do
-        if busctl --user list 2>/dev/null | grep -q org.kde.lattedock; then
+        if busctl --user list 2>/dev/null | grep -q lu.waldrich.betterdock; then
             sleep "$settle"
             return 0
         fi

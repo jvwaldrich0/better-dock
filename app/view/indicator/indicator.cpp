@@ -49,7 +49,7 @@ Indicator::Indicator(Latte::View *parent)
 
     connect(m_view, &Latte::View::indicatorPluginRemoved, [this](const QString &indicatorId) {
         if (m_corona && m_type == indicatorId && !m_corona->indicatorFactory()->pluginExists(indicatorId)) {
-            setType(QStringLiteral("org.kde.latte.default"));
+            setType(QStringLiteral("lu.waldrich.betterdock.default"));
         }
 
         if (m_corona && m_corona->indicatorFactory()->isCustomType(indicatorId)) {
@@ -246,9 +246,9 @@ void Indicator::load(QString type)
 
         //! create all indicators with the new type
         setPluginIsReady(true);
-    } else if (type != QLatin1String("org.kde.latte.default")) {
+    } else if (type != QLatin1String("lu.waldrich.betterdock.default")) {
         qDebug() << " Indicator metadata are not valid : " << type;
-        setType(QStringLiteral("org.kde.latte.default"));
+        setType(QStringLiteral("lu.waldrich.betterdock.default"));
     }
 }
 
@@ -272,7 +272,7 @@ void Indicator::loadPlasmaComponent()
 {
     auto prevComponent = m_plasmaComponent;
 
-    KPluginMetaData metadata = m_corona->indicatorFactory()->metadata(QStringLiteral("org.kde.latte.plasmatabstyle"));
+    KPluginMetaData metadata = m_corona->indicatorFactory()->metadata(QStringLiteral("lu.waldrich.betterdock.plasmatabstyle"));
     QString uiPath = metadata.value(QStringLiteral("X-Latte-MainScript"));
 
     if (!uiPath.isEmpty()) {
@@ -324,7 +324,7 @@ void Indicator::loadConfig()
     auto config = m_view->containment()->config().group(QStringLiteral("Indicator"));
     m_customType = config.readEntry(QStringLiteral("customType"), QString());
     m_enabled = config.readEntry(QStringLiteral("enabled"), true);
-    m_type = config.readEntry(QStringLiteral("type"), QStringLiteral("org.kde.latte.default"));
+    m_type = config.readEntry(QStringLiteral("type"), QStringLiteral("lu.waldrich.betterdock.default"));
 }
 
 void Indicator::saveConfig()

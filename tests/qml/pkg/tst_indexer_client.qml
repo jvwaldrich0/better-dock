@@ -69,7 +69,7 @@ TestCase {
         LayoutChild { itemIndex: 3 }
     }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/Indexer.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/Indexer.qml")
 
     function make(props) {
         const c = Qt.createComponent(targetUrl);

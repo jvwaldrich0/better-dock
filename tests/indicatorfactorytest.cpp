@@ -5,7 +5,7 @@
 
 // Real-object behavioral test for Latte::Indicator::Factory. factory.cpp pulls in
 // the layouts/importer -> Corona chain through its includes, so it is driven via
-// the prebuilt latte-dock application objects (the glob-link). A real Factory is
+// the prebuilt betterdock application objects (the glob-link). A real Factory is
 // built over a throwaway XDG data tree holding a few indicator packages, exercising
 // the discover -> reload -> alphabetical-register path plus the static helpers.
 
@@ -46,14 +46,14 @@ private:
 
     QTemporaryDir m_scratch; // archives and loose metadata files, kept out of the data tree
 
-    QString indicatorsRoot() const { return m_dataDir.path() + QStringLiteral("/latte/indicators"); }
+    QString indicatorsRoot() const { return m_dataDir.path() + QStringLiteral("/betterdock/indicators"); }
 
     //! The indicators directory exactly as Factory spells it for its KDirWatch
     //! registrations; the dirty handler compares by string, so it is not built from
     //! m_dataDir by hand.
     static QString watchedIndicatorsRoot()
     {
-        return QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).constFirst() + QStringLiteral("/latte/indicators");
+        return QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).constFirst() + QStringLiteral("/betterdock/indicators");
     }
 
     static QString metadataJson(const QString &id, const QString &name, const QString &category, const QString &mainScript = QStringLiteral("main.qml"))
@@ -127,7 +127,7 @@ private:
                    "[Desktop Entry]\n"
                    "Name=Old Format Indicator\n"
                    "Type=Service\n"
-                   "X-KDE-ServiceTypes=Latte/Indicator\n"
+                   "X-KDE-ServiceTypes=BetterDock/Indicator\n"
                    "X-KDE-PluginInfo-Name=%1\n"
                    "X-KDE-PluginInfo-Category=Latte Indicator\n"
                    "X-Latte-MainScript=ui/main.qml\n")
@@ -196,15 +196,15 @@ void IndicatorFactoryTest::initTestCase()
 
     // Three well-formed custom indicators (discovered in filesystem order) plus one
     // with the wrong category that must be ignored.
-    writeIndicator(QStringLiteral("zeta"), QStringLiteral("org.kde.latte.custom.zeta"), QStringLiteral("Zeta Indicator"), QStringLiteral("Latte Indicator"));
-    writeIndicator(QStringLiteral("alpha"), QStringLiteral("org.kde.latte.custom.alpha"), QStringLiteral("Alpha Indicator"), QStringLiteral("Latte Indicator"));
-    writeIndicator(QStringLiteral("mango"), QStringLiteral("org.kde.latte.custom.mango"), QStringLiteral("Mango Indicator"), QStringLiteral("Latte Indicator"));
+    writeIndicator(QStringLiteral("zeta"), QStringLiteral("lu.waldrich.betterdock.custom.zeta"), QStringLiteral("Zeta Indicator"), QStringLiteral("Latte Indicator"));
+    writeIndicator(QStringLiteral("alpha"), QStringLiteral("lu.waldrich.betterdock.custom.alpha"), QStringLiteral("Alpha Indicator"), QStringLiteral("Latte Indicator"));
+    writeIndicator(QStringLiteral("mango"), QStringLiteral("lu.waldrich.betterdock.custom.mango"), QStringLiteral("Mango Indicator"), QStringLiteral("Latte Indicator"));
     // Packages carrying the built-in ids: the factory has to keep them out of the
     // custom lists.
-    writeIndicator(QStringLiteral("org.kde.latte.default"), QStringLiteral("org.kde.latte.default"), QStringLiteral("Latte"), QStringLiteral("Latte Indicator"));
-    writeIndicator(QStringLiteral("org.kde.latte.plasma"), QStringLiteral("org.kde.latte.plasma"), QStringLiteral("Plasma"), QStringLiteral("Latte Indicator"));
-    writeIndicator(QStringLiteral("org.kde.latte.plasmatabstyle"), QStringLiteral("org.kde.latte.plasmatabstyle"), QStringLiteral("Plasma Tab Style"), QStringLiteral("Latte Indicator"));
-    writeIndicator(QStringLiteral("broken"), QStringLiteral("org.kde.latte.custom.broken"), QStringLiteral("Broken Indicator"), QStringLiteral("Not An Indicator"));
+    writeIndicator(QStringLiteral("lu.waldrich.betterdock.default"), QStringLiteral("lu.waldrich.betterdock.default"), QStringLiteral("Latte"), QStringLiteral("Latte Indicator"));
+    writeIndicator(QStringLiteral("lu.waldrich.betterdock.plasma"), QStringLiteral("lu.waldrich.betterdock.plasma"), QStringLiteral("Plasma"), QStringLiteral("Latte Indicator"));
+    writeIndicator(QStringLiteral("lu.waldrich.betterdock.plasmatabstyle"), QStringLiteral("lu.waldrich.betterdock.plasmatabstyle"), QStringLiteral("Plasma Tab Style"), QStringLiteral("Latte Indicator"));
+    writeIndicator(QStringLiteral("broken"), QStringLiteral("lu.waldrich.betterdock.custom.broken"), QStringLiteral("Broken Indicator"), QStringLiteral("Not An Indicator"));
 }
 
 void IndicatorFactoryTest::discoversAndSortsCustomIndicators()
@@ -217,10 +217,10 @@ void IndicatorFactoryTest::discoversAndSortsCustomIndicators()
     QCOMPARE(factory.customPluginNames(),
              (QStringList{QStringLiteral("Alpha Indicator"), QStringLiteral("Mango Indicator"), QStringLiteral("Zeta Indicator")}));
     QCOMPARE(factory.customPluginIds(),
-             (QStringList{QStringLiteral("org.kde.latte.custom.alpha"), QStringLiteral("org.kde.latte.custom.mango"), QStringLiteral("org.kde.latte.custom.zeta")}));
+             (QStringList{QStringLiteral("lu.waldrich.betterdock.custom.alpha"), QStringLiteral("lu.waldrich.betterdock.custom.mango"), QStringLiteral("lu.waldrich.betterdock.custom.zeta")}));
 
-    QVERIFY(factory.metadata(QStringLiteral("org.kde.latte.custom.alpha")).isValid());
-    QCOMPARE(factory.metadata(QStringLiteral("org.kde.latte.custom.alpha")).name(), QStringLiteral("Alpha Indicator"));
+    QVERIFY(factory.metadata(QStringLiteral("lu.waldrich.betterdock.custom.alpha")).isValid());
+    QCOMPARE(factory.metadata(QStringLiteral("lu.waldrich.betterdock.custom.alpha")).name(), QStringLiteral("Alpha Indicator"));
 }
 
 void IndicatorFactoryTest::rejectsInvalidCategory()
@@ -228,21 +228,21 @@ void IndicatorFactoryTest::rejectsInvalidCategory()
     Factory factory(nullptr);
     // The wrong-category package parses but fails metadataAreValid(), so it never
     // registers.
-    QVERIFY(!factory.pluginExists(QStringLiteral("org.kde.latte.custom.broken")));
-    QVERIFY(!factory.customPluginIds().contains(QStringLiteral("org.kde.latte.custom.broken")));
+    QVERIFY(!factory.pluginExists(QStringLiteral("lu.waldrich.betterdock.custom.broken")));
+    QVERIFY(!factory.customPluginIds().contains(QStringLiteral("lu.waldrich.betterdock.custom.broken")));
 }
 
 void IndicatorFactoryTest::pluginTypeQueries()
 {
     Factory factory(nullptr);
-    QVERIFY(factory.pluginExists(QStringLiteral("org.kde.latte.custom.zeta")));
-    QVERIFY(!factory.pluginExists(QStringLiteral("org.kde.latte.custom.nope")));
+    QVERIFY(factory.pluginExists(QStringLiteral("lu.waldrich.betterdock.custom.zeta")));
+    QVERIFY(!factory.pluginExists(QStringLiteral("lu.waldrich.betterdock.custom.nope")));
 
-    QVERIFY(factory.isCustomType(QStringLiteral("org.kde.latte.custom.zeta")));
+    QVERIFY(factory.isCustomType(QStringLiteral("lu.waldrich.betterdock.custom.zeta")));
     // The three built-in ids are never "custom".
-    QVERIFY(!factory.isCustomType(QStringLiteral("org.kde.latte.default")));
-    QVERIFY(!factory.isCustomType(QStringLiteral("org.kde.latte.plasma")));
-    QVERIFY(!factory.isCustomType(QStringLiteral("org.kde.latte.plasmatabstyle")));
+    QVERIFY(!factory.isCustomType(QStringLiteral("lu.waldrich.betterdock.default")));
+    QVERIFY(!factory.isCustomType(QStringLiteral("lu.waldrich.betterdock.plasma")));
+    QVERIFY(!factory.isCustomType(QStringLiteral("lu.waldrich.betterdock.plasmatabstyle")));
 }
 
 void IndicatorFactoryTest::emptyTreeRegistersNoDefaultIndicator()
@@ -261,7 +261,7 @@ void IndicatorFactoryTest::emptyTreeRegistersNoDefaultIndicator()
 
     Factory factory(nullptr);
 
-    const QString id = QStringLiteral("org.kde.latte.default");
+    const QString id = QStringLiteral("lu.waldrich.betterdock.default");
     QVERIFY(!factory.pluginExists(id));
     QVERIFY(!factory.metadata(id).isValid());
 }
@@ -270,7 +270,7 @@ void IndicatorFactoryTest::customListsAgreeWithIsCustomType()
 {
     Factory factory(nullptr);
 
-    const QStringList builtins{QStringLiteral("org.kde.latte.default"), QStringLiteral("org.kde.latte.plasma"), QStringLiteral("org.kde.latte.plasmatabstyle")};
+    const QStringList builtins{QStringLiteral("lu.waldrich.betterdock.default"), QStringLiteral("lu.waldrich.betterdock.plasma"), QStringLiteral("lu.waldrich.betterdock.plasmatabstyle")};
 
     for (const QString &id : builtins) {
         QVERIFY2(factory.pluginExists(id), qPrintable(id));
@@ -285,9 +285,9 @@ void IndicatorFactoryTest::customListsAgreeWithIsCustomType()
 
 void IndicatorFactoryTest::pluginIndexOrdersBuiltinsBeforeCustoms()
 {
-    const QString defaultId = QStringLiteral("org.kde.latte.default");
-    const QString plasmaId = QStringLiteral("org.kde.latte.plasma");
-    const QString tabStyleId = QStringLiteral("org.kde.latte.plasmatabstyle");
+    const QString defaultId = QStringLiteral("lu.waldrich.betterdock.default");
+    const QString plasmaId = QStringLiteral("lu.waldrich.betterdock.plasma");
+    const QString tabStyleId = QStringLiteral("lu.waldrich.betterdock.plasmatabstyle");
 
     {
         Factory factory(nullptr);
@@ -303,7 +303,7 @@ void IndicatorFactoryTest::pluginIndexOrdersBuiltinsBeforeCustoms()
             QCOMPARE(factory.pluginIndex(ids.at(i)), 3 + i);
         }
 
-        QCOMPARE(factory.pluginIndex(QStringLiteral("org.kde.latte.custom.nope")), -1);
+        QCOMPARE(factory.pluginIndex(QStringLiteral("lu.waldrich.betterdock.custom.nope")), -1);
     }
 
     // The built-ins keep their place whether or not their packages are installed.
@@ -324,7 +324,7 @@ void IndicatorFactoryTest::pluginIndexOrdersBuiltinsBeforeCustoms()
     QCOMPARE(emptyFactory.pluginIndex(defaultId), 0);
     QCOMPARE(emptyFactory.pluginIndex(plasmaId), 1);
     QCOMPARE(emptyFactory.pluginIndex(tabStyleId), 2);
-    QCOMPARE(emptyFactory.pluginIndex(QStringLiteral("org.kde.latte.custom.zeta")), -1);
+    QCOMPARE(emptyFactory.pluginIndex(QStringLiteral("lu.waldrich.betterdock.custom.zeta")), -1);
 }
 
 void IndicatorFactoryTest::metadataFileAbsolutePath_findsOnlyJson()
@@ -339,7 +339,7 @@ void IndicatorFactoryTest::metadataFileAbsolutePath_findsOnlyJson()
     const QString desktop = probe.path() + QStringLiteral("/metadata.desktop");
     QFile d(desktop);
     QVERIFY(d.open(QIODevice::WriteOnly));
-    d.write(plasma5DesktopMetadata(QStringLiteral("org.kde.latte.custom.oldformat")));
+    d.write(plasma5DesktopMetadata(QStringLiteral("lu.waldrich.betterdock.custom.oldformat")));
     d.close();
     QCOMPARE(Factory::metadataFileAbsolutePath(probe.path()), QString());
 
@@ -362,11 +362,11 @@ void IndicatorFactoryTest::desktopFormatMetadataIsNotLoadable()
     const QString path = dir + QStringLiteral("/metadata.desktop");
     QFile f(path);
     QVERIFY(f.open(QIODevice::WriteOnly));
-    f.write(plasma5DesktopMetadata(QStringLiteral("org.kde.latte.custom.oldformat")));
+    f.write(plasma5DesktopMetadata(QStringLiteral("lu.waldrich.betterdock.custom.oldformat")));
     f.close();
 
     KPluginMetaData parsed = KPluginMetaData::fromJsonFile(path);
-    QVERIFY2(parsed.pluginId() != QLatin1String("org.kde.latte.custom.oldformat") && parsed.category().isEmpty() && parsed.value(QStringLiteral("X-Latte-MainScript")).isEmpty(),
+    QVERIFY2(parsed.pluginId() != QLatin1String("lu.waldrich.betterdock.custom.oldformat") && parsed.category().isEmpty() && parsed.value(QStringLiteral("X-Latte-MainScript")).isEmpty(),
              "fromJsonFile() read a .desktop file; the Factory would have to look for metadata.desktop again");
     QVERIFY(!Factory::metadataAreValid(parsed));
 }
@@ -438,14 +438,14 @@ void IndicatorFactoryTest::metadataAreValidRejectsUnsafeIds()
     KPluginMetaData newline = loadMetadata(QStringLiteral("newline.json"), QStringLiteral("evil\\n"));
     QVERIFY(!Factory::metadataAreValid(newline));
 
-    KPluginMetaData ordinary = loadMetadata(QStringLiteral("ordinary.json"), QStringLiteral("org.kde.latte.custom.alpha"));
+    KPluginMetaData ordinary = loadMetadata(QStringLiteral("ordinary.json"), QStringLiteral("lu.waldrich.betterdock.custom.alpha"));
     QVERIFY(Factory::metadataAreValid(ordinary));
 }
 
 void IndicatorFactoryTest::importRejectsTraversingPluginId()
 {
     // Everything the crafted id can reach stays inside the test's own temp tree:
-    // <data>/latte/indicators/../../victim resolves to <data>/victim.
+    // <data>/betterdock/indicators/../../victim resolves to <data>/victim.
     const QString victim = m_dataDir.path() + QStringLiteral("/victim");
     QDir().mkpath(victim);
     QFile keep(victim + QStringLiteral("/keepme.txt"));
@@ -466,7 +466,7 @@ void IndicatorFactoryTest::importRejectsTraversingPluginId()
 
 void IndicatorFactoryTest::importCreatesMissingIndicatorsRoot()
 {
-    // A profile that never downloaded an indicator has no <data>/latte/indicators.
+    // A profile that never downloaded an indicator has no <data>/betterdock/indicators.
     QTemporaryDir fresh;
     QVERIFY(fresh.isValid());
 
@@ -475,7 +475,7 @@ void IndicatorFactoryTest::importCreatesMissingIndicatorsRoot()
 
     const QString archivePath = writeIndicatorArchive(QStringLiteral("fresh.indicator.latte"),
                                                       QStringLiteral("pkg"),
-                                                      QStringLiteral("org.kde.latte.custom.fresh"));
+                                                      QStringLiteral("lu.waldrich.betterdock.custom.fresh"));
     const Latte::ImportExport::State state = archivePath.isEmpty() ? Latte::ImportExport::FailedState
                                                                    : Factory::importIndicatorFile(archivePath);
 
@@ -483,7 +483,7 @@ void IndicatorFactoryTest::importCreatesMissingIndicatorsRoot()
 
     QVERIFY(!archivePath.isEmpty());
     QCOMPARE(state, Latte::ImportExport::InstalledState);
-    QVERIFY(QFile::exists(fresh.path() + QStringLiteral("/latte/indicators/org.kde.latte.custom.fresh/metadata.json")));
+    QVERIFY(QFile::exists(fresh.path() + QStringLiteral("/betterdock/indicators/lu.waldrich.betterdock.custom.fresh/metadata.json")));
 }
 
 void IndicatorFactoryTest::importFindsPackageBelowATopLevelDesktopFile()
@@ -498,15 +498,15 @@ void IndicatorFactoryTest::importFindsPackageBelowATopLevelDesktopFile()
 
     const QString archivePath = writeIndicatorArchive(QStringLiteral("leftover.indicator.latte"),
                                                       QStringLiteral("pkg"),
-                                                      QStringLiteral("org.kde.latte.custom.leftover"),
+                                                      QStringLiteral("lu.waldrich.betterdock.custom.leftover"),
                                                       Zip,
-                                                      plasma5DesktopMetadata(QStringLiteral("org.kde.latte.custom.leftover")));
+                                                      plasma5DesktopMetadata(QStringLiteral("lu.waldrich.betterdock.custom.leftover")));
     const Latte::ImportExport::State state = archivePath.isEmpty() ? Latte::ImportExport::FailedState
                                                                    : Factory::importIndicatorFile(archivePath);
 
     qputenv("XDG_DATA_HOME", previousDataHome);
 
-    const QString installed = fresh.path() + QStringLiteral("/latte/indicators/org.kde.latte.custom.leftover");
+    const QString installed = fresh.path() + QStringLiteral("/betterdock/indicators/lu.waldrich.betterdock.custom.leftover");
     QVERIFY(!archivePath.isEmpty());
     QCOMPARE(state, Latte::ImportExport::InstalledState);
     QVERIFY(QFile::exists(installed + QStringLiteral("/metadata.json")));
@@ -522,12 +522,12 @@ void IndicatorFactoryTest::importFailsWhenThePackageCannotBeMoved()
 
     QTemporaryDir fresh;
     QVERIFY(fresh.isValid());
-    const QString indicatorsDir = fresh.path() + QStringLiteral("/latte/indicators");
+    const QString indicatorsDir = fresh.path() + QStringLiteral("/betterdock/indicators");
     QVERIFY(QDir().mkpath(indicatorsDir));
 
     const QString archivePath = writeIndicatorArchive(QStringLiteral("unmovable.indicator.latte"),
                                                       QStringLiteral("pkg"),
-                                                      QStringLiteral("org.kde.latte.custom.unmovable"));
+                                                      QStringLiteral("lu.waldrich.betterdock.custom.unmovable"));
     QVERIFY(!archivePath.isEmpty());
 
     // No QVERIFY/QCOMPARE between here and the restore: an early return would leave a
@@ -542,7 +542,7 @@ void IndicatorFactoryTest::importFailsWhenThePackageCannotBeMoved()
     qputenv("XDG_DATA_HOME", previousDataHome);
 
     QCOMPARE(state, Latte::ImportExport::FailedState);
-    QVERIFY(!QDir(indicatorsDir + QStringLiteral("/org.kde.latte.custom.unmovable")).exists());
+    QVERIFY(!QDir(indicatorsDir + QStringLiteral("/lu.waldrich.betterdock.custom.unmovable")).exists());
 }
 
 void IndicatorFactoryTest::importAcceptsTarArchives()
@@ -551,12 +551,12 @@ void IndicatorFactoryTest::importAcceptsTarArchives()
     // open(), so a naive isOpen() check would keep feeding a tar to the zip reader.
     const QString archivePath = writeIndicatorArchive(QStringLiteral("tarred.indicator.latte"),
                                                       QStringLiteral("pkg"),
-                                                      QStringLiteral("org.kde.latte.custom.tarred"),
+                                                      QStringLiteral("lu.waldrich.betterdock.custom.tarred"),
                                                       Tar);
     QVERIFY(!archivePath.isEmpty());
 
     QCOMPARE(Factory::importIndicatorFile(archivePath), Latte::ImportExport::InstalledState);
-    QVERIFY(QFile::exists(indicatorsRoot() + QStringLiteral("/org.kde.latte.custom.tarred/metadata.json")));
+    QVERIFY(QFile::exists(indicatorsRoot() + QStringLiteral("/lu.waldrich.betterdock.custom.tarred/metadata.json")));
 }
 
 void IndicatorFactoryTest::importFailsCleanlyWithUnusableTmpdir()
@@ -568,7 +568,7 @@ void IndicatorFactoryTest::importFailsCleanlyWithUnusableTmpdir()
 
     const QString archivePath = writeIndicatorArchive(QStringLiteral("valid.indicator.latte"),
                                                       QStringLiteral("pkg"),
-                                                      QStringLiteral("org.kde.latte.custom.tmpdir"));
+                                                      QStringLiteral("lu.waldrich.betterdock.custom.tmpdir"));
     QVERIFY(!archivePath.isEmpty());
 
     const QString previousCwd = QDir::currentPath();
@@ -597,9 +597,9 @@ void IndicatorFactoryTest::userCopyKeepsOwnershipOverASystemCopy()
     QVERIFY(user.isValid());
     QVERIFY(system.isValid());
 
-    const QString id = QStringLiteral("org.kde.latte.custom.shadow");
-    const QString userRoot = user.path() + QStringLiteral("/latte/indicators");
-    const QString systemRoot = system.path() + QStringLiteral("/latte/indicators");
+    const QString id = QStringLiteral("lu.waldrich.betterdock.custom.shadow");
+    const QString userRoot = user.path() + QStringLiteral("/betterdock/indicators");
+    const QString systemRoot = system.path() + QStringLiteral("/betterdock/indicators");
 
     writeIndicator(id, id, QStringLiteral("Owner Indicator"), QStringLiteral("Latte Indicator"), QStringLiteral("main.qml"), userRoot);
     if (QTest::currentTestFailed()) {
@@ -636,7 +636,7 @@ void IndicatorFactoryTest::userCopyKeepsOwnershipOverASystemCopy()
 
     QSignalSpy changed(&factory, &Factory::indicatorChanged);
 
-    const QString systemDirty = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).constLast() + QStringLiteral("/latte/indicators/") + id;
+    const QString systemDirty = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).constLast() + QStringLiteral("/betterdock/indicators/") + id;
     KDirWatch::self()->setDirty(systemDirty);
 
     checkOwnerKept();
@@ -650,7 +650,7 @@ void IndicatorFactoryTest::reloadRefreshesMetadataOfAKnownIndicator()
     auto restoreHome = qScopeGuard([&]() { qputenv("HOME", previousHome); });
     qputenv("HOME", m_dataDir.path().toLocal8Bit());
 
-    const QString id = QStringLiteral("org.kde.latte.custom.reload");
+    const QString id = QStringLiteral("lu.waldrich.betterdock.custom.reload");
     const QString category = QStringLiteral("Latte Indicator");
     auto removePackage = qScopeGuard([&]() { QDir(indicatorsRoot() + QLatin1Char('/') + id).removeRecursively(); });
 

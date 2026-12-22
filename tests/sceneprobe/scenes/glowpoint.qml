@@ -1,6 +1,6 @@
-// Renders Latte's real org.kde.latte.components.GlowPoint.
+// Renders Latte's real lu.waldrich.betterdock.components.GlowPoint.
 import QtQuick
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 Item {
     width: 256; height: 256

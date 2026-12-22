@@ -133,7 +133,7 @@ void QmlObjectLoaderTest::localizationContextIsInstalled()
     const QUrl url = write(QStringLiteral("i18n.qml"), "import QtQuick\nItem { property string text: i18n(\"Hello\") }");
 
     QmlObjectLoader loader(m_engine);
-    loader.setTranslationDomain(QStringLiteral("latte_indicator_test"));
+    loader.setTranslationDomain(QStringLiteral("betterdock_indicator_test"));
     QVERIFY(loader.load(url));
 
     QCOMPARE(loader.rootObject()->property("text").toString(), QStringLiteral("Hello"));
@@ -144,11 +144,11 @@ void QmlObjectLoaderTest::translationDomainReachesTheLocalizationContext()
     //! The domain is the reason IndicatorUiManager sets it at all; i18n("Hello") alone can not
     //! tell a domain that was applied from one that was dropped.
     QmlObjectLoader loader(m_engine);
-    loader.setTranslationDomain(QStringLiteral("latte_indicator_test"));
+    loader.setTranslationDomain(QStringLiteral("betterdock_indicator_test"));
 
     auto *localization = qobject_cast<KLocalizedQmlContext *>(loader.rootContext()->contextObject());
     QVERIFY(localization);
-    QCOMPARE(localization->translationDomain(), QStringLiteral("latte_indicator_test"));
+    QCOMPARE(localization->translationDomain(), QStringLiteral("betterdock_indicator_test"));
 }
 
 void QmlObjectLoaderTest::defaultConstructorUsesThePlasmaQuickEngine()

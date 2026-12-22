@@ -2,7 +2,7 @@
 // indicator's active-task dot. Uses the same properties as the existing glowpoint.qml
 // scene (size, basicColor, showGlow) plus glow3D which the default indicator sets.
 import QtQuick
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 Item {
     width: 256; height: 256

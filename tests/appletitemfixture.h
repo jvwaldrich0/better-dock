@@ -59,7 +59,7 @@ public:
 
         return QDir().mkpath(ui) && write(packagePath() + QStringLiteral("/metadata.json"), "{\n"
                                                                                             "    \"KPackageStructure\": \"Plasma/Applet\",\n"
-                                                                                            "    \"KPlugin\": { \"Id\": \"org.kde.latte.testapplet\", \"Name\": \"Latte test applet\" },\n"
+                                                                                            "    \"KPlugin\": { \"Id\": \"lu.waldrich.betterdock.testapplet\", \"Name\": \"Latte test applet\" },\n"
                                                                                             "    \"X-Plasma-API-Minimum-Version\": \"6.0\"\n"
                                                                                             "}\n") &&
                write(ui + QStringLiteral("/main.qml"),
@@ -74,7 +74,7 @@ public:
 
     QString packagePath() const
     {
-        return m_xdg.path() + QStringLiteral("/org.kde.latte.testapplet");
+        return m_xdg.path() + QStringLiteral("/lu.waldrich.betterdock.testapplet");
     }
 
 private:

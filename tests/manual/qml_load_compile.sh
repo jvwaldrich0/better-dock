@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Headless compile-check for every QML file in Latte's shell/containment/plasmoid
-# packages, its indicators, and the org.kde.latte.* QML modules. Unlike
+# packages, its indicators, and the lu.waldrich.betterdock.* QML modules. Unlike
 # qml_load_gate.sh (which runs the dock and only sees QML that loads during
 # passive startup), this compiles each file in the real QML engine
 # via Qt.createComponent — so it catches removed-type / removed-property errors
@@ -13,11 +13,11 @@
 # class without a live Wayland session.
 #
 # One class of file is skipped (and reported) because a standalone engine can't
-# judge it: files importing org.kde.latte.private.app. That module is registered in
-# the latte-dock binary (lattecorona.cpp), so it only exists inside the running app,
+# judge it: files importing lu.waldrich.betterdock.private.app. That module is registered in
+# the betterdock binary (lattecorona.cpp), so it only exists inside the running app,
 # never in qmltestrunner, and nothing here compiles those files. What looks at them:
 #   * layouts/LayoutsContainer.qml is loaded by tests/qml/tst_layoutscontainer_*.qml
-#     through the stand-in module in tests/qml/org/kde/latte/private/app.
+#     through the stand-in module in tests/qml/lu/waldrich/betterdock/private/app.
 #   * the containment's main.qml and colorizer/Manager.qml load when the dock starts,
 #     so qml_load_gate.sh sees them; that script is run by hand, not by ctest.
 #   * CanvasConfiguration.qml loads only in edit mode and has no check at all.
@@ -28,7 +28,7 @@
 #   STAGE=<staged install> tests/manual/qml_load_compile.sh
 set -u
 
-# Latte's own QML modules (org.kde.latte.*) resolve out of a staged install, through the
+# Latte's own QML modules (lu.waldrich.betterdock.*) resolve out of a staged install, through the
 # import path the dock actually uses. The shellpackage ctest fixture builds that stage and
 # removes it again, so each run installs into an empty directory -- which is the property
 # this script used to buy for itself by installing to a scratch dir and swapping it in.
@@ -45,21 +45,21 @@ if [ ! -d "$STAGE/usr/share/plasma" ]; then
 fi
 
 PKG="$STAGE/usr/share/plasma"
-# Indicators live outside the plasma package tree (share/latte/indicators) and
+# Indicators live outside the plasma package tree (share/betterdock/indicators) and
 # feed the running/active dot under each task icon. They escaped this gate once:
 # the dot vanished because the C++ side failed to load the package, and a QML
 # error here would do the same silently, so compile-check them too.
-IND="$STAGE/usr/share/latte/indicators"
-# The org.kde.latte.* QML modules (components, abilities) install with
+IND="$STAGE/usr/share/betterdock/indicators"
+# The lu.waldrich.betterdock.* QML modules (components, abilities) install with
 # install(DIRECTORY), so no build file names their individual files and nothing
 # else compiles them: a broken one only errors inside whatever imports it, and
 # for a module this is also third-party import surface, so it can break an
 # indicator nobody here ships.
-MOD="$STAGE/usr/lib64/qt6/qml/org/kde/latte"
+MOD="$STAGE/usr/lib64/qt6/qml/lu/waldrich/betterdock"
 mapfile -t ALL < <(find \
-    "$PKG/shells/org.kde.latte.shell" \
-    "$PKG/plasmoids/org.kde.latte.containment" \
-    "$PKG/plasmoids/org.kde.latte.plasmoid" \
+    "$PKG/shells/lu.waldrich.betterdock.shell" \
+    "$PKG/plasmoids/lu.waldrich.betterdock.containment" \
+    "$PKG/plasmoids/lu.waldrich.betterdock.plasmoid" \
     "$IND" \
     "$MOD" \
     -name '*.qml' 2>/dev/null | sort)
@@ -69,10 +69,10 @@ if [ "${#ALL[@]}" -eq 0 ]; then echo "no staged QML found under $PKG"; exit 2; f
 # Partition into checkable vs skipped (see header for why).
 FILES=(); skipped_app=0
 for f in "${ALL[@]}"; do
-    if grep -q 'org.kde.latte.private.app' "$f"; then skipped_app=$((skipped_app+1)); continue; fi
+    if grep -q 'lu.waldrich.betterdock.private.app' "$f"; then skipped_app=$((skipped_app+1)); continue; fi
     FILES+=("$f")
 done
-echo "skipped $skipped_app files that import org.kde.latte.private.app: not compile-checked here (see the header)"
+echo "skipped $skipped_app files that import lu.waldrich.betterdock.private.app: not compile-checked here (see the header)"
 
 if [ "${#FILES[@]}" -eq 0 ]; then echo "nothing left to compile"; exit 2; fi
 
@@ -108,7 +108,7 @@ GEN="$WORK/qml_compile_check.qml"
 echo "compiling ${#FILES[@]} QML files (offscreen)..."
 # Import order matters: qmltestrunner gives the LAST -import the highest priority,
 # and a module URI resolves entirely from the first import path that provides it
-# (no merging across paths). The system path holds the RPM-installed org.kde.latte.*
+# (no merging across paths). The system path holds the RPM-installed lu.waldrich.betterdock.*
 # modules, so it must come BEFORE the staged tree — otherwise the stale installed
 # copies shadow the working tree and any type added to a Latte module this session
 # (e.g. a new component) is invisible to the gate.

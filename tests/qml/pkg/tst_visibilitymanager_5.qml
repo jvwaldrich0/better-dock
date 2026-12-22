@@ -18,7 +18,7 @@
 import QtQuick
 import QtTest
 import Stage 1.0
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 import org.kde.plasma.plasmoid 2.0
 
 TestCase {
@@ -179,7 +179,7 @@ TestCase {
         property QtObject layout: QtObject { property string name: "MyLayout" }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/VisibilityManager.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/VisibilityManager.qml")
 
     // Reset the mock state every test reads/writes, so deltas and absolute
     // assertions don't leak between tests (counters live on `root`).

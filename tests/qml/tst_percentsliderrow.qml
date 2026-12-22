@@ -8,8 +8,8 @@
 // configuration pages each carried their own byte-identical copy of this.
 //
 // The domain case is the one that matters. Indicator config UIs are loaded by an
-// engine whose translation domain is latte_indicator_<pluginId>, but this file is
-// extracted into latte-dock.pot, so a bare i18nc() would look the readout up in a
+// engine whose translation domain is betterdock_indicator_<pluginId>, but this file is
+// extracted into betterdock.pot, so a bare i18nc() would look the readout up in a
 // catalog that no longer carries it and silently fall back to English.
 
 import QtQuick
@@ -95,7 +95,7 @@ TestCase {
     // Indicator config engines set their own domain, so the lookup has to name ours.
     function test_readoutNamesTheApplicationDomain() {
         makeRow({value: 10});
-        compare(testCase.lastDomain, "latte-dock");
+        compare(testCase.lastDomain, "betterdock");
         compare(testCase.lastContext, "number in percentage, e.g. 85 %");
     }
 

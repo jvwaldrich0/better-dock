@@ -203,7 +203,7 @@ TestCase {
         return obj;
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/applet/AppletItem.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/applet/AppletItem.qml")
 
     // Instantiation: Component.onCompleted runs checkIndex() (which now reaches
     // the real layout loops because layouter/layoutsContainer resolve) and wires

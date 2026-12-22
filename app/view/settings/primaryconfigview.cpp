@@ -105,7 +105,7 @@ void PrimaryConfigView::init()
 {
     SubConfigView::init();
 
-    QByteArray tempFilePath = "lattedockconfigurationui";
+    QByteArray tempFilePath = "betterdockconfigurationui";
 
     auto source = QUrl::fromLocalFile(m_latteView->containment()->corona()->kPackage().filePath(tempFilePath));
     setSource(source);

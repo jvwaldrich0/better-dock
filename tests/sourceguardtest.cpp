@@ -1721,8 +1721,8 @@ void SourceGuardTest::notifyrcEventsMatchTheirEmitters()
     // Notifications as if the user could configure something, and a KNotification whose id has no
     // block is worse -- KNotification answers a missing id with library defaults rather than an
     // error, so the popup silently stops appearing. Tie the two sides together here.
-    const QString notifyrc = readRepoFile(QStringLiteral("app/lattedock.notifyrc"));
-    QVERIFY2(!notifyrc.isEmpty(), "app/lattedock.notifyrc not found");
+    const QString notifyrc = readRepoFile(QStringLiteral("app/betterdock.notifyrc"));
+    QVERIFY2(!notifyrc.isEmpty(), "app/betterdock.notifyrc not found");
 
     static const QRegularExpression eventHeader(QStringLiteral("^\\[Event/([^\\]]+)\\]"),
                                                 QRegularExpression::MultilineOption);
@@ -1731,7 +1731,7 @@ void SourceGuardTest::notifyrcEventsMatchTheirEmitters()
     while (dit.hasNext()) {
         declared.insert(dit.next().captured(1));
     }
-    QVERIFY2(!declared.isEmpty(), "no [Event/...] blocks parsed out of lattedock.notifyrc");
+    QVERIFY2(!declared.isEmpty(), "no [Event/...] blocks parsed out of betterdock.notifyrc");
 
     //! matches every spelling that reaches KNotification with a literal id: the QStringLiteral
     //! ctor, a bare "..." ctor, and the static KNotification::event()
@@ -1754,13 +1754,13 @@ void SourceGuardTest::notifyrcEventsMatchTheirEmitters()
     unraised.removeIf([&emitted](const QString &id) { return emitted.contains(id); });
     unraised.sort();
     QVERIFY2(unraised.isEmpty(),
-             qPrintable(QStringLiteral("lattedock.notifyrc declares events nothing raises: %1").arg(unraised.join(QStringLiteral(", ")))));
+             qPrintable(QStringLiteral("betterdock.notifyrc declares events nothing raises: %1").arg(unraised.join(QStringLiteral(", ")))));
 
     QStringList undeclared(emitted.cbegin(), emitted.cend());
     undeclared.removeIf([&declared](const QString &id) { return declared.contains(id); });
     undeclared.sort();
     QVERIFY2(undeclared.isEmpty(),
-             qPrintable(QStringLiteral("KNotification ids with no lattedock.notifyrc block: %1").arg(undeclared.join(QStringLiteral(", ")))));
+             qPrintable(QStringLiteral("KNotification ids with no betterdock.notifyrc block: %1").arg(undeclared.join(QStringLiteral(", ")))));
 }
 
 void SourceGuardTest::factory_removeIndicator_reportsAFailedRemoval()
@@ -1825,7 +1825,7 @@ void SourceGuardTest::containmentInterface_appletExpansionTrackedThroughOneHelpe
     // Tasks applets must stay out of expansion tracking. appletIsExpandable() does not exclude them,
     // so calling the helper above these two tests would flip hasExpandedApplet on every task popup
     // and repaint the panel background -- with nothing headless to catch it.
-    QVERIFY2(s.contains(QStringLiteral("org.kde.latte.plasmoid")) && s.contains(QStringLiteral("org.kde.plasma.multitasking")),
+    QVERIFY2(s.contains(QStringLiteral("lu.waldrich.betterdock.plasmoid")) && s.contains(QStringLiteral("org.kde.plasma.multitasking")),
              "the tasks branches must keep claiming their applets before expansion tracking");
     QVERIFY2(s.contains(QStringLiteral("}else{trackAppletExpansion(ai);}")),
              "the plain-applet registration must stay the else arm of the tasks chain");
@@ -1990,7 +1990,7 @@ void SourceGuardTest::main_clearCacheUsesTheQmlDiskCacheHelpers()
              "--clear-cache must delete through Latte::clearQmlDiskCache");
     QVERIFY2(src.contains(QStringLiteral("Latte::qmlDiskCachePath()")),
              "--clear-cache must locate the cache through Latte::qmlDiskCachePath");
-    QVERIFY2(!src.contains(QStringLiteral("/.cache/lattedock")),
+    QVERIFY2(!src.contains(QStringLiteral("/.cache/betterdock")),
              "main.cpp must not hard-code the cache directory");
     QVERIFY2(!src.contains(QStringLiteral("removeRecursively")),
              "main.cpp must not delete a cache directory recursively");
@@ -2188,8 +2188,8 @@ void SourceGuardTest::mouseSensitivityChainIsGone()
     QVERIFY2(!corona.isEmpty(), "lattecorona.cpp is unreadable");
     QVERIFY2(!corona.contains(QStringLiteral("Latte::Settings::staticMetaObject")),
              "lattecorona.cpp still registers the Latte::Settings meta-object with QML");
-    QVERIFY2(corona.contains(QStringLiteral("qmlRegisterType<Latte::BackgroundTracker>(\"org.kde.latte.private.app\"")),
-             "org.kde.latte.private.app must keep its live registrations");
+    QVERIFY2(corona.contains(QStringLiteral("qmlRegisterType<Latte::BackgroundTracker>(\"lu.waldrich.betterdock.private.app\"")),
+             "lu.waldrich.betterdock.private.app must keep its live registrations");
 
     // The containment binding was the only QML reader, and it must go BEFORE the registration:
     // a missing enum resolves to undefined rather than failing, which would silently pin
@@ -3209,7 +3209,7 @@ void SourceGuardTest::checkBoxBindPropertiesResolveToABoolConfigKey()
         {"shell/package/contents/configuration/pages/BehaviorConfig.qml", "plasmoid.configuration", "containment/package/contents/config/main.xml"},
         {"shell/package/contents/configuration/pages/AppearanceConfig.qml", "plasmoid.configuration", "containment/package/contents/config/main.xml"},
         {"indicators/default/package/config/config.qml", "root.indicatorConfig", "indicators/default/package/config/main.xml"},
-        {"indicators/org.kde.latte.plasma/package/config/config.qml", "root.indicatorConfig", "indicators/org.kde.latte.plasma/package/config/main.xml"},
+        {"indicators/lu.waldrich.betterdock.plasma/package/config/config.qml", "root.indicatorConfig", "indicators/lu.waldrich.betterdock.plasma/package/config/main.xml"},
     };
 
     const QRegularExpression binding(QStringLiteral("bindTarget:\\s*([^\\n]+?)\\s*\\n\\s*bindProperty:\\s*\"([^\"]+)\""));
@@ -3454,10 +3454,10 @@ void SourceGuardTest::latteFileExtensions_areSpelledOnce()
 
 void SourceGuardTest::templatesUserDir_isSpelledOnce()
 {
-    // The custom-templates directory had three spellings -- configPath()+"/latte/templates",
+    // The custom-templates directory had three spellings -- configPath()+"/betterdock/templates",
     // layoutUserDir()+"/templates", and a bare mkdir("templates") -- so a grep for any one of
     // them found only part of the call sites. Importer::layoutTemplatesUserDir() is the name.
-    // importer.cpp keeps two "latte/templates/" hits: without a leading slash they are entry
+    // importer.cpp keeps two "betterdock/templates/" hits: without a leading slash they are entry
     // names INSIDE the exported .latterc, matched at extraction by copyTo(configPath()).
     // Turning those into absolute host paths embeds /home/<user>/... in every backup.
     const QHash<QString, int> allowedDirSpellings{{QStringLiteral("app/layouts/importer.cpp"), 2}};
@@ -3471,7 +3471,7 @@ void SourceGuardTest::templatesUserDir_isSpelledOnce()
     for (const QString &abs : sources) {
         const QString rel = relativeToRepo(abs);
         const QString src = withoutComments(readFile(abs));
-        const int found = src.count(QStringLiteral("latte/templates"));
+        const int found = src.count(QStringLiteral("betterdock/templates"));
         const int expected = allowedDirSpellings.value(rel, 0);
 
         if (found != expected) {
@@ -3700,13 +3700,13 @@ void SourceGuardTest::buildPortability_widgetsAddonsIsFoundAndLinkedWhereItIsUse
 
     const QString app = readRepoFile(QStringLiteral("app/CMakeLists.txt"));
     QVERIFY2(!app.isEmpty(), "app/CMakeLists.txt is unreadable");
-    const qsizetype start = app.indexOf(QStringLiteral("target_link_libraries(lattedock-objs PUBLIC"));
-    QVERIFY2(start >= 0, "the lattedock-objs link list is missing");
+    const qsizetype start = app.indexOf(QStringLiteral("target_link_libraries(betterdock-objs PUBLIC"));
+    QVERIFY2(start >= 0, "the betterdock-objs link list is missing");
     const QString block = app.mid(start, app.indexOf(QLatin1Char(')'), start) - start);
     static const QRegularExpression linked(
         QStringLiteral("^[ \\t]*KF6::WidgetsAddons\\b"), QRegularExpression::MultilineOption);
     QVERIFY2(linked.match(block).hasMatch(),
-             "app/ includes KWidgetsAddons headers, so lattedock-objs must link KF6::WidgetsAddons");
+             "app/ includes KWidgetsAddons headers, so betterdock-objs must link KF6::WidgetsAddons");
 }
 
 void SourceGuardTest::viewSettingsFactory_isTheOnlySettingsWindowDeleter()

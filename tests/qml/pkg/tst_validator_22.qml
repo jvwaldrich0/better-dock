@@ -19,7 +19,7 @@ TestCase {
     name: "Validator22"
     when: windowShown
 
-    readonly property url target: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/abilities/launchers/Validator.qml")
+    readonly property url target: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/abilities/launchers/Validator.qml")
 
     // Fresh wrapper per test: declares the ambient `_launchers` the validator
     // reads, with a fake ability that records move/sync calls and answers the

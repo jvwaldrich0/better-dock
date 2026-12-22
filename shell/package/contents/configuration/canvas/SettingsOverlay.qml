@@ -6,8 +6,8 @@
 import QtQuick 2.7
 import QtQuick.Layouts 1.1
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 import "maxlength" as MaximumLength
 

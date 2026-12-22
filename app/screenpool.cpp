@@ -54,11 +54,11 @@ void ScreenPool::load()
         QString serialized = m_configGroup.readEntry(key, QString());
 
         Data::Screen screenRecord(key, serialized);
-        //qDebug() << "org.kde.latte ::: " << screenRecord.id << ":" << screenRecord.serialize();
+        //qDebug() << "lu.waldrich.betterdock ::: " << screenRecord.id << ":" << screenRecord.serialize();
 
         if (!key.isEmpty() && !serialized.isEmpty() && !m_screensTable.containsId(key)) {
             m_screensTable << screenRecord;
-            qDebug() << "org.kde.latte :: Known Screen - " << screenRecord.id << " : " << screenRecord.name << " : " << screenRecord.geometry;
+            qDebug() << "lu.waldrich.betterdock :: Known Screen - " << screenRecord.id << " : " << screenRecord.name << " : " << screenRecord.geometry;
         }
     }
 
@@ -135,7 +135,7 @@ Latte::Data::ScreensTable ScreenPool::screensTable()
 
 void ScreenPool::reload(QString path)
 {
-    QFile rcfile(path + QStringLiteral("/lattedockrc"));
+    QFile rcfile(path + QStringLiteral("/betterdockrc"));
 
     if (rcfile.exists()) {
         qDebug() << "load screen connectors from ::: " << rcfile.fileName();

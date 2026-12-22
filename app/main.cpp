@@ -13,6 +13,7 @@
 #include "layouts/importer.h"
 #include "templates/templatesmanager.h"
 #include "tools/commontools.h"
+#include "tools/lattemigration.h"
 
 // C++
 #include <memory>
@@ -38,6 +39,7 @@
 #include <KLocalizedString>
 #include <KAboutData>
 #include <KDBusService>
+#include <KSharedConfig>
 // KQuickAddons/QtQuickSettings removed: gone in KF6 (render backend now auto-configured)
 
 
@@ -68,8 +70,8 @@ int main(int argc, char **argv)
 
     // KQuickAddons::QtQuickSettings::init() removed: gone in KF6 (render backend now auto-configured)
 
-    KLocalizedString::setApplicationDomain("latte-dock");
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("latte-dock")));
+    KLocalizedString::setApplicationDomain("betterdock");
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("betterdock")));
     //protect from closing app when changing to "alternative session" and back
     app.setQuitOnLastWindowClosed(false);
 
@@ -79,7 +81,7 @@ int main(int argc, char **argv)
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOptions({
-                          {{QStringLiteral("r"), QStringLiteral("replace")}, i18nc("command line", "Replace the current Latte instance.")}
+                          {{QStringLiteral("r"), QStringLiteral("replace")}, i18nc("command line", "Replace the current Better Dock instance.")}
                           , {{QStringLiteral("d"), QStringLiteral("debug")}, i18nc("command line", "Show the debugging messages on stdout.")}
                           , {{QStringLiteral("cc"), QStringLiteral("clear-cache")}, i18nc("command line", "Clear qml cache. It can be useful after system upgrades.")}
                           , {QStringLiteral("enable-autostart"), i18nc("command line", "Enable autostart for this application")}
@@ -183,7 +185,7 @@ int main(int argc, char **argv)
         QStringList layouts = Latte::Layouts::Importer::availableLayouts();
 
         if (layouts.count() > 0) {
-            qInfo() << i18n("Available layouts that can be used to start Latte:");
+            qInfo() << i18n("Available layouts that can be used to start Better Dock:");
 
             for (const auto &layout : layouts) {
                 qInfo() << "     " << layout;
@@ -261,7 +263,7 @@ int main(int argc, char **argv)
     if (username.isEmpty())
         username = QString::fromLocal8Bit(qgetenv("USERNAME"));
 
-    QLockFile lockFile {QDir::tempPath() + QStringLiteral("/latte-dock.") + username + QStringLiteral(".lock")};
+    QLockFile lockFile {QDir::tempPath() + QStringLiteral("/betterdock.") + username + QStringLiteral(".lock")};
 
     int timeout {100};
 
@@ -275,7 +277,7 @@ int main(int argc, char **argv)
     }
 
     if (!lockFile.tryLock(timeout)) {
-        QDBusInterface iface(QStringLiteral("org.kde.lattedock"), QStringLiteral("/Latte"), QString(), QDBusConnection::sessionBus());
+        QDBusInterface iface(QStringLiteral("lu.waldrich.betterdock"), QStringLiteral("/BetterDock"), QString(), QDBusConnection::sessionBus());
         bool addview{parser.isSet(QStringLiteral("add-dock"))};
         bool importlayout{parser.isSet(QStringLiteral("import-layout"))};
         bool enableautostart{parser.isSet(QStringLiteral("enable-autostart"))};
@@ -304,7 +306,7 @@ int main(int argc, char **argv)
         }
 
         if (!validaction) {
-            qInfo() << i18n("An instance is already running!, use --replace to restart Latte");
+            qInfo() << i18n("An instance is already running!, use --replace to restart Better Dock");
         }
 
         qGuiApp->exit();
@@ -320,6 +322,12 @@ int main(int argc, char **argv)
         } else {
             qInfo() << i18n("No QML cache files found in %1", cachePath);
         }
+    }
+
+    //! the first time it runs it picks up the configuration of Latte Dock
+    if (Latte::Migration::adoptConfiguration(Latte::configPath(), Latte::configPath())) {
+        qInfo() << i18n("The Latte Dock configuration was copied to Better Dock");
+        KSharedConfig::openConfig()->reparseConfiguration();
     }
 
     //! import-full option
@@ -410,24 +418,24 @@ int main(int argc, char **argv)
 
 inline void configureAboutData()
 {
-    KAboutData about(QStringLiteral("lattedock")
-                     , QStringLiteral("Latte Dock")
+    KAboutData about(QStringLiteral("betterdock")
+                     , QStringLiteral("Better Dock")
                      , QStringLiteral(VERSION)
-                     , i18n("Latte is a dock based on plasma frameworks that provides an elegant and "
-                            "intuitive experience for your tasks and plasmoids. It animates its contents "
-                            "by using parabolic zoom effect and tries to be there only when it is needed."
-                            "\n\n\"Art in Coffee\"")
+                     , i18n("A dock for KDE Plasma with parabolic zoom, based on Latte Dock.")
                      , KAboutLicense::GPL_V2
-                     , QStringLiteral("\251 2016-2017 Michail Vourlakos, Smith AR"));
+                     , QStringLiteral("\u00a9 2026 João V. Waldrich\n\u00a9 2016-2026 Michail Vourlakos, Smith AR, David Goree"));
 
+    //! KDBusService builds the service name lu.waldrich.betterdock from it
+    about.setOrganizationDomain(QByteArray("waldrich.lu"));
     about.setHomepage(QStringLiteral(WEBSITE));
-    about.setProgramLogo(QIcon::fromTheme(QStringLiteral("latte-dock")));
-    about.setDesktopFileName(QStringLiteral("org.kde.latte-dock"));
-    about.setProductName(QByteArray("lattedock"));
+    about.setProgramLogo(QIcon::fromTheme(QStringLiteral("betterdock")));
+    about.setDesktopFileName(QStringLiteral("lu.waldrich.betterdock"));
+    about.setProductName(QByteArray("betterdock"));
 
-    // Authors
-    about.addAuthor(QStringLiteral("Michail Vourlakos"), QString(), QStringLiteral("mvourlakos@gmail.com"));
-    about.addAuthor(QStringLiteral("Smith AR"), QString(), QStringLiteral("audoban@openmailbox.org"));
+    about.addAuthor(QStringLiteral("João V. Waldrich"), i18n("Creator and maintainer"), QStringLiteral("contact@waldrich.lu"));
+    about.addCredit(QStringLiteral("Michail Vourlakos"), i18n("Creator of Latte Dock"), QStringLiteral("mvourlakos@gmail.com"));
+    about.addCredit(QStringLiteral("Smith AR"), i18n("Original Latte Dock"), QStringLiteral("audoban@openmailbox.org"));
+    about.addCredit(QStringLiteral("David Goree"), i18n("Port of Latte Dock to Plasma 6"));
 
     KAboutData::setApplicationData(about);
 }

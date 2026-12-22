@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Live-dock C++ coverage capture. Runs the INSTRUMENTED latte-dock under a nested
+# Live-dock C++ coverage capture. Runs the INSTRUMENTED betterdock under a nested
 # kwin_wayland, drives it over DBus (add/query/remove a widget), then exits it
 # cleanly with SIGINT so LLVM flushes profraw. Merges that with the headless test
 # profraw and reports combined whole-app coverage — the only thing that exercises
@@ -17,7 +17,7 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 . "$REPO/tests/lib/cxx_cov.sh"
 COV="${COV_DIR:-$REPO/build-coverage}"
 OUT="${OUT:-$REPO/build/_coverage}"
-DOCK="$COV/bin/latte-dock"
+DOCK="$COV/bin/betterdock"
 WIDGET="${WIDGET:-org.kde.plasma.systemmonitor}"
 mkdir -p "$OUT"
 
@@ -29,7 +29,7 @@ compgen -G "$COV/coverage/*.profraw" >/dev/null \
 
 WORK="$(mktemp -d /tmp/latte-live.XXXXXX)"
 STAGE="$WORK/stage"; HOMEDIR="$WORK/home"; LIVEDIR="$WORK/profraw"
-mkdir -p "$HOMEDIR/.config/latte" "$LIVEDIR"
+mkdir -p "$HOMEDIR/.config/betterdock" "$LIVEDIR"
 trap 'rm -rf "$WORK"' EXIT
 
 echo "== stage the instrumented install tree =="

@@ -7,9 +7,9 @@ import QtQuick 2.7
 import org.kde.plasma.plasmoid 2.0
 import org.kde.kirigami 2.20 as Kirigami
 
-import org.kde.latte.abilities.host 0.1 as AbilityHost
+import lu.waldrich.betterdock.abilities.host 0.1 as AbilityHost
 
-import org.kde.latte.private.containment 0.1 as LatteContainment
+import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 
 AbilityHost.MyView {
     id: _myView

@@ -17,7 +17,7 @@ TestCase {
     name: "AnimationsTracker"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/definition/animations/Tracker.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/definition/animations/Tracker.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

@@ -12,8 +12,8 @@ import org.kde.plasma.components 3.0 as PlasmaComponents
 
 import org.kde.plasma.plasmoid 2.0
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.private.containment 0.1 as LatteContainment
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 import org.kde.kirigami 2.20 as Kirigami
 
 Grid {

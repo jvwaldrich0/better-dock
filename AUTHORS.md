@@ -11,7 +11,7 @@ Better Dock is a modified version of Latte Dock. It started in December 2026 fro
 - [Michail Vourlakos](https://github.com/psifidotos): creator of Latte Dock and author of most of its code.
 - [Johan Smith Agudelo Rodriguez (Smith AR)](https://github.com/audoban): original Latte Dock.
 - [David Goree](https://github.com/CaptSilver): the Qt 6 / Plasma 6 port.
-- [Varlesh](https://github.com/varlesh): logos and icons.
+- [Varlesh](https://github.com/varlesh): Latte Dock's logos and icons, no longer used here.
 - The KDE translators and everyone else who contributed to Latte Dock.
 
 Run `git shortlog -sn` for the complete list. The copyright notices in each file remain valid and must be kept.

@@ -26,7 +26,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/UserRequests.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/UserRequests.qml")
 
     function make(view) {
         const c = Qt.createComponent(targetUrl);

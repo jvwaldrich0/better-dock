@@ -52,7 +52,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/bridge/Launchers.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/bridge/Launchers.qml")
 
     // Build the bridge with host wired and client still null so a later client
     // assignment cleanly triggers onClientChanged. appletIndex defaults to -1

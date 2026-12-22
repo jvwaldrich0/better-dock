@@ -11,10 +11,10 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 
 # Take the QML module dir from the stage itself rather than assuming lib64 or asking
 # qtpaths: ECM decides it at configure time and only the stage knows the answer.
-QMLREL="$(cd "$STAGE" && find usr -type d -path '*/org/kde/latte' -print -quit)"
-QMLREL="${QMLREL%/org/kde/latte}"
+QMLREL="$(cd "$STAGE" && find usr -type d -path '*/lu/waldrich/betterdock' -print -quit)"
+QMLREL="${QMLREL%/lu/waldrich/betterdock}"
 if [ -z "$QMLREL" ]; then
-    echo "drop_stage_module: no org/kde/latte QML module under $STAGE" >&2
+    echo "drop_stage_module: no lu/waldrich/betterdock QML module under $STAGE" >&2
     exit 2
 fi
 

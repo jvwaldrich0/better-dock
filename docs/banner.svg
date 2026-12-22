@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Better Dock: a dock with zoom for KDE Plasma 6, on Wayland and X11">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16324f"/><stop offset=".55" stop-color="#1f6f8b"/><stop offset="1" stop-color="#2fb5a0"/></linearGradient>
+    <clipPath id="card"><rect width="1200" height="320" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <circle cx="170" cy="30" r="200" fill="#ffd166" fill-opacity=".09"/><circle cx="1060" cy="290" r="230" fill="#fff" fill-opacity=".07"/>
+    <g font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+      <text x="600" y="104" font-size="68" font-weight="700" fill="#fff">Better Dock</text>
+      <text x="600" y="148" font-size="27" fill="#d3ebe9">Your apps, one zoom away, on KDE Plasma</text>
+    </g>
+    <rect x="282" y="238" width="636" height="66" rx="22" fill="#0b1c2c" fill-opacity=".55"/>
+    <g>
+      <rect x="304" y="250" width="42" height="42" rx="11" fill="#5b8def"/>
+      <rect x="362" y="248" width="44" height="44" rx="12" fill="#ffd166"/>
+      <rect x="422" y="238" width="54" height="54" rx="15" fill="#7bd88f"/>
+      <rect x="492" y="216" width="76" height="76" rx="21" fill="#ff9f68"/>
+      <rect x="584" y="194" width="98" height="98" rx="27" fill="#fff"/>
+      <rect x="698" y="216" width="76" height="76" rx="21" fill="#ff7b72"/>
+      <rect x="790" y="238" width="54" height="54" rx="15" fill="#c792ea"/>
+      <rect x="860" y="250" width="42" height="42" rx="11" fill="#6fd3e8"/>
+    </g>
+    <path d="M612 240l21-20 21 20v26a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4z" fill="#1f6f8b"/>
+    <rect x="616" y="296" width="34" height="4" rx="2" fill="#fff"/><circle cx="384" cy="298" r="2.5" fill="#fff"/><circle cx="736" cy="298" r="2.5" fill="#fff"/>
+  </g>
+</svg>

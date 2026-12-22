@@ -6,7 +6,7 @@
 // Real-object behavioral test for the static parser/path helpers of
 // app/layouts/importer.cpp (Latte::Layouts::Importer). The header drags in
 // manager.h/lattecorona.h transitively, so importer.cpp is driven through the
-// prebuilt latte-dock application objects (the glob-link), not recompiled here.
+// prebuilt betterdock application objects (the glob-link), not recompiled here.
 //
 // This test calls the REAL compiled statics rather than re-implementing the
 // suffix/extension string logic in the test itself:
@@ -46,7 +46,7 @@ private:
     QTemporaryDir m_dataDir; // XDG_DATA_DIRS   -> system data root
 
     QString configPath() const { return m_sandbox.configHome(); }
-    QString latteDir() const { return m_sandbox.configHome() + QStringLiteral("/latte"); }
+    QString latteDir() const { return m_sandbox.configHome() + QStringLiteral("/betterdock"); }
 
     // Write a .layout.latte KConfig with the given LayoutSettings/version.
     QString writeLayoutFile(const QString &path, int version)
@@ -62,19 +62,20 @@ private:
     QString writeVersionlessLayoutFile(const QString &path, const QString &group)
     {
         KConfig c(path);
-        c.group(group).group(QStringLiteral("1")).writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        c.group(group).group(QStringLiteral("1")).writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         c.sync();
         return path;
     }
 
     // Build a .latterc tar archive holding the named member files. Each pair is
     // (archive member name -> a KConfig group/key/value triplet rendered to text),
-    // matching what fileVersion() peeks at: lattedockrc[UniversalSettings/version]
+    // matching what fileVersion() peeks at: betterdockrc[UniversalSettings/version]
     // and lattedock-appletsrc[LayoutSettings/version].
     QString writeArchive(const QString &path,
-                         int rcVersion,      // -1 = omit lattedockrc
+                         int rcVersion,      // -1 = omit betterdockrc
                          int appletsVersion, // -1 = omit lattedock-appletsrc
-                         bool withLatteDir)
+                         bool withLatteDir,
+                         bool fromLatteDock = false)
     {
         KTar archive(path, QStringLiteral("application/x-tar"));
         if (!archive.open(QIODevice::WriteOnly)) {
@@ -85,7 +86,7 @@ private:
             const QByteArray rc = QStringLiteral("[UniversalSettings]\nversion=%1\n")
                                       .arg(rcVersion)
                                       .toUtf8();
-            archive.writeFile(QStringLiteral("lattedockrc"), rc);
+            archive.writeFile(fromLatteDock ? QStringLiteral("lattedockrc") : QStringLiteral("betterdockrc"), rc);
         }
         if (appletsVersion >= 0) {
             const QByteArray applets = QStringLiteral("[LayoutSettings]\nversion=%1\n")
@@ -94,8 +95,9 @@ private:
             archive.writeFile(QStringLiteral("lattedock-appletsrc"), applets);
         }
         if (withLatteDir) {
-            // A directory entry; copyTo() recreates it so QDir(latte).exists() is true.
-            archive.writeFile(QStringLiteral("latte/dummy"), QByteArray("x"));
+            // A directory entry; copyTo() recreates it so QDir(dir).exists() is true.
+            archive.writeFile(fromLatteDock ? QStringLiteral("latte/dummy") : QStringLiteral("betterdock/dummy"),
+                              QByteArray("plugin=org.kde.latte.containment"));
         }
 
         archive.close();
@@ -185,7 +187,7 @@ void ImporterLogicTest::initTestCase()
     // strings, which makes it its own reverse and any ordering assertion vacuous.
     qputenv("XDG_DATA_DIRS", m_dataDir.path().toLocal8Bit());
 
-    QDir(configPath()).mkpath(QStringLiteral("latte"));
+    QDir(configPath()).mkpath(QStringLiteral("betterdock"));
 }
 
 void ImporterLogicTest::fileVersionLayoutFiles()
@@ -285,7 +287,7 @@ void ImporterLogicTest::nameOfConfigFile_data()
 
     QTest::newRow("strips latterc") << QStringLiteral("/home/u/My Config.latterc") << QStringLiteral("My Config");
     QTest::newRow("bare latterc") << QStringLiteral("foo.latterc") << QStringLiteral("foo");
-    QTest::newRow("non-latterc kept") << QStringLiteral("/p/lattedockrc") << QStringLiteral("lattedockrc");
+    QTest::newRow("non-latterc kept") << QStringLiteral("/p/betterdockrc") << QStringLiteral("betterdockrc");
     // The -1 lastIndexOf miss must NOT chop the trailing character (the Qt6
     // remove(-1,8) bug the chop()/endsWith() rewrite fixed).
     QTest::newRow("no extension kept") << QStringLiteral("/p/Plasma") << QStringLiteral("Plasma");
@@ -339,7 +341,7 @@ void ImporterLogicTest::uniqueLayoutNameDedups()
 
 void ImporterLogicTest::systemPaths()
 {
-    const QString sysData = m_dataDir.path() + QStringLiteral("/plasma/shells/org.kde.latte.shell");
+    const QString sysData = m_dataDir.path() + QStringLiteral("/plasma/shells/lu.waldrich.betterdock.shell");
     QCOMPARE(Importer::systemShellDataPath(), sysData);
     QCOMPARE(Importer::layoutTemplateSystemFilePath(QStringLiteral("Default")),
              sysData + QStringLiteral("/contents/templates/Default.layout.latte"));
@@ -364,10 +366,10 @@ void ImporterLogicTest::standardPathsOrdering()
 
     // standardPathsFor appends the subPath to every entry, inserting a single
     // separator only when the subPath isn't already slash-prefixed.
-    const QStringList withSub = Importer::standardPathsFor(QStringLiteral("latte"), true);
+    const QStringList withSub = Importer::standardPathsFor(QStringLiteral("betterdock"), true);
     QCOMPARE(withSub.count(), localFirst.count());
     for (int i = 0; i < withSub.count(); ++i) {
-        QCOMPARE(withSub[i], localFirst[i] + QStringLiteral("/latte"));
+        QCOMPARE(withSub[i], localFirst[i] + QStringLiteral("/betterdock"));
     }
 
     const QStringList absSub = Importer::standardPathsFor(QStringLiteral("/abs"), true);
@@ -443,7 +445,7 @@ void ImporterLogicTest::availableTemplatesScanAndDedup()
     writeLayoutFile(userTemplates + QStringLiteral("/UserView.view.latte"), 2);
     writeLayoutFile(userTemplates + QStringLiteral("/UserLayout.layout.latte"), 2);
 
-    const QString sysTemplates = m_dataDir.path() + QStringLiteral("/plasma/shells/org.kde.latte.shell/contents/templates");
+    const QString sysTemplates = m_dataDir.path() + QStringLiteral("/plasma/shells/lu.waldrich.betterdock.shell/contents/templates");
     QVERIFY(QDir().mkpath(sysTemplates));
     writeLayoutFile(sysTemplates + QStringLiteral("/SysView.view.latte"), 2);
     // Same name in both trees must appear once (the system entry is deduped).
@@ -463,25 +465,17 @@ void ImporterLogicTest::availableTemplatesScanAndDedup()
 void ImporterLogicTest::autostartEnableDisableRoundTrip()
 {
     // enableAutostart copies the shipped .desktop from a data dir into the config
-    // autostart dir and drops the deprecated file; disableAutostart removes it.
+    // autostart dir; disableAutostart removes it.
     const QString apps = m_dataDir.path() + QStringLiteral("/applications");
     QVERIFY(QDir().mkpath(apps));
-    QFile meta(apps + QStringLiteral("/org.kde.latte-dock.desktop"));
+    QFile meta(apps + QStringLiteral("/lu.waldrich.betterdock.desktop"));
     QVERIFY(meta.open(QIODevice::WriteOnly | QIODevice::Text));
     meta.write("[Desktop Entry]\nType=Application\nName=Latte\n");
     meta.close();
 
-    // Seed the deprecated autostart file so its removal branch runs.
-    QVERIFY(QDir().mkpath(configPath() + QStringLiteral("/autostart")));
-    QFile old(configPath() + QStringLiteral("/autostart/latte-dock.desktop"));
-    QVERIFY(old.open(QIODevice::WriteOnly));
-    old.write("x");
-    old.close();
-
     QVERIFY(!Importer::isAutostartEnabled());
     Importer::enableAutostart();
     QVERIFY(Importer::isAutostartEnabled());
-    QVERIFY(!QFile::exists(configPath() + QStringLiteral("/autostart/latte-dock.desktop")));
 
     // A second enable with the file already present is a no-op.
     Importer::enableAutostart();
@@ -495,7 +489,7 @@ void ImporterLogicTest::enableAutostartCopiesTheSystemDesktopFileOverTheUsers()
 {
     // The autostart entry comes from the packaged launcher even when the user has a local
     // override of it, so the system data dirs are searched before the user's.
-    const QString name = QStringLiteral("/applications/org.kde.latte-dock.desktop");
+    const QString name = QStringLiteral("/applications/lu.waldrich.betterdock.desktop");
     QVERIFY(QDir().mkpath(m_dataDir.path() + QStringLiteral("/applications")));
     QVERIFY(QDir().mkpath(m_sandbox.dataHome() + QStringLiteral("/applications")));
 
@@ -513,7 +507,7 @@ void ImporterLogicTest::enableAutostartCopiesTheSystemDesktopFileOverTheUsers()
     Importer::enableAutostart();
     QVERIFY(Importer::isAutostartEnabled());
 
-    QFile copied(configPath() + QStringLiteral("/autostart/org.kde.latte-dock.desktop"));
+    QFile copied(configPath() + QStringLiteral("/autostart/lu.waldrich.betterdock.desktop"));
     QVERIFY(copied.open(QIODevice::ReadOnly | QIODevice::Text));
     const QByteArray content = copied.readAll();
     copied.close();
@@ -583,7 +577,7 @@ void ImporterLogicTest::exportFullConfigurationArchivesTree()
 {
     // Lay down a small config tree: the rc file, one user layout, and two custom
     // templates.
-    const QString rc = configPath() + QStringLiteral("/lattedockrc");
+    const QString rc = configPath() + QStringLiteral("/betterdockrc");
     QFile rcFile(rc);
     QVERIFY(rcFile.open(QIODevice::WriteOnly));
     rcFile.write("[UniversalSettings]\nversion=2\n");
@@ -609,9 +603,9 @@ void ImporterLogicTest::exportFullConfigurationArchivesTree()
     KTar archive(archivePath, QStringLiteral("application/x-tar"));
     QVERIFY(archive.open(QIODevice::ReadOnly));
     const KArchiveDirectory *root = archive.directory();
-    QVERIFY(root->entries().contains(QStringLiteral("lattedockrc")));
+    QVERIFY(root->entries().contains(QStringLiteral("betterdockrc")));
 
-    const auto *latte = dynamic_cast<const KArchiveDirectory *>(root->entry(QStringLiteral("latte")));
+    const auto *latte = dynamic_cast<const KArchiveDirectory *>(root->entry(QStringLiteral("betterdock")));
     QVERIFY(latte);
     QVERIFY(latte->entries().contains(QStringLiteral("MyLayout.layout.latte")));
 
@@ -646,6 +640,14 @@ void ImporterLogicTest::importOldLayoutDefaultSession()
     // A default-session import is version 2, blue, with the default launchers.
     Latte::Layout::AbstractLayout imported(nullptr, newPath, QStringLiteral("ImportedDefault"));
     QCOMPARE(imported.version(), 2);
+
+    // The ids of Latte Dock became ours.
+    QFile importedFile(newPath);
+    QVERIFY(importedFile.open(QIODevice::ReadOnly));
+    const QByteArray importedContents = importedFile.readAll();
+    QVERIFY(importedContents.contains("plugin=lu.waldrich.betterdock.containment"));
+    QVERIFY(!importedContents.contains("org.kde.latte."));
+
     QCOMPARE(imported.color(), QStringLiteral("blue"));
     QCOMPARE(imported.launchers(),
              QStringList({QStringLiteral("a.desktop"), QStringLiteral("b.desktop")}));
@@ -765,6 +767,18 @@ void ImporterLogicTest::importHelperExtractsConfigArchive()
 
     QVERIFY(Importer::importHelper(arc));
     QVERIFY(QFile::exists(latteDir() + QStringLiteral("/dummy")));
+
+    // An archive exported by Latte Dock replaces the configuration too, under our names and ids.
+    const QString latteArc = writeArchive(configPath() + QStringLiteral("/fromlatte.latterc"),
+                                          /*rc*/ 2, /*applets*/ -1, /*latteDir*/ true, /*fromLatteDock*/ true);
+    QCOMPARE(Importer::fileVersion(latteArc), Importer::ConfigVersion2);
+    QVERIFY(Importer::importHelper(latteArc));
+
+    QFile adopted(latteDir() + QStringLiteral("/dummy"));
+    QVERIFY(adopted.open(QIODevice::ReadOnly));
+    QCOMPARE(adopted.readAll(), QByteArray("plugin=lu.waldrich.betterdock.containment"));
+    QVERIFY(QFile::exists(configPath() + QStringLiteral("/betterdockrc")));
+    QVERIFY(!QFile::exists(configPath() + QStringLiteral("/lattedockrc")));
 }
 
 QTEST_GUILESS_MAIN(ImporterLogicTest)

@@ -8,8 +8,8 @@
 import QtQuick
 import QtTest
 import Stage 1.0
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.private.containment 0.1 as LatteContainment
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 
 TestCase {
     id: root
@@ -19,7 +19,7 @@ TestCase {
     width: 300
     height: 200
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/controls/TypeSelection.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/controls/TypeSelection.qml")
 
     // The control resolves i18n* unqualified; returning the message lets the
     // buttons be found by their label.

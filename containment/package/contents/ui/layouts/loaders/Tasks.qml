@@ -7,7 +7,7 @@ import QtQuick 2.7
 
 import org.kde.taskmanager 0.1 as TaskManager
 
-import org.kde.latte.private.containment 0.1 as LatteContainment
+import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 
 Loader {
     id: tasksLoader

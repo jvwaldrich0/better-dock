@@ -111,7 +111,7 @@ QString ShortcutsTracker::shortcutToBadge(QStringList shortcutRecords)
 
 void ShortcutsTracker::parseGlobalShortcuts()
 {
-    KConfigGroup latteGroup = KConfigGroup(m_shortcutsConfigPtr, QStringLiteral("lattedock"));
+    KConfigGroup latteGroup = KConfigGroup(m_shortcutsConfigPtr, QStringLiteral("betterdock"));
 
     if (latteGroup.exists()) {
         m_badgesForActivate.clear();
@@ -151,7 +151,7 @@ void ShortcutsTracker::parseGlobalShortcuts()
 
 void ShortcutsTracker::clearAllAppletShortcuts()
 {
-    KConfigGroup latteGroup = KConfigGroup(m_shortcutsConfigPtr, QStringLiteral("lattedock"));
+    KConfigGroup latteGroup = KConfigGroup(m_shortcutsConfigPtr, QStringLiteral("betterdock"));
 
     for(const auto &key : latteGroup.keyList()) {
         if (key.startsWith(APPLETSHORTCUTKEY)) {

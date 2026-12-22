@@ -25,6 +25,7 @@
 #include "../../layouts/manager.h"
 #include "../../layouts/synchronizer.h"
 #include "../../templates/templatesmanager.h"
+#include "../../tools/lattemigration.h"
 
 // Qt
 #include <QDir>
@@ -324,7 +325,7 @@ const Latte::Data::ScreensTable Layouts::screensData()
     //! Print no-removable screens
     /*for (int i=0; i<scrtable.rowCount(); ++i) {
         if (!scrtable[i].isRemovable) {
-            qDebug() <<"org.kde.latte NO REMOVABLE EXP SCREEN ::: " << scrtable[i].id;
+            qDebug() <<"lu.waldrich.betterdock NO REMOVABLE EXP SCREEN ::: " << scrtable[i].id;
         }
     }*/
 
@@ -718,6 +719,9 @@ const Latte::Data::Layout Layouts::addLayoutForFile(QString file, QString layout
     if (newFileInfo.exists() && !newFileInfo.isWritable()) {
         QFile(copied.id).setPermissions(QFileDevice::ReadUser | QFileDevice::WriteUser | QFileDevice::ReadGroup | QFileDevice::ReadOther);
     }
+
+    //! it could be a layout of Latte Dock
+    Migration::adoptFile(copied.id);
 
     CentralLayout *settings = new CentralLayout(this, copied.id);
 

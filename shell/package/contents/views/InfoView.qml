@@ -10,7 +10,7 @@ import QtQuick.Window 2.1
 import org.kde.ksvg 1.0 as KSvg
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 import org.kde.kirigami 2.20 as Kirigami
 
 KSvg.FrameSvgItem {
@@ -42,7 +42,7 @@ KSvg.FrameSvgItem {
                 width: Kirigami.Units.iconSizes.huge
                 height: width
 
-                source: "latte-dock"
+                source: "betterdock"
             }
         }
 

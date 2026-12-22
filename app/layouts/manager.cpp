@@ -77,7 +77,7 @@ void Manager::init()
 
         //startup create what is necessary....
         if (!layoutsDir.exists()) {
-            QDir(Latte::configPath()).mkdir(QStringLiteral("latte"));
+            QDir(Latte::configPath()).mkdir(QStringLiteral("betterdock"));
         }
 
         QString defpath = m_corona->templatesManager()->newLayout(i18n("My Layout"), i18n(Templates::DEFAULTLAYOUTTEMPLATENAME));

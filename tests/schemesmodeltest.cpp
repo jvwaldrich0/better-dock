@@ -9,7 +9,7 @@
 // color-schemes/ subdir (via Layouts::Importer::standardPathsFor), wrapping each
 // in a wm/schemecolors.cpp SchemeColors. schemesmodel.cpp links transitively
 // against lattecorona.h (through importer.cpp), so it is driven through the
-// prebuilt latte-dock application objects rather than recompiled here. This
+// prebuilt betterdock application objects rather than recompiled here. This
 // exercises the genuine compiled Schemes/SchemeColors/Importer code.
 
 #include "settings/detailsdialog/schemesmodel.h"

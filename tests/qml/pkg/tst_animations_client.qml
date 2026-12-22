@@ -21,14 +21,14 @@ import QtQuick
 import QtTest
 import Stage 1.0
 
-import org.kde.latte.abilities.definition 0.1 as AbilityDefinition
+import lu.waldrich.betterdock.abilities.definition 0.1 as AbilityDefinition
 
 TestCase {
     id: root
     name: "AnimationsClient"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/Animations.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/Animations.qml")
 
     // A bridge host shaped like the real one. The client binds its typed
     // duration/speedFactor/needBothAxis/... properties (AbilityDefinition.Duration

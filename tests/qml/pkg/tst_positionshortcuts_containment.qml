@@ -61,7 +61,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/PositionShortcuts.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/PositionShortcuts.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

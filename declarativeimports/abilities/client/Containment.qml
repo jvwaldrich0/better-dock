@@ -5,7 +5,7 @@
 
 import QtQuick 2.7
 
-import org.kde.latte.abilities.definition 0.1 as AbilityDefinition
+import lu.waldrich.betterdock.abilities.definition 0.1 as AbilityDefinition
 
 AbilityDefinition.Containment {
     property Item bridge: null

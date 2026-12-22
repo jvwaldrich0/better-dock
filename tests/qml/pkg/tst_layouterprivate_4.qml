@@ -12,7 +12,7 @@ TestCase {
     name: "LayouterPrivate"
     when: windowShown
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/privates/LayouterPrivate.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/privates/LayouterPrivate.qml")
 
     // A fake "AppletItem" with the metric properties the layout math reads.
     Component {

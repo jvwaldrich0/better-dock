@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Live widget add/remove e2e: launches the real latte-dock in a nested kwin with a seeded
+# Live widget add/remove e2e: launches the real betterdock in a nested kwin with a seeded
 # HOME and current-source-staged QML, adds then removes a widget through the real remove
 # action, and asserts the widget is gone from (1) the DBus applet list and (2) the rendered
 # pixels. The on-disk config group is logged informational only.
@@ -8,18 +8,18 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 . "$REPO/tests/lib/nested_kwin.sh"
 HERE="$REPO/tests/e2e"
 BUILD="${BUILD:-$REPO}"
-DOCK="$BUILD/bin/latte-dock"
+DOCK="$BUILD/bin/betterdock"
 IMGDIFF="$BUILD/bin/latte-imgdiff"
 # Default to a plasmoid that ships a renderable contents/ui/main.qml on disk so the pixel
 # assertion has something to render. The analog clock isn't packaged on every distro (Fedora
 # 44 doesn't ship the standalone org.kde.plasma.analogclock plasmoid); override with WIDGET=.
 WIDGET="${WIDGET:-org.kde.plasma.systemmonitor}"
-[ -x "$DOCK" ] || { echo "no latte-dock at $DOCK"; exit 2; }
+[ -x "$DOCK" ] || { echo "no betterdock at $DOCK"; exit 2; }
 [ -x "$IMGDIFF" ] || { echo "no latte-imgdiff at $IMGDIFF (build the sceneprobe target)"; exit 2; }
 
 WORK="$(mktemp -d /tmp/latte-e2e.XXXXXX)"
 STAGE="$WORK/stage"; HOMEDIR="$WORK/home"; SHOTS="$WORK/shots"
-mkdir -p "$HOMEDIR/.config/latte" "$SHOTS"
+mkdir -p "$HOMEDIR/.config/betterdock" "$SHOTS"
 trap 'rm -rf "$WORK"' EXIT
 
 DESTDIR="$STAGE" cmake --install "$BUILD" >"$WORK"/install.log 2>&1 \
@@ -31,15 +31,15 @@ DESTDIR="$STAGE" cmake --install "$BUILD" >"$WORK"/install.log 2>&1 \
 # read its layout from there. With the sandbox honest, the layout has to come from the tree.
 TEMPLATE="$REPO/shell/package/contents/templates/Default.layout.latte"
 [ -r "$TEMPLATE" ] || { echo "no layout template at $TEMPLATE"; exit 2; }
-cp "$TEMPLATE" "$HOMEDIR/.config/latte/Default.layout.latte"
-printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/lattedockrc"
+cp "$TEMPLATE" "$HOMEDIR/.config/betterdock/Default.layout.latte"
+printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/betterdockrc"
 
 SESS="$WORK/session.sh"
 cat > "$SESS" <<EOF
 #!/bin/bash
 set -u
 export USER=lattee2e USERNAME=lattee2e
-rm -f /tmp/latte-dock.lattee2e.lock
+rm -f /tmp/betterdock.lattee2e.lock
 export QT_QPA_PLATFORM=wayland
 export XDG_DATA_DIRS="$STAGE/usr/share:\${XDG_DATA_DIRS:-/usr/share}"
 export QML_IMPORT_PATH="$STAGE/usr/lib64/qt6/qml"
@@ -56,7 +56,7 @@ echo "containment=\$CID"
 NEW=\$(dock_add_applet "\$CID" "$WIDGET") || { echo "RESULT: add-failed (no new applet id)"; exit 1; }
 echo "new-applet=\$NEW"
 
-LAYOUT="\$(ls "$HOMEDIR"/.config/latte/*.layout.latte 2>/dev/null | head -1)"
+LAYOUT="\$(ls "$HOMEDIR"/.config/betterdock/*.layout.latte 2>/dev/null | head -1)"
 grep -q "\[Applets\]\[\$NEW\]" "\$LAYOUT" && echo "add: in config OK" || echo "add: NOT in config"
 python3 "$HERE/shot.py" "$SHOTS/before.png" workspace
 

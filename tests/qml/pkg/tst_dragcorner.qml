@@ -19,7 +19,7 @@ TestCase {
     width: 300
     height: 300
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/controls/DragCorner.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/controls/DragCorner.qml")
 
     // location 0 == Floating: none of the edge states matches, so the corner
     // keeps its default anchors and the LeftEdge special-casing stays off.

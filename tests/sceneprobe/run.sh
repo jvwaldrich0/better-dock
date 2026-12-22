@@ -34,7 +34,7 @@ echo "device mode: $SCENEPROBE_DEVICE"
 OUT="$(mktemp)"; trap 'rm -f "$OUT"' EXIT
 
 # Stage the current source's Latte QML modules into a fresh dir so scenes can import the
-# real org.kde.latte.components types — the system copy in this environment can be stale
+# real lu.waldrich.betterdock.components types — the system copy in this environment can be stale
 # (qmldir lists files that aren't installed). The modules are source .qml copied by install,
 # so they reflect current source regardless of build state. Installs from the normal build.
 STAGE_BUILD="${STAGE_BUILD:-$REPO}"

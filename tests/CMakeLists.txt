@@ -431,7 +431,7 @@ ecm_add_test(screenpooltest.cpp
 # screenpooltest compiles the generated Wayland protocol sources itself rather than
 # linking the app objects, so it still needs the target that generates them ordered
 # before it.
-add_dependencies(screenpooltest lattedock-objs)
+add_dependencies(screenpooltest betterdock-objs)
 
 # primaryoutputwatcher.cpp talks to XRandR when the X11 backend is built.
 if(HAVE_X11)
@@ -485,7 +485,7 @@ ecm_add_test(contextmenudefaulttest.cpp
     LINK_LIBRARIES Qt6::Test Qt6::Gui Plasma::Plasma
 )
 target_compile_definitions(contextmenudefaulttest PRIVATE
-    LATTE_CONTEXTMENU_PLUGIN="${CMAKE_BINARY_DIR}/bin/org.kde.latte.contextmenu.so")
+    LATTE_CONTEXTMENU_PLUGIN="${CMAKE_BINARY_DIR}/bin/lu.waldrich.betterdock.contextmenu.so")
 
 ecm_add_test(editmodehandleactiontest.cpp
     TEST_NAME editmodehandleactiontest
@@ -624,7 +624,7 @@ set_tests_properties(shortcutstest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offsc
 # UniversalSettings only casts its parent to Latte::Corona (null here) but that
 # qobject_cast odr-uses Corona's metaobject, which drags in the whole application
 # object graph. Rather than recompile half the app, link the real production
-# objects the latte-dock executable already built (everything except main.cpp),
+# objects the betterdock executable already built (everything except main.cpp),
 # and drive them through the header. This is a genuine real-link against the
 # shipped universalsettings.cpp.o.
 
@@ -640,7 +640,7 @@ ecm_add_test(universalsettingstest.cpp
 )
 # Pull in the prebuilt application objects (minus main) as a link dependency so the
 # test rebuilds whenever they change, and so the test only links after the app does.
-target_link_libraries(universalsettingstest lattedock-objs)
+target_link_libraries(universalsettingstest betterdock-objs)
 target_include_directories(universalsettingstest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/settings ${CMAKE_BINARY_DIR}/app)
 # The kwin_ setters ask KWin to re-read its config; an unreachable bus address keeps
@@ -661,7 +661,7 @@ ecm_add_test(coronaenginegeometrytest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         Wayland::Client
 )
-target_link_libraries(coronaenginegeometrytest lattedock-objs)
+target_link_libraries(coronaenginegeometrytest betterdock-objs)
 target_include_directories(coronaenginegeometrytest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(coronaenginegeometrytest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -679,7 +679,7 @@ ecm_add_test(storagetest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         Wayland::Client
 )
-target_link_libraries(storagetest lattedock-objs)
+target_link_libraries(storagetest betterdock-objs)
 target_include_directories(storagetest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/layouts ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(storagetest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -698,7 +698,7 @@ ecm_add_test(genericlayouttest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         Wayland::Client
 )
-target_link_libraries(genericlayouttest lattedock-objs)
+target_link_libraries(genericlayouttest betterdock-objs)
 target_include_directories(genericlayouttest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(genericlayouttest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -717,7 +717,7 @@ ecm_add_test(wmtoolstest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(wmtoolstest lattedock-objs)
+target_link_libraries(wmtoolstest betterdock-objs)
 target_include_directories(wmtoolstest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/wm ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(wmtoolstest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -737,7 +737,7 @@ ecm_add_test(schemesmodeltest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(schemesmodeltest lattedock-objs)
+target_link_libraries(schemesmodeltest betterdock-objs)
 target_include_directories(schemesmodeltest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/settings ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(schemesmodeltest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -754,7 +754,7 @@ ecm_add_test(plasmathemewatchtest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(plasmathemewatchtest lattedock-objs)
+target_link_libraries(plasmathemewatchtest betterdock-objs)
 target_include_directories(plasmathemewatchtest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/plasma/extended ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(plasmathemewatchtest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -773,7 +773,7 @@ ecm_add_test(colorsmodeltest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(colorsmodeltest lattedock-objs)
+target_link_libraries(colorsmodeltest betterdock-objs)
 target_include_directories(colorsmodeltest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/settings/detailsdialog ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(colorsmodeltest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -792,7 +792,7 @@ ecm_add_test(importerlogictest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(importerlogictest lattedock-objs)
+target_link_libraries(importerlogictest betterdock-objs)
 target_include_directories(importerlogictest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/layouts ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(importerlogictest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -809,7 +809,7 @@ ecm_add_test(indicatorfactorytest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(indicatorfactorytest lattedock-objs)
+target_link_libraries(indicatorfactorytest betterdock-objs)
 target_include_directories(indicatorfactorytest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/indicator ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(indicatorfactorytest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -828,7 +828,7 @@ ecm_add_test(indicatoruimanagertest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(indicatoruimanagertest lattedock-objs)
+target_link_libraries(indicatoruimanagertest betterdock-objs)
 target_include_directories(indicatoruimanagertest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/view/settings ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(indicatoruimanagertest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QML_DISABLE_DISK_CACHE=1")
@@ -847,7 +847,7 @@ ecm_add_test(lastactivewindowtest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(lastactivewindowtest lattedock-objs)
+target_link_libraries(lastactivewindowtest betterdock-objs)
 target_include_directories(lastactivewindowtest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/wm ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(lastactivewindowtest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -894,7 +894,7 @@ ecm_add_test(layoutsmodeltest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(layoutsmodeltest lattedock-objs)
+target_link_libraries(layoutsmodeltest betterdock-objs)
 target_include_directories(layoutsmodeltest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/settings
     ${CMAKE_SOURCE_DIR}/app/settings/settingsdialog ${CMAKE_BINARY_DIR}/app)
@@ -915,7 +915,7 @@ ecm_add_test(layoutsmanagertest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(layoutsmanagertest lattedock-objs)
+target_link_libraries(layoutsmanagertest betterdock-objs)
 target_include_directories(layoutsmanagertest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(layoutsmanagertest PROPERTIES
@@ -934,7 +934,7 @@ ecm_add_test(coronascreenidboundarytest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(coronascreenidboundarytest lattedock-objs)
+target_link_libraries(coronascreenidboundarytest betterdock-objs)
 target_include_directories(coronascreenidboundarytest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(coronascreenidboundarytest PROPERTIES
@@ -954,7 +954,7 @@ ecm_add_test(viewcontainmentscreentest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(viewcontainmentscreentest lattedock-objs)
+target_link_libraries(viewcontainmentscreentest betterdock-objs)
 target_include_directories(viewcontainmentscreentest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(viewcontainmentscreentest PROPERTIES
@@ -974,7 +974,7 @@ ecm_add_test(storageimporttest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(storageimporttest lattedock-objs)
+target_link_libraries(storageimporttest betterdock-objs)
 target_include_directories(storageimporttest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(storageimporttest PROPERTIES
@@ -994,7 +994,7 @@ ecm_add_test(templatesmanagertest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(templatesmanagertest lattedock-objs)
+target_link_libraries(templatesmanagertest betterdock-objs)
 target_include_directories(templatesmanagertest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(templatesmanagertest PROPERTIES
@@ -1014,7 +1014,7 @@ ecm_add_test(layoutssynchronizertest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(layoutssynchronizertest lattedock-objs)
+target_link_libraries(layoutssynchronizertest betterdock-objs)
 target_include_directories(layoutssynchronizertest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(layoutssynchronizertest PROPERTIES
@@ -1034,7 +1034,7 @@ ecm_add_test(viewsmodeltest.cpp
         Plasma::KWaylandClient LayerShellQt::Interface KF6::XmlGui KF6::WindowSystem
         KF6::Service Wayland::Client
 )
-target_link_libraries(viewsmodeltest lattedock-objs)
+target_link_libraries(viewsmodeltest betterdock-objs)
 target_include_directories(viewsmodeltest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/settings
     ${CMAKE_SOURCE_DIR}/app/settings/viewsdialog ${CMAKE_BINARY_DIR}/app)
@@ -1195,7 +1195,7 @@ endforeach()
 add_test(NAME indicatorsinstallprefix
     COMMAND ${CMAKE_COMMAND}
             -DINSTALL_SCRIPT=${CMAKE_BINARY_DIR}/indicators/cmake_install.cmake
-            -DSTAGE=/tmp/latte-indicatorsstage-${_latte_stage_id}
+            -DSTAGE=/tmp/betterdock-indicatorsstage-${_latte_stage_id}
             -P ${CMAKE_CURRENT_SOURCE_DIR}/indicators_install_prefix.cmake)
 # An inherited DESTDIR would be prepended to the destination and mask an absolute one.
 set_tests_properties(indicatorsinstallprefix PROPERTIES ENVIRONMENT "DESTDIR=")
@@ -1242,3 +1242,11 @@ endif()
 
 add_subdirectory(manual)
 add_subdirectory(sceneprobe)
+
+# lattemigration.cpp only needs Qt Core, so the real source links directly.
+ecm_add_test(lattemigrationtest.cpp
+    ${CMAKE_SOURCE_DIR}/app/tools/lattemigration.cpp
+    TEST_NAME lattemigrationtest
+    LINK_LIBRARIES Qt6::Test Qt6::Core
+)
+target_include_directories(lattemigrationtest PRIVATE ${CMAKE_SOURCE_DIR}/app)

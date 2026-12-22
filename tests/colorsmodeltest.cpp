@@ -7,7 +7,7 @@
 //   app/settings/detailsdialog/colorsmodel.cpp
 // The model publishes the eleven built-in canvas colors to the Layout Details
 // combo box. Its header pulls in lattecorona.h, so it is driven through the
-// prebuilt latte-dock application objects rather than recompiled here.
+// prebuilt betterdock application objects rather than recompiled here.
 //
 // The interesting case is a negative row. Colors::row() answers -1 for any id
 // that is not one of the eleven, DetailsHandler feeds that straight into

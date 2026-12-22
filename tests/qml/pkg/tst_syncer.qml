@@ -105,7 +105,7 @@ TestCase {
         function start() { startCalls++; }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/abilities/launchers/Syncer.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/abilities/launchers/Syncer.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

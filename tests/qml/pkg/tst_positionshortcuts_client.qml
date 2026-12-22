@@ -29,7 +29,7 @@ TestCase {
     name: "PositionShortcutsClient"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/PositionShortcuts.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/PositionShortcuts.qml")
 
     // A bridge host shaped like the real one. The component's `ref.shortcuts` is
     // a `property Item` bound to `bridge.shortcuts.host`, so that host MUST be an

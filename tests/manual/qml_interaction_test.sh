@@ -16,8 +16,8 @@
 set -u
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-# Cases that instantiate real indicator QML pull in org.kde.latte.core and
-# org.kde.latte.components, and those resolve only from an installed module tree -- without
+# Cases that instantiate real indicator QML pull in lu.waldrich.betterdock.core and
+# lu.waldrich.betterdock.components, and those resolve only from an installed module tree -- without
 # one the tests fail on "module is not installed" anywhere the dock is not already installed
 # system wide, which is every clean checkout and every CI runner. The shellpackage ctest
 # fixture stages that tree once for every gate that needs it.
@@ -41,7 +41,7 @@ fi
 #
 # Import order matters: qmltestrunner gives the LAST -import the highest
 # priority, so the staged tree has to come after the system one or a stale
-# installed copy of org.kde.latte.* wins over what was just built.
+# installed copy of lu.waldrich.betterdock.* wins over what was just built.
 status=0
 for t in "$REPO"/tests/qml/tst_*.qml; do
     echo "== ${t##*/} =="

@@ -9,7 +9,7 @@
 // TestCase is named `root`, carries a `broadcastedToApplet` signal, and
 // declares a `mainCommunicator` mock shaped like the real communicator
 // (a `requires` object with the six boolean flags the functions touch).
-// version() uses the real org.kde.latte.core import, available in the staged
+// version() uses the real lu.waldrich.betterdock.core import, available in the staged
 // import path. Every test asserts an observable effect: a returned value, a
 // mock property mutation, or a signal emission captured by SignalSpy.
 import QtQuick
@@ -39,7 +39,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/applet/communicator/Actions.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/applet/communicator/Actions.qml")
 
     function resetRequires() {
         mainCommunicator.requires.latteSideColoringEnabled = false;

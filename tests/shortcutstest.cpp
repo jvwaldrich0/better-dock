@@ -4,7 +4,7 @@
 */
 
 // Real-link unit tests for the two pure-logic shortcut helpers:
-//   ShortcutsPart::ShortcutsTracker  — parses [lattedock] entries from kglobalshortcutsrc
+//   ShortcutsPart::ShortcutsTracker  — parses [betterdock] entries from kglobalshortcutsrc
 //   ShortcutsPart::ModifierTracker   — modifier press/track bookkeeping
 // Both link against the real production .cpp.
 
@@ -51,7 +51,7 @@ private Q_SLOTS:
 
 private:
     //! write a kglobalshortcutsrc under the temp XDG_CONFIG_HOME with the given
-    //! [lattedock] body lines, then return a freshly-parsed tracker.
+    //! [betterdock] body lines, then return a freshly-parsed tracker.
     void writeShortcutsConfig(const QStringList &latteLines);
 
     XdgSandbox m_sandbox;
@@ -77,8 +77,8 @@ void ShortcutsTest::writeShortcutsConfig(const QStringList &latteLines)
     QFile f(path);
     QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text));
     QTextStream out(&f);
-    out << QStringLiteral("[lattedock]") << QStringLiteral("\n");
-    out << QStringLiteral("_k_friendly_name=Latte Dock") << QStringLiteral("\n");
+    out << QStringLiteral("[betterdock]") << QStringLiteral("\n");
+    out << QStringLiteral("_k_friendly_name=Better Dock") << QStringLiteral("\n");
     for (const QString &line : latteLines) {
         out << line << QStringLiteral("\n");
     }
@@ -87,7 +87,7 @@ void ShortcutsTest::writeShortcutsConfig(const QStringList &latteLines)
 
 void ShortcutsTest::emptyConfigGivesNineteenEmptyBadges()
 {
-    // No [lattedock] group at all -> parseGlobalShortcuts() leaves the 19 empty
+    // No [betterdock] group at all -> parseGlobalShortcuts() leaves the 19 empty
     // placeholders it seeded in initGlobalShortcutsWatcher().
     const QString path = m_sandbox.configHome() + QStringLiteral("/kglobalshortcutsrc");
     QFile f(path);

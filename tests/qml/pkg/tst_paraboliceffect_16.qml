@@ -16,7 +16,7 @@ TestCase {
     name: "ParabolicEffect"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/ParabolicEffect.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/ParabolicEffect.qml")
 
     // ----- mock host plumbing -------------------------------------------------
     // Records of what the host received, so assertions can be real.

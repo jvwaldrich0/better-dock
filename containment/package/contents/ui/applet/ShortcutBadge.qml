@@ -5,7 +5,7 @@
 
 import QtQuick 2.1
 
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 Loader{
     id: appletNumberLoader

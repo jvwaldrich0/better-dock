@@ -7,7 +7,7 @@ import QtQuick 2.0
 
 import org.kde.kirigami 2.20 as Kirigami
 import org.kde.plasma.plasmoid 2.0
-import org.kde.latte.abilities.definition 0.1 as AbilityDefinition
+import lu.waldrich.betterdock.abilities.definition 0.1 as AbilityDefinition
 
 AbilityDefinition.MyView {
     id: _myView

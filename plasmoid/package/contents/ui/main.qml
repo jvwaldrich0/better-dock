@@ -17,10 +17,10 @@ import org.kde.kirigami 2.20 as Kirigami
 
 import org.kde.taskmanager 0.1 as TaskManager
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
-import org.kde.latte.private.tasks 0.1 as LatteTasks
+import lu.waldrich.betterdock.private.tasks 0.1 as LatteTasks
 
 import "previews" as Previews
 import "task" as Task
@@ -278,7 +278,7 @@ PlasmoidItem {
     }
 
     function forcePreviewsHiding(debug) {
-        // console.log(" org.kde.latte   Tasks: Force hide previews event called: "+debug);
+        // console.log(" lu.waldrich.betterdock   Tasks: Force hide previews event called: "+debug);
         windowsPreviewDlg.activeItem = null;
         windowsPreviewDlg.visible = false;
     }

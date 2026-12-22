@@ -35,7 +35,7 @@ void SmartLauncherItemTest::retainsLauncherUrl()
     SmartLauncher::Item item;
     // A deliberately unresolvable launcher: no service matches, so the item stays
     // empty but must still expose the url it was handed.
-    const QUrl url(QStringLiteral("applications:org.kde.latte.nonexistent-test.desktop"));
+    const QUrl url(QStringLiteral("applications:lu.waldrich.betterdock.nonexistent-test.desktop"));
     item.setLauncherUrl(url);
     QCOMPARE(item.launcherUrl(), url);
     QCOMPARE(item.count(), 0);

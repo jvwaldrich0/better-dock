@@ -274,7 +274,7 @@ void ScriptGuardTest::manualRunners_doNotDefaultToTheStaleBuildTree()
 
 void ScriptGuardTest::manualRunners_requireAStagedInstallInsteadOfMakingOne()
 {
-    // All three gates need a staged install to resolve org.kde.latte.* from. Two of them used to
+    // All three gates need a staged install to resolve lu.waldrich.betterdock.* from. Two of them used to
     // build their own into a fixed path shared by every checkout on the machine, so a second tree
     // -- or a second run -- read a stage it had not built. ctest already publishes one stage per
     // build dir as the shellpackage fixture; the runners consume that and refuse to run without it.
@@ -663,7 +663,7 @@ struct GateRun
     bool launcherRan = false;
 };
 
-//! Runs tests/manual/qml_load_gate.sh with a fake `latte-dock` first on PATH. The fake is chosen
+//! Runs tests/manual/qml_load_gate.sh with a fake `betterdock` first on PATH. The fake is chosen
 //! by FAKE_DOCK_MODE and records that it started. A fake `dbus-run-session` that only records
 //! itself and exits 7 stands in for the compositor, so the plain invocation never starts one.
 //! The caller's display and bus are removed so a test bug that lets a real dock through still has
@@ -677,7 +677,7 @@ static GateRun runLoadGate(const QString &tmp, const QStringList &args, bool nes
         return run;
     }
 
-    const QString dock = writeExecutable(bin, QStringLiteral("latte-dock"), QStringLiteral("#!/bin/bash\n"
+    const QString dock = writeExecutable(bin, QStringLiteral("betterdock"), QStringLiteral("#!/bin/bash\n"
                                                                                            "touch \"$FAKE_DOCK_RAN\"\n"
                                                                                            "log=\"\"\n"
                                                                                            "while [ $# -gt 0 ]; do [ \"$1\" = --log-file ] && log=\"$2\"; shift; done\n"
@@ -746,7 +746,7 @@ void ScriptGuardTest::loadGate_refusesToStartTheDockOutsideANestedSession()
 
     QVERIFY2(run.exitCode != 0, qPrintable(run.out));
     QVERIFY2(run.out.contains(QStringLiteral("LATTE_NESTED_SESSION")), qPrintable(run.out));
-    QVERIFY2(!run.dockRan, "latte-dock was started outside a nested session");
+    QVERIFY2(!run.dockRan, "betterdock was started outside a nested session");
 }
 
 void ScriptGuardTest::loadGate_startsNoDockInTheCallersSession()
@@ -758,7 +758,7 @@ void ScriptGuardTest::loadGate_startsNoDockInTheCallersSession()
 
     const GateRun run = runLoadGate(tmp.path(), {tmp.path() + QStringLiteral("/gate.log")}, false, QStringLiteral("exits"));
 
-    QVERIFY2(!run.dockRan, qPrintable(QStringLiteral("latte-dock started in the caller's session: %1").arg(run.out)));
+    QVERIFY2(!run.dockRan, qPrintable(QStringLiteral("betterdock started in the caller's session: %1").arg(run.out)));
     QVERIFY2(run.launcherRan, qPrintable(QStringLiteral("the gate never went through launch_nested_kwin: %1").arg(run.out)));
     QVERIFY2(run.exitCode == 7, qPrintable(QStringLiteral("exit code %1: %2").arg(run.exitCode).arg(run.out)));
 }
@@ -807,9 +807,9 @@ void ScriptGuardTest::loadCompile_reportsItsSkippedFilesAsUnchecked()
     QTemporaryDir tmp;
     QVERIFY(tmp.isValid());
 
-    const QString shell = tmp.path() + QStringLiteral("/usr/share/plasma/shells/org.kde.latte.shell");
+    const QString shell = tmp.path() + QStringLiteral("/usr/share/plasma/shells/lu.waldrich.betterdock.shell");
     QVERIFY(QDir().mkpath(shell));
-    QVERIFY(!writeExecutable(shell, QStringLiteral("Skipped.qml"), QStringLiteral("import org.kde.latte.private.app 0.1 as LatteApp\n")).isEmpty());
+    QVERIFY(!writeExecutable(shell, QStringLiteral("Skipped.qml"), QStringLiteral("import lu.waldrich.betterdock.private.app 0.1 as LatteApp\n")).isEmpty());
     QVERIFY(!writeExecutable(shell, QStringLiteral("Kept.qml"), QStringLiteral("import QtQuick\n")).isEmpty());
 
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
@@ -835,7 +835,7 @@ void ScriptGuardTest::loadCompile_reportsItsSkippedFilesAsUnchecked()
 
 void ScriptGuardTest::dockCtl_refusesTheRealSessionBus()
 {
-    // dctl() drives whatever dock owns org.kde.lattedock on the bus `busctl --user` resolves
+    // dctl() drives whatever dock owns lu.waldrich.betterdock on the bus `busctl --user` resolves
     // to. Inside the nested session that is the harness's own dock; outside it, it is the
     // developer's LIVE dock -- and wait_for_dock() cannot tell the difference, because its
     // poll succeeds instantly against the real bus where a dock is always present. A harness
@@ -951,7 +951,7 @@ void ScriptGuardTest::nestedKwinLauncher_doesNotForceTheVulkanRhi()
     QVERIFY2(!src.isEmpty(), "tests/lib/nested_kwin.sh unreadable");
 
     // The render probe picks its own RHI backend. If the shared launcher forced Vulkan too, the
-    // e2e and coverage harnesses -- which run the real latte-dock on the default OpenGL RHI --
+    // e2e and coverage harnesses -- which run the real betterdock on the default OpenGL RHI --
     // would be dragged onto Vulkan the moment they started sharing this code.
     QVERIFY2(!src.contains(QStringLiteral("QSG_RHI_BACKEND")),
              "the shared launcher must not choose an RHI backend for its callers");
@@ -1194,7 +1194,7 @@ void ScriptGuardTest::nestedKwinLauncher_sandboxReachesTheRealCompositor()
 
 void ScriptGuardTest::dockCtl_isDefinedOnce()
 {
-    verifyOnlyOwnerHas(QStringLiteral("busctl --user call org.kde.lattedock"), QStringLiteral("tests/lib/dockctl.sh"));
+    verifyOnlyOwnerHas(QStringLiteral("busctl --user call lu.waldrich.betterdock"), QStringLiteral("tests/lib/dockctl.sh"));
 }
 
 void ScriptGuardTest::dockCtl_doesNotSwallowMutatingCallErrors()
@@ -1202,7 +1202,7 @@ void ScriptGuardTest::dockCtl_doesNotSwallowMutatingCallErrors()
     const QString src = codeOnly(readRepoFile(QStringLiteral("tests/lib/dockctl.sh")));
     QVERIFY2(!src.isEmpty(), "tests/lib/dockctl.sh unreadable");
 
-    const int def = src.indexOf(QStringLiteral("busctl --user call org.kde.lattedock"));
+    const int def = src.indexOf(QStringLiteral("busctl --user call lu.waldrich.betterdock"));
     QVERIFY2(def != -1, "no dctl definition in the shared helper");
     const QString line = src.mid(def, src.indexOf(QLatin1Char('\n'), def) - def);
 

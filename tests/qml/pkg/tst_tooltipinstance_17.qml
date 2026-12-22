@@ -23,7 +23,7 @@ TestCase {
     name: "ToolTipInstance17"
     when: windowShown
 
-    readonly property url target: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/previews/ToolTipInstance.qml")
+    readonly property url target: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/previews/ToolTipInstance.qml")
 
     // Fresh wrapper per test: declares every ambient name ToolTipInstance reads.
     // Recording objects (backend/tasksModel/windowsPreviewDlg/mpris2Source) let

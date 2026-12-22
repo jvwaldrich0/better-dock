@@ -32,7 +32,7 @@ TestCase {
     // null keeps that binding's && short-circuit producing true.
     property var dragOverlay: null
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/privates/MyViewPrivate.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/privates/MyViewPrivate.qml")
 
     // Records the addBlockHidingEvent/removeBlockHidingEvent the handler makes.
     property int addCalls: 0

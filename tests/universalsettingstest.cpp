@@ -10,7 +10,7 @@
 //     the whole [UniversalSettings] group through saveConfig,
 //   - a second instance reading the same config back reproduces every value,
 //   - the enum-backed and default-valued properties load their documented defaults.
-// Getters that hard-deref m_corona (splitterIconPath/trademarkPath/trademarkIconPath)
+// Getters that hard-deref m_corona (splitterIconPath/trademarkIconPath)
 // are intentionally NOT touched; with a null corona they would crash.
 
 #include "universalsettings.h"
@@ -69,7 +69,7 @@ KSharedConfig::Ptr UniversalSettingsTest::freshConfig()
 void UniversalSettingsTest::initTestCase()
 {
     QVERIFY(m_sandbox.arm());
-    m_configPath = m_sandbox.configHome() + QStringLiteral("/lattedockrc");
+    m_configPath = m_sandbox.configHome() + QStringLiteral("/betterdockrc");
 
     // The ctor opens kwinrc from the config location rather than from the injected
     // config, so without this every run watches - and the kwin_ setters would write -
@@ -250,7 +250,7 @@ void UniversalSettingsTest::freshProfileIsInPreferencesDefaults()
     UniversalSettings settings(freshConfig(), nullptr, this);
     settings.load();
 
-    // Mirrors TabPreferences::initSettings for every field backed by lattedockrc.
+    // Mirrors TabPreferences::initSettings for every field backed by betterdockrc.
     // autostart and the kwin Meta binding come from the filesystem and kwinrc, so
     // they are deliberately left at their defaults instead of dragging host state in.
     Data::Preferences prefs;
@@ -316,7 +316,7 @@ void UniversalSettingsTest::kwinMetaForwardIsCachedAndReloaded()
     QVERIFY(QFile::exists(kwinrcPath));
     QFile written(kwinrcPath);
     QVERIFY(written.open(QIODevice::ReadOnly | QIODevice::Text));
-    QVERIFY(QString::fromUtf8(written.readAll()).contains(QStringLiteral("org.kde.lattedock")));
+    QVERIFY(QString::fromUtf8(written.readAll()).contains(QStringLiteral("lu.waldrich.betterdock")));
     written.close();
     QCOMPARE(settings.kwin_metaForwardedToLatte(), true);
 

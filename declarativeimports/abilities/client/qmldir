@@ -1,4 +1,4 @@
-module org.kde.latte.abilities.client
+module lu.waldrich.betterdock.abilities.client
 
 Animations 0.1 Animations.qml
 AppletAbilities 0.1 AppletAbilities.qml

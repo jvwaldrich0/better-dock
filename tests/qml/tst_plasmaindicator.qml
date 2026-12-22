@@ -1,4 +1,4 @@
-// The plasma-style indicator (org.kde.latte.plasma) picks its tasks-svg prefixes
+// The plasma-style indicator (lu.waldrich.betterdock.plasma) picks its tasks-svg prefixes
 // from the dock edge: taskPrefix("hover") returns ["south-hover", "hover"] on a
 // bottom dock so KSvg can fall back from the edge-specific element to the plain
 // one. taskPrefixHovered additionally expands "<prefix>-hover"/"hover" variants
@@ -60,7 +60,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Qt.resolvedUrl("../../indicators/org.kde.latte.plasma/package/ui/main.qml")
+    readonly property url targetUrl: Qt.resolvedUrl("../../indicators/lu.waldrich.betterdock.plasma/package/ui/main.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

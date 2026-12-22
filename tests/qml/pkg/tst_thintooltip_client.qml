@@ -28,7 +28,7 @@ TestCase {
     name: "ThinTooltipClient"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/ThinTooltip.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/ThinTooltip.qml")
 
     // A target Item for show/hide's first argument, so the host mock can record
     // the exact object the component forwarded.

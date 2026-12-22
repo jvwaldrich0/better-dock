@@ -22,7 +22,7 @@ TestCase {
     width: 200
     height: 200
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/configuration/canvas/maxlength/RulerMouseArea.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/configuration/canvas/maxlength/RulerMouseArea.qml")
 
     // root.isHorizontal drives the cursorShape binding.
     property bool isHorizontal: true

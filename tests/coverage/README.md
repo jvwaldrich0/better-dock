@@ -47,7 +47,7 @@ Commit the updated `.cxx-baseline.json` / `.qml-baseline.json`.
 
 ## Scope
 
-`LATTE_COVERAGE` instruments the **whole `latte-dock` app target**, not just the sources
+`LATTE_COVERAGE` instruments the **whole `betterdock` app target**, not just the sources
 compiled into a test. So the C++ number is real whole-app line coverage: every app file
 counts, and the Corona-coupled core (`view.cpp`, `lattecorona.cpp`, `positioner`, the
 settings dialogs, …) sits at or near 0% until the live-dock capture exercises it — that

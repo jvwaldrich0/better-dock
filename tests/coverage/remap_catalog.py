@@ -3,10 +3,10 @@ from __future__ import annotations
 """Rewrite staged install paths in a coverage catalog to repo-relative paths.
 
 The QML coverage harness instruments the staged install tree so that
-org.kde.latte.* module imports resolve at test time. The resulting catalog
+lu.waldrich.betterdock.* module imports resolve at test time. The resulting catalog
 keys carry staged paths like:
 
-    usr/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/Foo.qml
+    usr/share/plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/Foo.qml
 
 This tool rewrites those to the stable, readable repo-relative form:
 
@@ -26,27 +26,27 @@ from pathlib import Path
 # insurance).
 PREFIX_MAP: list[tuple[str, str]] = [
     (
-        "usr/share/plasma/plasmoids/org.kde.latte.plasmoid/contents",
+        "usr/share/plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents",
         "plasmoid/package/contents",
     ),
     (
-        "usr/share/plasma/plasmoids/org.kde.latte.containment/contents",
+        "usr/share/plasma/plasmoids/lu.waldrich.betterdock.containment/contents",
         "containment/package/contents",
     ),
     (
-        "usr/share/plasma/shells/org.kde.latte.shell/contents",
+        "usr/share/plasma/shells/lu.waldrich.betterdock.shell/contents",
         "shell/package/contents",
     ),
     (
-        "usr/lib64/qt6/qml/org/kde/latte/components",
+        "usr/lib64/qt6/qml/lu/waldrich/betterdock/components",
         "declarativeimports/components",
     ),
     (
-        "usr/lib64/qt6/qml/org/kde/latte/core",
+        "usr/lib64/qt6/qml/lu/waldrich/betterdock/core",
         "declarativeimports/core",
     ),
     (
-        "usr/lib64/qt6/qml/org/kde/latte/abilities",
+        "usr/lib64/qt6/qml/lu/waldrich/betterdock/abilities",
         "declarativeimports/abilities",
     ),
 ]

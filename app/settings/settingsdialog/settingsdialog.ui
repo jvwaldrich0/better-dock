@@ -1176,7 +1176,7 @@ This tracker is used in order to not lose any screen related update.</string>
              <item row="7" column="1">
               <widget class="QCheckBox" name="metaPressChkBox">
                <property name="toolTip">
-                <string>Forward ⌘ press from KWin to Latte in order to activate Application Launcher. It is suggested to disable that option if you remove Latte.</string>
+                <string>Forward ⌘ press from KWin to Better Dock in order to activate Application Launcher. It is suggested to disable that option if you remove Better Dock.</string>
                </property>
                <property name="text">
                 <string>Press ⌘ to activate Application Launcher</string>

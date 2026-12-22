@@ -27,7 +27,7 @@ TestCase {
     Item { id: parentA; width: 10; height: 10 }
     Item { id: parentB; width: 10; height: 10 }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/host/ThinTooltip.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/host/ThinTooltip.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

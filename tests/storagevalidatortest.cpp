@@ -74,9 +74,9 @@ void StorageValidatorTest::buildFromConfigParsesContainmentsAppletsAndSubIds()
     KConfigGroup conts(ptr, QStringLiteral("Containments"));
 
     KConfigGroup c1 = conts.group(QStringLiteral("1"));
-    c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+    c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
     KConfigGroup a2 = c1.group(QStringLiteral("Applets")).group(QStringLiteral("2"));
-    a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.plasmoid"));
+    a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
     KConfigGroup a3 = c1.group(QStringLiteral("Applets")).group(QStringLiteral("3"));
     a3.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.plasma.private.systemtray"));
     a3.group(QStringLiteral("Configuration")).writeEntry(QStringLiteral("SystrayContainmentId"), 99);
@@ -151,13 +151,13 @@ void StorageValidatorTest::differentAppletsWithSameIdFlagsDuplicates()
 
     StorageValidator::ContainmentModel c1;
     c1.id = QStringLiteral("1");
-    c1.pluginId = QStringLiteral("org.kde.latte.containment");
+    c1.pluginId = QStringLiteral("lu.waldrich.betterdock.containment");
     c1.applets << StorageValidator::AppletModel{QStringLiteral("7"), QStringLiteral("plasmoidA"), -1};
     c1.applets << StorageValidator::AppletModel{QStringLiteral("8"), QStringLiteral("plasmoidB"), -1};
 
     StorageValidator::ContainmentModel c2;
     c2.id = QStringLiteral("2");
-    c2.pluginId = QStringLiteral("org.kde.latte.containment");
+    c2.pluginId = QStringLiteral("lu.waldrich.betterdock.containment");
     c2.applets << StorageValidator::AppletModel{QStringLiteral("7"), QStringLiteral("plasmoidC"), -1};
 
     model.containments << c1 << c2;
@@ -188,7 +188,7 @@ void StorageValidatorTest::appletCollidingWithContainmentIdFlagged()
 
     StorageValidator::ContainmentModel c1;
     c1.id = QStringLiteral("1");
-    c1.pluginId = QStringLiteral("org.kde.latte.containment");
+    c1.pluginId = QStringLiteral("lu.waldrich.betterdock.containment");
     c1.applets << StorageValidator::AppletModel{QStringLiteral("2"), QStringLiteral("plasmoidA"), -1};
 
     StorageValidator::ContainmentModel c2;
@@ -226,7 +226,7 @@ void StorageValidatorTest::orphanedParentAppletFlaggedWhenSubMissing()
     StorageValidator::LayoutModel model;
     StorageValidator::ContainmentModel c1;
     c1.id = QStringLiteral("1");
-    c1.pluginId = QStringLiteral("org.kde.latte.containment");
+    c1.pluginId = QStringLiteral("lu.waldrich.betterdock.containment");
     c1.applets << StorageValidator::AppletModel{QStringLiteral("3"), QStringLiteral("systray"), 99};
     model.containments << c1;
 
@@ -249,7 +249,7 @@ void StorageValidatorTest::orphanedParentAppletFlaggedWhenSubMissing()
     StorageValidator::LayoutModel plain;
     StorageValidator::ContainmentModel p1;
     p1.id = QStringLiteral("1");
-    p1.pluginId = QStringLiteral("org.kde.latte.containment");
+    p1.pluginId = QStringLiteral("lu.waldrich.betterdock.containment");
     p1.applets << StorageValidator::AppletModel{QStringLiteral("4"), QStringLiteral("org.kde.plasma.analogclock")};
     plain.containments << p1;
 

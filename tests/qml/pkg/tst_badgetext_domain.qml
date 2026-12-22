@@ -15,7 +15,7 @@ TestCase {
     name: "BadgeTextDomain"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/components/BadgeText.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/components/BadgeText.qml")
 
     property string lastDomain: "UNSET"
 
@@ -31,7 +31,7 @@ TestCase {
         var badge = comp.createObject(root, {showNumber: true, numberValue: 10000});
         verify(badge !== null, "BadgeText did not instantiate");
 
-        compare(root.lastDomain, "latte-dock");
+        compare(root.lastDomain, "betterdock");
         badge.destroy();
     }
 }

@@ -24,7 +24,7 @@ TestCase {
     width: 200
     height: 200
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/applet/ParabolicArea.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/applet/ParabolicArea.qml")
 
     // ----- context the component reads (creation-context resolution) ----------
     property bool isHorizontal: true

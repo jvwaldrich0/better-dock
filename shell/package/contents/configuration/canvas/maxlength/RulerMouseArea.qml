@@ -7,7 +7,7 @@ import QtQuick 2.7
 
 import org.kde.plasma.plasmoid 2.0
 
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 
 MouseArea{
     id: rulerMouseArea

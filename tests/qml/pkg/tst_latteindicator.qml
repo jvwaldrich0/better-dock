@@ -21,7 +21,7 @@
 import QtQuick
 import QtTest
 import Stage 1.0
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 import org.kde.kirigami 2.20 as Kirigami
 
 TestCase {
@@ -75,7 +75,7 @@ TestCase {
     Item { id: indicatorHolder; readonly property Item publicApi: indicatorMock }
     Item { id: levelMock; property Item indicator: indicatorHolder }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/indicators/LatteIndicator.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/indicators/LatteIndicator.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

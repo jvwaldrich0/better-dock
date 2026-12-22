@@ -60,7 +60,7 @@ TestCase {
         Item { property string pluginName: "org.kde.someapplet" }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/applet/communicator/Engine.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/applet/communicator/Engine.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

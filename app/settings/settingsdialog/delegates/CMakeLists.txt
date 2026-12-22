@@ -1,5 +1,5 @@
-set(lattedock-app_SRCS
-    ${lattedock-app_SRCS}   
+set(betterdock-app_SRCS
+    ${betterdock-app_SRCS}   
     ${CMAKE_CURRENT_SOURCE_DIR}/activitiesdelegate.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/backgrounddelegate.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/checkboxdelegate.cpp

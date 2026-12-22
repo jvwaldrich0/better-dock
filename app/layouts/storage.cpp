@@ -17,6 +17,7 @@
 #include "../data/errordata.h"
 #include "../data/viewdata.h"
 #include "../layout/abstractlayout.h"
+#include "../tools/lattemigration.h"
 #include "../view/view.h"
 
 #include <algorithm>
@@ -98,7 +99,7 @@ bool Storage::isLatteContainment(const Plasma::Containment *containment) const
         return false;
     }
 
-    if (containment->pluginMetaData().pluginId() == QLatin1String("org.kde.latte.containment")) {
+    if (containment->pluginMetaData().pluginId() == QLatin1String("lu.waldrich.betterdock.containment")) {
         return true;
     }
 
@@ -108,7 +109,7 @@ bool Storage::isLatteContainment(const Plasma::Containment *containment) const
 bool Storage::isLatteContainment(const KConfigGroup &group) const
 {
     QString pluginId = group.readEntry(QStringLiteral("plugin"), QString());
-    return pluginId == QLatin1String("org.kde.latte.containment");
+    return pluginId == QLatin1String("lu.waldrich.betterdock.containment");
 }
 
 bool Storage::isSubContainment(const Plasma::Corona *corona, const Plasma::Applet *applet) const
@@ -673,6 +674,9 @@ Data::View Storage::newView(const Layout::GenericLayout *destinationLayout, cons
     }
 
     QFile(templateFile).copy(templateTmpAbsolutePath);
+
+    //! it could be a dock or panel of Latte Dock
+    Migration::adoptFile(templateTmpAbsolutePath);
 
     //! An active layout creates the containments first and rewrites the ids of the file to
     //! match them, so only an inactive layout gets its ids made unique here.

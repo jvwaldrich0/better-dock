@@ -20,7 +20,7 @@ TestCase {
     width: 500
     height: 500
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/editmode/ConfigOverlay.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/editmode/ConfigOverlay.qml")
 
     readonly property string hostQml:
         'import QtQuick\n'

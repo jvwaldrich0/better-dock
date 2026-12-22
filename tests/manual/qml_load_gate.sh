@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the INSTALLED latte-dock (first on PATH) in a throwaway nested compositor with a
+# Starts the INSTALLED betterdock (first on PATH) in a throwaway nested compositor with a
 # scratch HOME and a seeded Default layout, lets it run LATTE_GATE_SECONDS (default 15), and
 # fails on a QML load-error signature in its debug log, on the dock ending before the run is
 # over for any reason (crash, missing binary, a clean early exit), or on a missing or empty log.
@@ -21,28 +21,28 @@ SIGNATURES='is not a type|Cannot call method|Cannot assign|is not installed|Unab
 run_in_session() {
     local log="$1" secs="${LATTE_GATE_SECONDS:-15}" rc grc
     if [ -z "${LATTE_NESTED_SESSION:-}" ]; then
-        echo "qml_load_gate: refusing to start latte-dock without LATTE_NESTED_SESSION -- outside the nested compositor this is the real desktop and the real dock" >&2
+        echo "qml_load_gate: refusing to start betterdock without LATTE_NESTED_SESSION -- outside the nested compositor this is the real desktop and the real dock" >&2
         return 2
     fi
     [ -n "$log" ] || { echo "usage: qml_load_gate.sh --in-session LOG" >&2; return 2; }
 
     export USER=lattegate USERNAME=lattegate
-    rm -f "${TMPDIR:-/tmp}/latte-dock.lattegate.lock"
+    rm -f "${TMPDIR:-/tmp}/betterdock.lattegate.lock"
     export QT_QPA_PLATFORM=wayland
 
     rm -f "$log"
-    QT_FORCE_STDERR_LOGGING=1 timeout "$secs" latte-dock --debug --layout Default --log-file "$log"
+    QT_FORCE_STDERR_LOGGING=1 timeout "$secs" betterdock --debug --layout Default --log-file "$log"
     rc=$?
 
     echo "---- log ($log) ----"
     [ -f "$log" ] && cat -n "$log"
     echo "---- gate ----"
     if [ "$rc" -ne 124 ]; then
-        echo "QML LOAD GATE: FAIL (latte-dock ended with status $rc instead of running for ${secs}s)"
+        echo "QML LOAD GATE: FAIL (betterdock ended with status $rc instead of running for ${secs}s)"
         return 1
     fi
     if [ ! -s "$log" ]; then
-        echo "QML LOAD GATE: FAIL (latte-dock wrote no log to $log)"
+        echo "QML LOAD GATE: FAIL (betterdock wrote no log to $log)"
         return 1
     fi
     grep -nE "$SIGNATURES" "$log"; grc=$?
@@ -73,9 +73,9 @@ if [ -n "${1:-}" ]; then LOG="$(realpath -m -- "$1")"; else LOG="$WORK/gate.log"
 # --layout Default exits 0 at once when the layout file is missing, so seed it the way e2e does.
 TEMPLATE="$REPO/shell/package/contents/templates/Default.layout.latte"
 [ -r "$TEMPLATE" ] || { echo "qml_load_gate: cannot read $TEMPLATE" >&2; exit 2; }
-mkdir -p "$HOMEDIR/.config/latte" || exit 2
-cp "$TEMPLATE" "$HOMEDIR/.config/latte/Default.layout.latte" || exit 2
-printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/lattedockrc" || exit 2
+mkdir -p "$HOMEDIR/.config/betterdock" || exit 2
+cp "$TEMPLATE" "$HOMEDIR/.config/betterdock/Default.layout.latte" || exit 2
+printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/betterdockrc" || exit 2
 
 # launch_nested_kwin takes a script path and no arguments.
 SESS="$WORK/session.sh"

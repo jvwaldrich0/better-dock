@@ -635,7 +635,7 @@ void VisibilityManager::removeBlockHidingEvent(const QString &type)
     if (!m_blockHidingEvents.contains(type) || type.isEmpty()) {
         return;
     }
-    //qDebug() << " org.kde.latte {{ ---- remove block hiding event :: " << type;
+    //qDebug() << " lu.waldrich.betterdock {{ ---- remove block hiding event :: " << type;
 
     bool prevHidingIsBlocked = hidingIsBlocked();
 

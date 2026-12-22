@@ -9,10 +9,10 @@ import QtQuick.Layouts 1.3
 
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
-import org.kde.latte.private.tasks 0.1 as LatteTasks
+import lu.waldrich.betterdock.private.tasks 0.1 as LatteTasks
 import org.kde.kirigami 2.20 as Kirigami
 
 PlasmaComponents.Page {
@@ -669,9 +669,9 @@ PlasmaComponents.Page {
                 Layout.rightMargin: Kirigami.Units.smallSpacing * 2
                 Layout.topMargin: Kirigami.Units.smallSpacing
 
-                text: i18n("Remove Latte Tasks Applet")
+                text: i18n("Remove Better Dock Tasks Applet")
                 enabled: latteView.latteTasksArePresent
-                tooltip: i18n("Remove Latte Tasks plasmoid")
+                tooltip: i18n("Remove Better Dock Tasks plasmoid")
 
                 onClicked: {
                     latteView.removeTasksPlasmoid();

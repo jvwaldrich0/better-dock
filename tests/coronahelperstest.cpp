@@ -129,14 +129,14 @@ void CoronaHelpersTest::prune_removesObsoleteContainmentsAndApplets()
     KConfigGroup containments = config.group(QStringLiteral("Containments"));
 
     //! containment 1: live, has a live applet 10 and an obsolete applet 11
-    containments.group(QStringLiteral("1")).writeEntry("plugin", "org.kde.latte.containment");
+    containments.group(QStringLiteral("1")).writeEntry("plugin", "lu.waldrich.betterdock.containment");
     containments.group(QStringLiteral("1")).group(QStringLiteral("Applets")).group(QStringLiteral("10")).writeEntry("plugin", "live");
     containments.group(QStringLiteral("1")).group(QStringLiteral("Applets")).group(QStringLiteral("11")).writeEntry("plugin", "obsolete");
     //! containment 2: obsolete entirely
-    containments.group(QStringLiteral("2")).writeEntry("plugin", "org.kde.latte.containment");
+    containments.group(QStringLiteral("2")).writeEntry("plugin", "lu.waldrich.betterdock.containment");
     containments.group(QStringLiteral("2")).group(QStringLiteral("Applets")).group(QStringLiteral("20")).writeEntry("plugin", "x");
     //! containment 3: live, no applets
-    containments.group(QStringLiteral("3")).writeEntry("plugin", "org.kde.latte.containment");
+    containments.group(QStringLiteral("3")).writeEntry("plugin", "lu.waldrich.betterdock.containment");
 
     const QSet<uint> liveContainments{1, 3};
     const QHash<uint, QSet<uint>> liveApplets{{1, {10}}, {3, {}}};
@@ -161,7 +161,7 @@ void CoronaHelpersTest::prune_noChangeWhenEverythingLive()
     KConfig config(dir.filePath(QStringLiteral("lattecorona.rc")), KConfig::SimpleConfig);
     KConfigGroup containments = config.group(QStringLiteral("Containments"));
 
-    containments.group(QStringLiteral("5")).writeEntry("plugin", "org.kde.latte.containment");
+    containments.group(QStringLiteral("5")).writeEntry("plugin", "lu.waldrich.betterdock.containment");
     containments.group(QStringLiteral("5")).group(QStringLiteral("Applets")).group(QStringLiteral("50")).writeEntry("plugin", "live");
 
     const QSet<uint> liveContainments{5};

@@ -236,7 +236,7 @@
       "lines_total": 0,
       "coverage": 1.0
     },
-    "app/lattedockadaptor.h": {
+    "app/betterdockadaptor.h": {
       "lines_hit": 0,
       "lines_total": 0,
       "coverage": 1.0

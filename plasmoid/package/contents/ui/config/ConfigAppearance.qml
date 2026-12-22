@@ -10,7 +10,7 @@ import QtQuick.Layouts 1.0
 import org.kde.plasma.core 2.0 as PlasmaCore
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kirigami 2.20 as Kirigami
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 Item {
     id: mainItem
@@ -284,7 +284,7 @@ Item {
       //  anchors.verticalCenterOffset:  (mainColumn.height / 4)
 
         width: 0.85 * mainItem.width
-        text: i18n("For the disabled settings you should use the Latte Dock Configuration Window")
+        text: i18n("For the disabled settings you should use the Better Dock Configuration Window")
         visible: mainItem.isInLatteDock
 
         horizontalAlignment: Text.AlignHCenter

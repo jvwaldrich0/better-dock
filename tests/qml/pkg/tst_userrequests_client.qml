@@ -28,7 +28,7 @@ TestCase {
         SignalSpy {}
     }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/UserRequests.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/UserRequests.qml")
 
     // A bridge whose userRequests is a fresh source.
     function makeBridge() {

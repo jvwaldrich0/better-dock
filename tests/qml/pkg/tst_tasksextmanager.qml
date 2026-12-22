@@ -52,7 +52,7 @@ TestCase {
 
     // Load the component from the staged install tree, resolved through the Stage
     // singleton the runner drops into that stage.
-    readonly property url target: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/TasksExtendedManager.qml")
+    readonly property url target: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/TasksExtendedManager.qml")
 
     function make() {
         const c = Qt.createComponent(target);

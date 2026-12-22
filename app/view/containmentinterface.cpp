@@ -37,7 +37,7 @@ namespace {
 
 bool isLatteTasks(Plasma::Applet *applet)
 {
-    return applet->pluginMetaData().pluginId() == QLatin1String("org.kde.latte.plasmoid");
+    return applet->pluginMetaData().pluginId() == QLatin1String("lu.waldrich.betterdock.plasmoid");
 }
 
 bool isPlasmaTasks(Plasma::Applet *applet)
@@ -953,7 +953,7 @@ void ContainmentInterface::onAppletAdded(Plasma::Applet *applet)
         KPluginMetaData meta = applet->pluginMetaData();
         const auto &provides = meta.value(QStringLiteral("X-Plasma-Provides"), QStringList());
 
-        if (meta.pluginId() == QLatin1String("org.kde.latte.plasmoid")) {
+        if (meta.pluginId() == QLatin1String("lu.waldrich.betterdock.plasmoid")) {
             //! populate latte tasks applet
             m_latteTasksModel->addTask(ai);
         } else if (provides.contains(QLatin1String("org.kde.plasma.multitasking"))) {

@@ -26,7 +26,7 @@
 #include <KWindowSystem>
 #include <KPackage/Package>
 
-#define KWINMETAFORWARDTOLATTESTRING "org.kde.lattedock,/Latte,org.kde.LatteDock,activateLauncherMenu"
+#define KWINMETAFORWARDTOLATTESTRING "lu.waldrich.betterdock,/BetterDock,lu.waldrich.BetterDock,activateLauncherMenu"
 #define KWINMETAFORWARDTOPLASMASTRING "org.kde.plasmashell,/PlasmaShell,org.kde.PlasmaShell,activateLauncherMenu"
 
 #define KWINCOLORSSCRIPT "kwin/scripts/lattewindowcolors"
@@ -598,11 +598,6 @@ void UniversalSettings::cleanupSettings()
 QString UniversalSettings::splitterIconPath()
 {
     return m_corona->kPackage().filePath(QByteArrayLiteral("splitter"));
-}
-
-QString UniversalSettings::trademarkPath()
-{
-    return m_corona->kPackage().filePath(QByteArrayLiteral("trademark"));
 }
 
 QString UniversalSettings::trademarkIconPath()

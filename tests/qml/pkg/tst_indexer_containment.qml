@@ -82,7 +82,7 @@ TestCase {
         QtObject { property int appletIndex: -1 }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/Indexer.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/Indexer.qml")
 
     // Build a fresh Indexer over a freshly-built layouts mock so no test shares
     // grid children with another (QML destroy() is deferred, so reusing one

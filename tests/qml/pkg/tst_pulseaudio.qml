@@ -32,7 +32,7 @@ TestCase {
         function parentPid(pid) { lastPid = pid; return pid + 1000; }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/PulseAudio.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/PulseAudio.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

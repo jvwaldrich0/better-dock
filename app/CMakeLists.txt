@@ -1,4 +1,4 @@
-set(lattedock-app_SRCS
+set(betterdock-app_SRCS
     alternativeshelper.cpp
     apptypes.cpp
     infoview.cpp
@@ -46,17 +46,17 @@ add_subdirectory(view/windowstracker)
 add_subdirectory(wm)
 add_subdirectory(wm/tracker)
 
-set(latte_dbusXML dbus/org.kde.LatteDock.xml)
-qt_add_dbus_adaptor(lattedock-app_SRCS ${latte_dbusXML} lattecorona.h Latte::Corona lattedockadaptor)
+set(latte_dbusXML dbus/lu.waldrich.BetterDock.xml)
+qt_add_dbus_adaptor(betterdock-app_SRCS ${latte_dbusXML} lattecorona.h Latte::Corona betterdockadaptor)
 
-ki18n_wrap_ui(lattedock-app_SRCS settings/actionsdialog/actionsdialog.ui)
-ki18n_wrap_ui(lattedock-app_SRCS settings/detailsdialog/detailsdialog.ui)
-ki18n_wrap_ui(lattedock-app_SRCS settings/exporttemplatedialog/exporttemplatedialog.ui)
-ki18n_wrap_ui(lattedock-app_SRCS settings/screensdialog/screensdialog.ui)
-ki18n_wrap_ui(lattedock-app_SRCS settings/settingsdialog/settingsdialog.ui)
-ki18n_wrap_ui(lattedock-app_SRCS settings/viewsdialog/viewsdialog.ui)
+ki18n_wrap_ui(betterdock-app_SRCS settings/actionsdialog/actionsdialog.ui)
+ki18n_wrap_ui(betterdock-app_SRCS settings/detailsdialog/detailsdialog.ui)
+ki18n_wrap_ui(betterdock-app_SRCS settings/exporttemplatedialog/exporttemplatedialog.ui)
+ki18n_wrap_ui(betterdock-app_SRCS settings/screensdialog/screensdialog.ui)
+ki18n_wrap_ui(betterdock-app_SRCS settings/settingsdialog/settingsdialog.ui)
+ki18n_wrap_ui(betterdock-app_SRCS settings/viewsdialog/viewsdialog.ui)
 
-ecm_add_qtwayland_client_protocol(lattedock-app_SRCS
+ecm_add_qtwayland_client_protocol(betterdock-app_SRCS
     PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/kde-primary-output-v1.xml
     BASENAME kde-primary-output-v1
 )
@@ -65,14 +65,14 @@ ecm_add_qtwayland_client_protocol(lattedock-app_SRCS
 # link the app's objects as a real target dependency instead of globbing the build
 # directory for *.o at configure time -- which matched nothing in a build tree where
 # the app had not been compiled yet.
-add_library(lattedock-objs OBJECT ${lattedock-app_SRCS})
-add_executable(latte-dock main.cpp)
+add_library(betterdock-objs OBJECT ${betterdock-app_SRCS})
+add_executable(betterdock main.cpp)
 
 include(FakeTarget.cmake)
 
-# PUBLIC so the tests that link lattedock-objs inherit these rather than each
+# PUBLIC so the tests that link betterdock-objs inherit these rather than each
 # repeating the whole list.
-target_link_libraries(lattedock-objs PUBLIC
+target_link_libraries(betterdock-objs PUBLIC
     Qt6::DBus
     Qt6::Quick
     Qt6::Qml
@@ -106,35 +106,35 @@ target_link_libraries(lattedock-objs PUBLIC
 )
 
 if(HAVE_X11)
-    target_link_libraries(lattedock-objs PUBLIC XCB::XCB XCB::RANDR XCB::SHAPE)
+    target_link_libraries(betterdock-objs PUBLIC XCB::XCB XCB::RANDR XCB::SHAPE)
 endif()
 
-target_include_directories(lattedock-objs PUBLIC
+target_include_directories(betterdock-objs PUBLIC
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 
-target_link_libraries(latte-dock PRIVATE lattedock-objs)
+target_link_libraries(betterdock PRIVATE betterdock-objs)
 
 # Instrument the app itself under coverage builds so its line coverage is measured:
 # the behavioral tests link these objects and the live-dock capture runs this binary.
 if(LATTE_COVERAGE)
-    target_compile_options(lattedock-objs PRIVATE ${LATTE_COV_COMPILE_FLAGS})
+    target_compile_options(betterdock-objs PRIVATE ${LATTE_COV_COMPILE_FLAGS})
     # INTERFACE: the flags belong on whatever links these objects, not on the
     # object compile step, which does no linking.
-    target_link_options(lattedock-objs INTERFACE ${LATTE_COV_LINK_FLAGS})
-    target_compile_options(latte-dock PRIVATE ${LATTE_COV_COMPILE_FLAGS})
-    target_link_options(latte-dock PRIVATE ${LATTE_COV_LINK_FLAGS})
+    target_link_options(betterdock-objs INTERFACE ${LATTE_COV_LINK_FLAGS})
+    target_compile_options(betterdock PRIVATE ${LATTE_COV_COMPILE_FLAGS})
+    target_link_options(betterdock PRIVATE ${LATTE_COV_LINK_FLAGS})
 endif()
 
-configure_file(org.kde.latte-dock.desktop.cmake org.kde.latte-dock.desktop)
-configure_file(org.kde.latte-dock.appdata.xml.cmake org.kde.latte-dock.appdata.xml)
+configure_file(lu.waldrich.betterdock.desktop.cmake lu.waldrich.betterdock.desktop)
+configure_file(lu.waldrich.betterdock.appdata.xml.cmake lu.waldrich.betterdock.appdata.xml)
 
-install(TARGETS latte-dock ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.latte-dock.desktop DESTINATION ${KDE_INSTALL_APPDIR})
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.latte-dock.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
-install(FILES dbus/org.kde.LatteDock.xml DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR})
-install(FILES lattedock.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
-install(FILES latte-layouts.knsrc DESTINATION  ${KDE_INSTALL_KNSRCDIR})
-install(FILES latte-indicators.knsrc DESTINATION  ${KDE_INSTALL_KNSRCDIR})
+install(TARGETS betterdock ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lu.waldrich.betterdock.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lu.waldrich.betterdock.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
+install(FILES dbus/lu.waldrich.BetterDock.xml DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR})
+install(FILES betterdock.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
+install(FILES betterdock-layouts.knsrc DESTINATION  ${KDE_INSTALL_KNSRCDIR})
+install(FILES betterdock-indicators.knsrc DESTINATION  ${KDE_INSTALL_KNSRCDIR})
 
 
 add_subdirectory(packageplugins)

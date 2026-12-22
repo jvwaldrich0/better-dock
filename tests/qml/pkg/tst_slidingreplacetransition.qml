@@ -22,7 +22,7 @@ TestCase {
     width: 400
     height: 200
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/controls/SlidingReplaceTransition.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/controls/SlidingReplaceTransition.qml")
 
     readonly property real distance: 200
 

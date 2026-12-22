@@ -52,7 +52,7 @@ TestCase {
         function makeModelIndex(rowIdx, idx) { return [rowIdx, idx]; }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/previews/ToolTipDelegate2.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/previews/ToolTipDelegate2.qml")
 
     // isLauncher=true keeps the preview Loader inactive so the heavy
     // ToolTipInstance delegate is never instantiated; the ScrollView itself

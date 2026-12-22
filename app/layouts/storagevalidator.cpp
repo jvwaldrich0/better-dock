@@ -27,7 +27,7 @@ LayoutModel buildFromConfig(const KConfigGroup &containments,
         ContainmentModel cm;
         cm.id = cId;
         cm.pluginId = cGroup.readEntry(QStringLiteral("plugin"), QString());
-        cm.isLatte = (cm.pluginId == QLatin1String("org.kde.latte.containment"));
+        cm.isLatte = (cm.pluginId == QLatin1String("lu.waldrich.betterdock.containment"));
 
         KConfigGroup appletsGroup = cGroup.group(QStringLiteral("Applets"));
         for (const auto &aId : appletsGroup.groupList()) {

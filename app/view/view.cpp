@@ -396,7 +396,7 @@ void View::init(Plasma::Containment *plasma_containment)
     if (plasma_containment
             && !plasma_containment->containmentActions().contains(QStringLiteral("RightButton;NoModifier"))) {
         plasma_containment->setContainmentActions(QStringLiteral("RightButton;NoModifier"),
-                                                  QStringLiteral("org.kde.latte.contextmenu"));
+                                                  QStringLiteral("lu.waldrich.betterdock.contextmenu"));
     }
 
     //! Assign app interfaces in be accessible through containment graphic item
@@ -426,7 +426,7 @@ void View::init(Plasma::Containment *plasma_containment)
         }
     }
 
-    const QUrl uiSource = QUrl::fromLocalFile(corona()->kPackage().filePath("lattedockui"));
+    const QUrl uiSource = QUrl::fromLocalFile(corona()->kPackage().filePath("betterdockui"));
     setSource(uiSource);
 
     //! immediateSyncGeometry helps avoiding binding loops from containment qml side
@@ -1253,7 +1253,7 @@ void View::applyActivitiesToWindows()
             if (KWindowSystem::isPlatformX11()) {
                 appletconfigviewid = m_appletConfigView->winId();
             } else {
-                appletconfigviewid = m_corona->wm()->winIdFor(QStringLiteral("latte-dock"), m_appletConfigView->title());
+                appletconfigviewid = m_corona->wm()->winIdFor(QStringLiteral("betterdock"), m_appletConfigView->title());
             }
 
             m_positioner->setWindowOnActivities(appletconfigviewid, runningActivities);

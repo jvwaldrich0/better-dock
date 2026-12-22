@@ -4,7 +4,7 @@
 // placed as a sibling behind the card so the card itself stays visible.
 import QtQuick
 import QtQuick.Effects
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 Item {
     width: 256; height: 256

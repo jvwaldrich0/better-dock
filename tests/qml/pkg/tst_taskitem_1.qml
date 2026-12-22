@@ -21,7 +21,7 @@ TestCase {
     width: 300
     height: 300
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/task/TaskItem.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/task/TaskItem.qml")
 
     // ---- unqualified globals the component reads through its creation context ----
     // root.* names: the component literally uses `root.foo`; this TestCase is

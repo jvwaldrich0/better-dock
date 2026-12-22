@@ -18,7 +18,7 @@
 #include <QtDBus>
 
 
-#define LATTESERVICE QStringLiteral("org.kde.lattedock")
+#define LATTESERVICE QStringLiteral("lu.waldrich.betterdock")
 #define PLASMASERVICE QStringLiteral("org.kde.plasmashell")
 #define PLASMASTRUTNAMESPACE QStringLiteral("org.kde.PlasmaShell.StrutManager")
 

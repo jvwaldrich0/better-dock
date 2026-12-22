@@ -1,4 +1,4 @@
-module org.kde.latte.components
+module lu.waldrich.betterdock.components
 
 AddItem 1.0 AddItem.qml
 AddingArea 1.0 AddingArea.qml

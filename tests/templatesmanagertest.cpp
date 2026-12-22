@@ -65,7 +65,7 @@ void TemplatesManagerTest::initTestCase()
     QVERIFY(m_sandbox.arm());
     // QFile::copy() does not create parent dirs, so make the layout + template
     // directories the writers target.
-    QVERIFY(QDir(m_sandbox.configHome()).mkpath(QStringLiteral("latte/templates")));
+    QVERIFY(QDir(m_sandbox.configHome()).mkpath(QStringLiteral("betterdock/templates")));
 
     m_corona = buildHeadlessCorona();
     QVERIFY(m_corona->universalSettings() != nullptr);
@@ -138,7 +138,7 @@ void TemplatesManagerTest::viewTemplateFileForAcceptsANameOrAFile()
 
 void TemplatesManagerTest::proposedPathDedupesAndRoutesByExtension()
 {
-    const QString templatesDir = Latte::configPath() + QStringLiteral("/latte/templates/");
+    const QString templatesDir = Latte::configPath() + QStringLiteral("/betterdock/templates/");
 
     // A layout-template name that already exists is bumped to " - 2".
     QCOMPARE(m_tm->proposedTemplateAbsolutePath(QStringLiteral("Default.layout.latte")),
@@ -186,7 +186,7 @@ void TemplatesManagerTest::installCustomLayoutTemplateCopiesAndIsCustom()
 {
     // A path that is not a layout template is ignored: nothing lands in the
     // user templates dir.
-    QDir userTemplates(Latte::configPath() + QStringLiteral("/latte/templates"));
+    QDir userTemplates(Latte::configPath() + QStringLiteral("/betterdock/templates"));
     const int templatesBefore = userTemplates.entryList(QDir::Files).count();
     m_tm->installCustomLayoutTemplate(QStringLiteral("/tmp/not-a-template.txt"));
     QCOMPARE(userTemplates.entryList(QDir::Files).count(), templatesBefore);
@@ -197,7 +197,7 @@ void TemplatesManagerTest::installCustomLayoutTemplateCopiesAndIsCustom()
 
     m_tm->installCustomLayoutTemplate(src);
 
-    const QString dest = Latte::configPath() + QStringLiteral("/latte/templates/MyCustom.layout.latte");
+    const QString dest = Latte::configPath() + QStringLiteral("/betterdock/templates/MyCustom.layout.latte");
     QVERIFY(QFile::exists(dest));
 
     m_tm->init();
@@ -213,7 +213,7 @@ void TemplatesManagerTest::installCustomLayoutTemplateKeepsDotsInTheName()
 
     m_tm->installCustomLayoutTemplate(src);
 
-    QVERIFY(QFile::exists(Latte::configPath() + QStringLiteral("/latte/templates/Plasma 5.27.layout.latte")));
+    QVERIFY(QFile::exists(Latte::configPath() + QStringLiteral("/betterdock/templates/Plasma 5.27.layout.latte")));
 
     m_tm->init();
     QVERIFY(m_tm->hasCustomLayoutTemplate(QStringLiteral("Plasma 5.27")));
@@ -223,7 +223,7 @@ void TemplatesManagerTest::viewTemplateNameKeepsDotsInTheName()
 {
     // Same truncation on the view side: a user template dropped into the templates dir is
     // listed under the name before ".view.latte", dots and all.
-    const QString src = Latte::configPath() + QStringLiteral("/latte/templates/My 5.27 Dock.view.latte");
+    const QString src = Latte::configPath() + QStringLiteral("/betterdock/templates/My 5.27 Dock.view.latte");
     QVERIFY(QFile::copy(m_tm->viewTemplateFilePath(QStringLiteral("Default Dock")), src));
 
     m_tm->init();

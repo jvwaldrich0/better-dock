@@ -265,7 +265,7 @@ void CommonToolsTest::standardPathFallsThroughToLowerPriorityDir()
 
 void CommonToolsTest::standardPathHandlesSlashPrefixedSubPath()
 {
-    const QString sub = QStringLiteral("/latte/slashed/marker.txt");
+    const QString sub = QStringLiteral("/betterdock/slashed/marker.txt");
     QVERIFY(writeMarker(m_dataHome.path() + sub));
 
     // A subPath that already carries its leading slash must not get a second one.
@@ -294,7 +294,7 @@ void CommonToolsTest::standardPathInSearchesTheGivenDirsInOrder()
 
 void CommonToolsTest::standardPathInHandlesSlashPrefixedSubPath()
 {
-    const QString sub = QStringLiteral("/latte/explicitslashed/marker.txt");
+    const QString sub = QStringLiteral("/betterdock/explicitslashed/marker.txt");
     QVERIFY(writeMarker(m_dataDirs.path() + sub));
 
     const QString result = Latte::standardPathIn({m_dataDirs.path()}, sub);
@@ -322,13 +322,13 @@ void CommonToolsTest::qmlDiskCachePathFollowsXdgCacheHome()
     qputenv("XDG_CACHE_HOME", tmp.path().toLocal8Bit());
     qunsetenv("QML_DISK_CACHE_PATH");
 
-    // The app name is what puts "lattedock" in the path; the test binary is named otherwise.
+    // The app name is what puts "betterdock" in the path; the test binary is named otherwise.
     const QString oldName = QCoreApplication::applicationName();
     const auto restore = qScopeGuard([&oldName] { QCoreApplication::setApplicationName(oldName); });
-    QCoreApplication::setApplicationName(QStringLiteral("lattedock"));
+    QCoreApplication::setApplicationName(QStringLiteral("betterdock"));
     QVERIFY(QCoreApplication::organizationName().isEmpty());
 
-    QCOMPARE(Latte::qmlDiskCachePath(), tmp.path() + QStringLiteral("/lattedock/qmlcache"));
+    QCOMPARE(Latte::qmlDiskCachePath(), tmp.path() + QStringLiteral("/betterdock/qmlcache"));
 }
 
 void CommonToolsTest::qmlDiskCachePathIsTheOverrideDirectoryItself()
@@ -364,11 +364,11 @@ void CommonToolsTest::qmlDiskCachePathIgnoresAnEmptyOverride()
 
     const QString oldName = QCoreApplication::applicationName();
     const auto restore = qScopeGuard([&oldName] { QCoreApplication::setApplicationName(oldName); });
-    QCoreApplication::setApplicationName(QStringLiteral("lattedock"));
+    QCoreApplication::setApplicationName(QStringLiteral("betterdock"));
     QVERIFY(QCoreApplication::organizationName().isEmpty());
 
     // Qt treats set-but-empty as unset, so the helper has to as well.
-    QCOMPARE(Latte::qmlDiskCachePath(), tmp.path() + QStringLiteral("/lattedock/qmlcache"));
+    QCOMPARE(Latte::qmlDiskCachePath(), tmp.path() + QStringLiteral("/betterdock/qmlcache"));
 }
 
 void CommonToolsTest::clearQmlDiskCacheRemovesOnlyQtCacheFiles()

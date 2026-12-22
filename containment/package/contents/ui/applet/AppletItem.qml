@@ -13,7 +13,7 @@ import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kquickcontrolsaddons 2.0
 import org.kde.kirigami 2.20 as Kirigami
 
-import org.kde.latte.abilities.items 0.1 as AbilityItem
+import lu.waldrich.betterdock.abilities.items 0.1 as AbilityItem
 
 import "colorizer" as Colorizer
 import "communicator" as Communicator
@@ -235,7 +235,7 @@ Item {
     property int internalWidthMargins: root.isVertical ? metrics.totals.thicknessEdges : 2 * lengthAppletPadding
     property int internalHeightMargins: root.isHorizontal ? root.metrics.totals.thicknessEdges : 2 * lengthAppletPadding
 
-    readonly property string pluginName: isInternalViewSplitter ? "org.kde.latte.splitter" : (applet ? applet.plasmoid.pluginName : "")
+    readonly property string pluginName: isInternalViewSplitter ? "lu.waldrich.betterdock.splitter" : (applet ? applet.plasmoid.pluginName : "")
 
     //! are set by the indicator
     readonly property int iconOffsetX: indicatorBackLayer.level.requested.iconOffsetX

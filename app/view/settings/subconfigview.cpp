@@ -264,7 +264,7 @@ void SubConfigView::showEvent(QShowEvent *ev)
 
 void SubConfigView::updateWaylandId()
 {
-    Latte::WindowSystem::WindowId newId = m_corona->wm()->winIdFor(QStringLiteral("latte-dock"), validTitle());
+    Latte::WindowSystem::WindowId newId = m_corona->wm()->winIdFor(QStringLiteral("betterdock"), validTitle());
 
     if (m_waylandWindowId != newId) {
         if (!m_waylandWindowId.isNull()) {

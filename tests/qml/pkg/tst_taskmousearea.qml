@@ -36,7 +36,7 @@ TestCase {
     width: 300
     height: 300
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/task/TaskMouseArea.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/task/TaskMouseArea.qml")
 
     // hoverEnabled binding inputs — all must read "hoverable" or no hover
     // event ever reaches the handlers.

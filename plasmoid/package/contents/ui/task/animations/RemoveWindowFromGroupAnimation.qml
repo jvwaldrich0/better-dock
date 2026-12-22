@@ -12,7 +12,7 @@ import org.kde.plasma.core 2.0 as PlasmaCore
 
 import org.kde.kirigami 2.0 as Kirigami
 
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 /////Removing a Window from a group////
 Item{

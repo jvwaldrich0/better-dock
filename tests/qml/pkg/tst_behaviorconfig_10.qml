@@ -17,8 +17,8 @@ import QtTest
 import Stage 1.0
 
 import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.private.containment 0.1 as LatteContainment
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 
 TestCase {
     id: root
@@ -28,7 +28,7 @@ TestCase {
     width: 420
     height: 640
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/configuration/pages/BehaviorConfig.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/configuration/pages/BehaviorConfig.qml")
 
     // Records every positioner.setNextLocation(...) the page makes so location/
     // screen handlers can be asserted on their real side effect.

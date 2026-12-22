@@ -92,7 +92,7 @@
             </sizepolicy>
            </property>
            <property name="text">
-            <string notr="true">~/.config/latte/layouts/.....</string>
+            <string notr="true">~/.config/betterdock/layouts/.....</string>
            </property>
           </widget>
          </item>

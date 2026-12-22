@@ -22,7 +22,7 @@ TestCase {
     width: 200
     height: 200
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/previews/ToolTipWindowMouseArea.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/previews/ToolTipWindowMouseArea.qml")
 
     // The handler's only effect: root.windowsHovered([winId], containsMouse).
     property var hoveredCalls: []

@@ -93,7 +93,7 @@ TestCase {
         property QtObject myView: bridgeMyView
     }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/MyView.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/MyView.qml")
 
     function make(props) {
         const c = Qt.createComponent(targetUrl);

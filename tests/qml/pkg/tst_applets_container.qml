@@ -13,7 +13,7 @@ TestCase {
     name: "AppletsContainer"
     when: windowShown
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/privates/layouter/AppletsContainer.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/privates/layouter/AppletsContainer.qml")
 
     // --- context names the target reads unqualified (resolved against this creation context) ---
     // `root.*` reads in the target hit these properties / functions:

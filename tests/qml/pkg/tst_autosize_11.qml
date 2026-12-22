@@ -15,7 +15,7 @@
 import QtQuick
 import QtTest
 import Stage 1.0
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 import org.kde.plasma.plasmoid 2.0
 
 TestCase {
@@ -84,7 +84,7 @@ TestCase {
         property QtObject positioner: positionerObj
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/AutoSize.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/AutoSize.qml")
 
     // Mock for the declared `property Item metrics`. inCalculatedIconSize reads
     // iconSize/maxIconSize; updateIconSize reads totals.length; the metrics
@@ -331,5 +331,28 @@ TestCase {
                 return res[i];
         }
         return null;
+    }
+
+    // A size that is not a multiple of the step (58) used to jump over 16 and go
+    // negative, which left the dock hidden after a restart.
+    function test_iconSizeStepsStopAtTheLimits() {
+        const obj = make();
+
+        for (const maximum of [64, 58, 17]) {
+            obj.metrics.maxIconSize = maximum;
+
+            let size = maximum;
+            for (let i = 0; i < 20; ++i) {
+                size = obj.smallerIconSize(size);
+                verify(size >= 16, "shrunk below the minimum: " + size);
+            }
+            compare(size, 16);
+
+            for (let i = 0; i < 20; ++i) {
+                size = obj.biggerIconSize(size);
+                verify(size <= maximum, "grew over the maximum: " + size);
+            }
+            compare(size, maximum);
+        }
     }
 }

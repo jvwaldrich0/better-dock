@@ -6,7 +6,7 @@
 // Real-link unit tests for the two free-standing window-system helpers:
 //   app/wm/tasktools.cpp   - appDataFromUrl()/defaultApplication() URL parsing
 //   app/wm/schemecolors.cpp - SchemeColors color-scheme .colors parsing
-// Both are linked through the prebuilt latte-dock application objects, so these
+// Both are linked through the prebuilt betterdock application objects, so these
 // drive the genuine compiled functions, not a reimplementation.
 
 #include "wm/tasktools.h"

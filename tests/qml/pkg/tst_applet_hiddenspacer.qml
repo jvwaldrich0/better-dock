@@ -68,7 +68,7 @@ TestCase {
         property QtObject debug: QtObject { property bool spacersEnabled: false }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/applet/HiddenSpacer.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/applet/HiddenSpacer.qml")
 
     function make(props) {
         const c = Qt.createComponent(targetUrl);

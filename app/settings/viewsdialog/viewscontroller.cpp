@@ -675,7 +675,7 @@ void Views::messageForErrorAppletsWithSameId(const Data::Error &error)
 
     message += QStringLiteral("<br/>");
     message += i18n("<b>Possible Solutions:</b><br/>");
-    message += i18n("&nbsp;&nbsp;1. Activate this layout and restart Latte<br/>");
+    message += i18n("&nbsp;&nbsp;1. Activate this layout and restart Better Dock<br/>");
     message += i18n("&nbsp;&nbsp;2. Remove the mentioned applets from your layout<br/>");
     message += i18n("&nbsp;&nbsp;3. Update manually the applets id when the layout is <b>not active</b><br/>");
     message += i18n("&nbsp;&nbsp;4. Remove this layout totally<br/>");
@@ -872,7 +872,7 @@ void Views::save()
     QHash<QString, Data::View> cuttedpastedactiveviews;
 
     m_debugSaveCall++;
-    qDebug() << "org.kde.latte ViewsDialog::save() call: " << m_debugSaveCall << "-------- ";
+    qDebug() << "lu.waldrich.betterdock ViewsDialog::save() call: " << m_debugSaveCall << "-------- ";
 
     //! add new views that are accepted
     for(int i=0; i<newViews.rowCount(); ++i){
@@ -904,7 +904,7 @@ void Views::save()
     //! update altered views
     for (int i=0; i<alteredViews.rowCount(); ++i) {
         if (alteredViews[i].state() == Data::View::IsCreated && !alteredViews[i].isMoveOrigin) {
-            qDebug() << "org.kde.latte ViewsDialog::save() updating altered view :: " << alteredViews[i];
+            qDebug() << "lu.waldrich.betterdock ViewsDialog::save() updating altered view :: " << alteredViews[i];
             central->updateView(alteredViews[i]);
         }
     }
@@ -913,7 +913,7 @@ void Views::save()
     Latte::Data::ViewsTable removedViews = originalViews.subtracted(currentViews);
 
     for (int i=0; i<removedViews.rowCount(); ++i) {
-        qDebug() << "org.kde.latte ViewsDialog::save() real removing view :: " << removedViews[i];
+        qDebug() << "lu.waldrich.betterdock ViewsDialog::save() real removing view :: " << removedViews[i];
         central->removeView(removedViews[i]);
     }
 
@@ -928,7 +928,7 @@ void Views::save()
             continue;
         }
 
-        qDebug() << "org.kde.latte ViewsDialog::save() removing cut-pasted view :: " << cuttedpastedviews[vid];
+        qDebug() << "lu.waldrich.betterdock ViewsDialog::save() removing cut-pasted view :: " << cuttedpastedviews[vid];
 
         //! Be Careful: Remove deprecated views from Cut->Paste Action
         QString origincurrentid = cuttedpastedviews[vid].originLayout();
@@ -955,7 +955,7 @@ void Views::save()
         QString tempviewid = pastedactiveview.id;
         pastedactiveview.id = QString::number(originviewid);
 
-        qDebug() << "org.kde.latte ViewsDialog::save() move to another layout cutted-pasted active view :: " << pastedactiveview;
+        qDebug() << "lu.waldrich.betterdock ViewsDialog::save() move to another layout cutted-pasted active view :: " << pastedactiveview;
 
         if (view) {
             //! onscreen_view->onscreen_view

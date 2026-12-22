@@ -59,7 +59,7 @@ TestCase {
     QtObject {
         id: indicatorObj
         signal pluginChanged()
-        property string type: "org.kde.latte.default"
+        property string type: "lu.waldrich.betterdock.default"
     }
 
     QtObject {
@@ -94,7 +94,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/controls/IndicatorConfigUiManager.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/controls/IndicatorConfigUiManager.qml")
 
     function resetCounters() {
         indicatorUiManagerObj.setParentItemCalls = 0;
@@ -125,7 +125,7 @@ TestCase {
     function test_onCompleted_forwardsParentTabAndUi() {
         resetCounters();
         viewConfig.isReady = false;
-        indicatorObj.type = "org.kde.latte.default";
+        indicatorObj.type = "lu.waldrich.betterdock.default";
 
         const m = make();
 
@@ -135,10 +135,10 @@ TestCase {
         verify(indicatorUiManagerObj.parentItem instanceof Item);
 
         compare(tabBar.selectCalls, 1);
-        compare(tabBar.lastTab, "org.kde.latte.default");
+        compare(tabBar.lastTab, "lu.waldrich.betterdock.default");
 
         compare(indicatorUiManagerObj.uiCalls, 1);
-        compare(indicatorUiManagerObj.lastUiType, "org.kde.latte.default");
+        compare(indicatorUiManagerObj.lastUiType, "lu.waldrich.betterdock.default");
         compare(indicatorUiManagerObj.lastUiView, latteView);
     }
 
@@ -149,7 +149,7 @@ TestCase {
     function test_onIsReadyChanged_runsWhenReady() {
         resetCounters();
         viewConfig.isReady = false;
-        indicatorObj.type = "org.kde.latte.plasma";
+        indicatorObj.type = "lu.waldrich.betterdock.plasma";
         const m = make();
 
         const tabsBefore = tabBar.selectCalls;
@@ -159,9 +159,9 @@ TestCase {
 
         // handler fired its true-branch -> one more selectTab + ui for the type.
         compare(tabBar.selectCalls, tabsBefore + 1);
-        compare(tabBar.lastTab, "org.kde.latte.plasma");
+        compare(tabBar.lastTab, "lu.waldrich.betterdock.plasma");
         compare(indicatorUiManagerObj.uiCalls, uiBefore + 1);
-        compare(indicatorUiManagerObj.lastUiType, "org.kde.latte.plasma");
+        compare(indicatorUiManagerObj.lastUiType, "lu.waldrich.betterdock.plasma");
         compare(indicatorUiManagerObj.lastUiView, latteView);
     }
 
@@ -170,7 +170,7 @@ TestCase {
     function test_onIsReadyChanged_skipsWhenNotReady() {
         resetCounters();
         viewConfig.isReady = true;
-        indicatorObj.type = "org.kde.latte.plasma";
+        indicatorObj.type = "lu.waldrich.betterdock.plasma";
         const m = make();
 
         const tabsBefore = tabBar.selectCalls;
@@ -189,19 +189,19 @@ TestCase {
     function test_onPluginChanged_rebuildsWhenReady() {
         resetCounters();
         viewConfig.isReady = true;
-        indicatorObj.type = "org.kde.latte.default";
+        indicatorObj.type = "lu.waldrich.betterdock.default";
         const m = make();
 
         const tabsBefore = tabBar.selectCalls;
         const uiBefore = indicatorUiManagerObj.uiCalls;
 
-        indicatorObj.type = "org.kde.latte.custom";
+        indicatorObj.type = "lu.waldrich.betterdock.custom";
         indicatorObj.pluginChanged();
 
         compare(tabBar.selectCalls, tabsBefore + 1);
-        compare(tabBar.lastTab, "org.kde.latte.custom");
+        compare(tabBar.lastTab, "lu.waldrich.betterdock.custom");
         compare(indicatorUiManagerObj.uiCalls, uiBefore + 1);
-        compare(indicatorUiManagerObj.lastUiType, "org.kde.latte.custom");
+        compare(indicatorUiManagerObj.lastUiType, "lu.waldrich.betterdock.custom");
         compare(indicatorUiManagerObj.lastUiView, latteView);
     }
 
@@ -209,7 +209,7 @@ TestCase {
     function test_onPluginChanged_skipsWhenNotReady() {
         resetCounters();
         viewConfig.isReady = false;
-        indicatorObj.type = "org.kde.latte.default";
+        indicatorObj.type = "lu.waldrich.betterdock.default";
         const m = make();
 
         const tabsBefore = tabBar.selectCalls;

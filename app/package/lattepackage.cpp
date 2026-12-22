@@ -32,17 +32,16 @@ void Package::initPackage(KPackage::Package *package)
 {
     auto fallback = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Shell"), QStringLiteral("org.kde.plasma.desktop"));
     package->setDefaultPackageRoot(QStringLiteral("plasma/shells/"));
-    package->setPath(QStringLiteral("org.kde.latte.shell"));
+    package->setPath(QStringLiteral("lu.waldrich.betterdock.shell"));
     package->addFileDefinition(QByteArrayLiteral("defaults"), QStringLiteral("defaults"));
-    package->addFileDefinition(QByteArrayLiteral("lattedockui"), QStringLiteral("views/Panel.qml"));
+    package->addFileDefinition(QByteArrayLiteral("betterdockui"), QStringLiteral("views/Panel.qml"));
     package->addFileDefinition(QByteArrayLiteral("widgetexplorerui"), QStringLiteral("views/WidgetExplorer.qml"));
     //Configuration
-    package->addFileDefinition(QByteArrayLiteral("lattedockconfigurationui"), QStringLiteral("configuration/LatteDockConfiguration.qml"));
-    package->addFileDefinition(QByteArrayLiteral("lattedocksecondaryconfigurationui"), QStringLiteral("configuration/LatteDockSecondaryConfiguration.qml"));
+    package->addFileDefinition(QByteArrayLiteral("betterdockconfigurationui"), QStringLiteral("configuration/LatteDockConfiguration.qml"));
+    package->addFileDefinition(QByteArrayLiteral("betterdocksecondaryconfigurationui"), QStringLiteral("configuration/LatteDockSecondaryConfiguration.qml"));
     package->addFileDefinition(QByteArrayLiteral("canvasconfigurationui"), QStringLiteral("configuration/CanvasConfiguration.qml"));
     package->addFileDefinition(QByteArrayLiteral("configmodel"), QStringLiteral("configuration/config.qml"));
     package->addFileDefinition(QByteArrayLiteral("splitter"), QStringLiteral("images/splitter.svgz"));
-    package->addFileDefinition(QByteArrayLiteral("trademark"), QStringLiteral("images/trademark.svgz"));
     package->addFileDefinition(QByteArrayLiteral("trademarkicon"), QStringLiteral("images/trademarkicon.svgz"));
     package->addFileDefinition(CANVASIMAGES, QStringLiteral("images/canvas"));
     package->addFileDefinition(QByteArrayLiteral("infoviewui"), QStringLiteral("views/InfoView.qml"));
@@ -86,10 +85,10 @@ void Package::pathChanged(KPackage::Package *package)
 
     const QString pluginName = package->metadata().pluginId();
 
-    if (!pluginName.isEmpty() && pluginName != QLatin1String("org.kde.latte.shell")) {
-        auto fallback = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Shell"), QStringLiteral("org.kde.latte.shell"));
+    if (!pluginName.isEmpty() && pluginName != QLatin1String("lu.waldrich.betterdock.shell")) {
+        auto fallback = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Shell"), QStringLiteral("lu.waldrich.betterdock.shell"));
         package->setFallbackPackage(fallback);
-    } else if (pluginName.isEmpty() || pluginName == QLatin1String("org.kde.latte.shell")) {
+    } else if (pluginName.isEmpty() || pluginName == QLatin1String("lu.waldrich.betterdock.shell")) {
         package->setFallbackPackage(KPackage::Package());
     }
 }

@@ -13,7 +13,7 @@
 #include "apptypes.h"
 #include "coronaengine.h"
 #include "coronahelpers.h"
-#include "lattedockadaptor.h"
+#include "betterdockadaptor.h"
 #include "plasmascreenid.h"
 #include "qmlobjectloader.h"
 #include "screengeometrycalculator.h"
@@ -132,9 +132,9 @@ Corona::Corona(bool defaultLayoutOnStartup, QString layoutNameOnStartUp, QString
     });
 
     //! Dbus adaptor initialization
-    new LatteDockAdaptor(this);
+    new BetterDockAdaptor(this);
     QDBusConnection dbus = QDBusConnection::sessionBus();
-    dbus.registerObject(QStringLiteral("/Latte"), this);
+    dbus.registerObject(QStringLiteral("/BetterDock"), this);
 }
 
 Corona::~Corona()
@@ -145,9 +145,9 @@ Corona::~Corona()
 
     if (!m_importFullConfigurationFile.isEmpty()) {
         //!NOTE: Restart latte to import the new configuration
-        qDebug() << "Executing Import Full Configuration command : latte-dock --import-full" << m_importFullConfigurationFile;
+        qDebug() << "Executing Import Full Configuration command : betterdock --import-full" << m_importFullConfigurationFile;
 
-        QProcess::startDetached(QStringLiteral("latte-dock"), {QStringLiteral("--import-full"), m_importFullConfigurationFile});
+        QProcess::startDetached(QStringLiteral("betterdock"), {QStringLiteral("--import-full"), m_importFullConfigurationFile});
     }
 }
 
@@ -942,17 +942,17 @@ void Corona::importFullConfiguration(const QString &file)
 
 inline void Corona::qmlRegisterTypes() const
 {   
-    qmlRegisterType<Latte::BackgroundTracker>("org.kde.latte.private.app", 0, 1, "BackgroundTracker");
-    qmlRegisterType<Latte::Interfaces>("org.kde.latte.private.app", 0, 1, "Interfaces");
-    qmlRegisterType<Latte::ContextMenuLayerQuickItem>("org.kde.latte.private.app", 0, 1, "ContextMenuLayer");
-    qmlRegisterAnonymousType<QScreen>("latte-dock", 1);
-    qmlRegisterAnonymousType<Latte::View>("latte-dock", 1);
-    qmlRegisterAnonymousType<Latte::ViewPart::WindowsTracker>("latte-dock", 1);
-    qmlRegisterAnonymousType<Latte::ViewPart::TrackerPart::CurrentScreenTracker>("latte-dock", 1);
-    qmlRegisterAnonymousType<Latte::ViewPart::TrackerPart::AllScreensTracker>("latte-dock", 1);
-    qmlRegisterAnonymousType<Latte::WindowSystem::SchemeColors>("latte-dock", 1);
-    qmlRegisterAnonymousType<Latte::WindowSystem::Tracker::LastActiveWindow>("latte-dock", 1);
-    qmlRegisterAnonymousType<Latte::Types>("latte-dock", 1);
+    qmlRegisterType<Latte::BackgroundTracker>("lu.waldrich.betterdock.private.app", 0, 1, "BackgroundTracker");
+    qmlRegisterType<Latte::Interfaces>("lu.waldrich.betterdock.private.app", 0, 1, "Interfaces");
+    qmlRegisterType<Latte::ContextMenuLayerQuickItem>("lu.waldrich.betterdock.private.app", 0, 1, "ContextMenuLayer");
+    qmlRegisterAnonymousType<QScreen>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::View>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::ViewPart::WindowsTracker>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::ViewPart::TrackerPart::CurrentScreenTracker>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::ViewPart::TrackerPart::AllScreensTracker>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::WindowSystem::SchemeColors>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::WindowSystem::Tracker::LastActiveWindow>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::Types>("betterdock", 1);
 
 }
 

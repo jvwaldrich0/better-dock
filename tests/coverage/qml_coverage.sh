@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# QML execution coverage for latte-dock. Two runs feed one report:
+# QML execution coverage for betterdock. Two runs feed one report:
 #   RUN 1 instruments a repo-relative MIRROR of the production QML (+ the QML
 #         self-test fixture) and runs the leaf-component Qt Quick Test suite.
-#   RUN 2 instruments the STAGED install tree (so org.kde.latte.* module imports
+#   RUN 2 instruments the STAGED install tree (so lu.waldrich.betterdock.* module imports
 #         resolve) and runs the package tests under tests/qml/pkg against it.
 # The two catalogs are remapped to repo-relative keys, merged, and reported as
 # build/_coverage/qml-cov.json. Needs qmltestrunner + the Qt6/KF6 build deps.
@@ -100,7 +100,7 @@ QT_QPA_PLATFORM=offscreen "$QMLTESTRUNNER" \
 _guard_no_warning_cap "$RUN_MIRROR" mirror
 
 # ------------------------------------------------------------------ RUN 2 ----
-# Instrument the staged install tree so package QML that imports org.kde.latte.*
+# Instrument the staged install tree so package QML that imports lu.waldrich.betterdock.*
 # modules can be loaded and driven. The pkg test loads its target component from
 # $STAGE by a build-relative file URL.
 CAT_STAGED="$OUT/cat-staged.json"
@@ -108,12 +108,12 @@ RUN_STAGED="$OUT/run-staged.txt"
 
 echo "== instrument the staged install tree =="
 python3 "$REPO/tools/qmlcov/instrument.py" --root "$STAGE" \
-    --include usr/share/plasma/plasmoids/org.kde.latte.plasmoid/contents \
-    --include usr/share/plasma/plasmoids/org.kde.latte.containment/contents \
-    --include usr/share/plasma/shells/org.kde.latte.shell/contents \
-    --include "$QMLREL/org/kde/latte/core" \
-    --include "$QMLREL/org/kde/latte/components" \
-    --include "$QMLREL/org/kde/latte/abilities" \
+    --include usr/share/plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents \
+    --include usr/share/plasma/plasmoids/lu.waldrich.betterdock.containment/contents \
+    --include usr/share/plasma/shells/lu.waldrich.betterdock.shell/contents \
+    --include "$QMLREL/lu/waldrich/betterdock/core" \
+    --include "$QMLREL/lu/waldrich/betterdock/components" \
+    --include "$QMLREL/lu/waldrich/betterdock/abilities" \
     --out "$STAGE" --catalog "$CAT_STAGED"
 
 # The instrumenter injects `import Cov 1.0`; drop the Cov module where the staged

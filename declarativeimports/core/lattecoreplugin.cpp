@@ -22,7 +22,7 @@
 
 void LatteCorePlugin::registerTypes(const char *uri)
 {
-    Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.latte.core"));
+    Q_ASSERT(QLatin1String(uri) == QLatin1String("lu.waldrich.betterdock.core"));
     // Qt6 warns "Invalid QML element name 'Types'" (value-type names want lowercase).
     // Kept uppercase deliberately: the public QML API is LatteCore.Types, used in 595+ call
     // sites; renaming for a benign, non-fatal warning is not worth the churn.

@@ -9,12 +9,12 @@ import org.kde.graphicaleffects as KGraphicalEffects
 
 import org.kde.plasma.core 2.0 as PlasmaCore
 import org.kde.plasma.plasmoid 2.0
-import org.kde.latte.private.tasks 0.1 as LatteTasks
+import lu.waldrich.betterdock.private.tasks 0.1 as LatteTasks
 
 import org.kde.kirigami 2.0 as Kirigami
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 import "animations" as TaskAnimations
 

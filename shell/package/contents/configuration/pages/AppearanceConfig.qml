@@ -10,9 +10,9 @@ import QtQuick.Layouts 1.3
 
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
-import org.kde.latte.private.containment 0.1 as LatteContainment
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 import org.kde.kirigami 2.20 as Kirigami
 
 PlasmaComponents.Page {
@@ -1121,7 +1121,7 @@ PlasmaComponents.Page {
                         checkable: true
                         checked: plasmoid.configuration.panelOutline
                         enabled: showBackground.checked
-                        QQC2.ToolTip.text: i18n("Background draws a line for its borders. You can set the line size from Latte Preferences")
+                        QQC2.ToolTip.text: i18n("Background draws a line for its borders. You can set the line size from Better Dock Preferences")
                         QQC2.ToolTip.visible: hovered
 
                         onClicked: {

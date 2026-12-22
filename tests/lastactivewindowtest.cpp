@@ -5,7 +5,7 @@
 
 // Real-object behavioral test for LastActiveWindow. The header pulls in the
 // Corona/View object graph, so the production logic is linked through the
-// prebuilt latte-dock application objects (minus main.cpp) and driven through
+// prebuilt betterdock application objects (minus main.cpp) and driven through
 // the headers. A minimal concrete AbstractWindowInterface implements the pure
 // virtuals so the real Windows -> TrackedGeneralInfo -> LastActiveWindow graph
 // can be built headlessly.

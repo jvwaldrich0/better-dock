@@ -374,12 +374,12 @@ void DataTypesTest::layout_activityAndTemplateChecks()
 
     // isSystemTemplate: a template whose id is under neither tempPath nor homePath
     Data::Layout systmpl;
-    systmpl.id = QStringLiteral("/usr/share/latte/templates/Default.layout.latte");
+    systmpl.id = QStringLiteral("/usr/share/betterdock/templates/Default.layout.latte");
     systmpl.isTemplate = true;
     QVERIFY(systmpl.isSystemTemplate());
 
     Data::Layout hometmpl;
-    hometmpl.id = QDir::homePath() + QStringLiteral("/.config/latte/My.layout.latte");
+    hometmpl.id = QDir::homePath() + QStringLiteral("/.config/betterdock/My.layout.latte");
     hometmpl.isTemplate = true;
     QVERIFY(!hometmpl.isSystemTemplate());
 

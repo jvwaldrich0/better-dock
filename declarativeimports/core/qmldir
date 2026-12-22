@@ -1,2 +1,2 @@
-module org.kde.latte.core
+module lu.waldrich.betterdock.core
 plugin lattecoreplugin

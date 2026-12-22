@@ -18,7 +18,7 @@ TestCase {
     name: "IndicatorsPrivate"
     when: windowShown
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/privates/IndicatorsPrivate.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/privates/IndicatorsPrivate.qml")
 
     // Mock View::Indicator::Info — the writable forwarding target for the info.* Bindings.
     // Properties start at sentinel values opposite the source so a successful forward is

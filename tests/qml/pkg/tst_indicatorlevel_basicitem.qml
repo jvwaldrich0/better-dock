@@ -64,7 +64,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/items/basicitem/IndicatorLevel.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/items/basicitem/IndicatorLevel.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

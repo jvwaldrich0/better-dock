@@ -13,8 +13,8 @@ import org.kde.kirigami 2.20 as Kirigami
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.kquickcontrolsaddons 2.0
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
 
 MouseArea {
     id: configurationArea
@@ -411,7 +411,7 @@ MouseArea {
                     && (currentApplet.applet || currentApplet.isSeparator || currentApplet.isInternalViewSplitter)) {
 
                 configureButton.visible = !currentApplet.isInternalViewSplitter
-                        && (currentApplet.applet.plasmoid.pluginName !== "org.kde.latte.plasmoid")
+                        && (currentApplet.applet.plasmoid.pluginName !== "lu.waldrich.betterdock.plasmoid")
                         && currentApplet.applet.plasmoid.internalAction("configure")
                         && currentApplet.applet.plasmoid.internalAction("configure").enabled;
                 closeButton.visible = !currentApplet.isInternalViewSplitter && currentApplet.applet.plasmoid.internalAction("remove") && currentApplet.applet.plasmoid.internalAction("remove").enabled;

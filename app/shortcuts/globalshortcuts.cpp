@@ -77,7 +77,7 @@ void GlobalShortcuts::init()
 
     //show-hide the main view in the primary screen
     QAction *showAction = generalActions->addAction(QStringLiteral("show latte view"));
-    showAction->setText(i18n("Show Latte Dock/Panel"));
+    showAction->setText(i18n("Show Better Dock/Panel"));
     showAction->setShortcut(QKeySequence(Qt::META | Qt::Key_QuoteLeft));
     KGlobalAccel::setGlobalShortcut(showAction, QKeySequence(Qt::META | Qt::Key_QuoteLeft));
     connect(showAction, &QAction::triggered, this, [this]() {
@@ -95,7 +95,7 @@ void GlobalShortcuts::init()
 
     //show the layouts editor
     QAction *layoutsAction = generalActions->addAction(QStringLiteral("show latte global settings"));
-    layoutsAction->setText(i18n("Show Latte Global Settings"));
+    layoutsAction->setText(i18n("Show Better Dock Global Settings"));
     layoutsAction->setShortcut(QKeySequence());
     KGlobalAccel::setGlobalShortcut(layoutsAction, QKeySequence());
     connect(layoutsAction, &QAction::triggered, this, [this]() {

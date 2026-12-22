@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clang source-based C++ coverage for the latte-dock test suite. Configures a
+# Clang source-based C++ coverage for the betterdock test suite. Configures a
 # dedicated clang coverage build, runs ctest with per-process profraw, merges,
 # exports per-file line coverage, and writes build/_coverage/cxx-cov.json.
 # Needs clang + llvm-tools and the Qt6/KF6 build deps.
@@ -26,14 +26,14 @@ configure() {
 echo "== configure (clang, LATTE_COVERAGE=ON) =="
 configure
 
-# The GLOB-behavioral tests freeze latte-dock's *.cpp.o into their link lists at
+# The GLOB-behavioral tests freeze betterdock's *.cpp.o into their link lists at
 # configure time (file(GLOB_RECURSE ...) over the .dir), so every app object must
 # already exist on disk before those lists are captured. Build the app first, then
 # reconfigure so the globs pick up all objects (including newly-added sources), then
 # build the tests. Without this, a fresh build or a newly-added source links the GLOB
 # tests against a stale object set and fails with undefined references.
 echo "== build app objects, reconfigure, build everything =="
-cmake --build "$COV_DIR" --target latte-dock -j"$(nproc)"
+cmake --build "$COV_DIR" --target betterdock -j"$(nproc)"
 configure
 cmake --build "$COV_DIR" -j"$(nproc)"
 

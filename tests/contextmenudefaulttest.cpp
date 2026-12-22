@@ -52,8 +52,8 @@ void ContextMenuDefaultTest::shippedDefaultsDeclareLatteContextMenu()
 {
     const QString src = readRepoFile(QStringLiteral("shell/package/contents/defaults"));
     QVERIFY2(!src.isEmpty(), "shell defaults file must be readable.");
-    QVERIFY2(src.contains(QStringLiteral("RightButton;NoModifier=org.kde.latte.contextmenu")),
-             "shell defaults must map RightButton;NoModifier to org.kde.latte.contextmenu.");
+    QVERIFY2(src.contains(QStringLiteral("RightButton;NoModifier=lu.waldrich.betterdock.contextmenu")),
+             "shell defaults must map RightButton;NoModifier to lu.waldrich.betterdock.contextmenu.");
 }
 
 //! The View must install that default action so the menu works even when the corona config carries
@@ -66,19 +66,19 @@ void ContextMenuDefaultTest::viewInstallsDefaultRightButtonAction()
              "View must register a containment action.");
     QVERIFY2(src.contains(QStringLiteral("RightButton;NoModifier")),
              "View must register the RightButton;NoModifier trigger.");
-    QVERIFY2(src.contains(QStringLiteral("org.kde.latte.contextmenu")),
+    QVERIFY2(src.contains(QStringLiteral("lu.waldrich.betterdock.contextmenu")),
              "View must register Latte's standard context menu as the default.");
 }
 
 //! KF6 derives a plugin's id from its .so file name, not from the embedded KPlugin/Id field. The
-//! configs, the shipped defaults and the View all refer to the plugin as "org.kde.latte.contextmenu",
-//! so the built library must be named org.kde.latte.contextmenu.so or libplasma's lookup-by-id fails
+//! configs, the shipped defaults and the View all refer to the plugin as "lu.waldrich.betterdock.contextmenu",
+//! so the built library must be named lu.waldrich.betterdock.contextmenu.so or libplasma's lookup-by-id fails
 //! and right-click loads no menu.
 void ContextMenuDefaultTest::contextMenuPluginIsNamedAfterItsConfigId()
 {
     QFileInfo plugin(QStringLiteral(LATTE_CONTEXTMENU_PLUGIN));
     QVERIFY2(plugin.exists(),
-             qPrintable(QStringLiteral("The context-menu plugin must build as org.kde.latte.contextmenu.so "
+             qPrintable(QStringLiteral("The context-menu plugin must build as lu.waldrich.betterdock.contextmenu.so "
                                        "(KF6 derives the plugin id from the file name). Expected: %1")
                             .arg(plugin.filePath())));
 }

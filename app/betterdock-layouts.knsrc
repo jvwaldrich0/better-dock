@@ -1,0 +1,44 @@
+[KNewStuff3]
+Name=Better Dock Layouts
+Name[ar]=مخطّطات لاتيه
+Name[az]=Better Dock Maketləri
+Name[ca]=Disposicions del Better Dock
+Name[ca@valencia]=Disposicions de Better Dock
+Name[cs]=Rozvržení Better Dock
+Name[de]=Better Dock-Profile
+Name[el]=Προφίλ Better Dock
+Name[en_GB]=Better Dock Layouts
+Name[eo]=Aranĝoj de Better Dock
+Name[es]=Distribuciones de Better Dock
+Name[et]=Better Dock paigutused
+Name[eu]=Better Dock antolamenduak
+Name[fi]=Better Dock-asettelut
+Name[fr]=Dispositions de Better Dock
+Name[gl]=Disposicións de Better Dock
+Name[he]=פריסות לאטה
+Name[hsb]=Better Dock layouty
+Name[id]=Tataletak Better Dock
+Name[it]=Disposizioni di Better Dock
+Name[ja]=Better Dock レイアウト
+Name[ka]=Better Dock -ის განლაგებები
+Name[ko]=Better Dock 레이아웃
+Name[lt]=Better Dock išdėstymai
+Name[nl]=Better Dock-indelingen
+Name[nn]=Better Dock-utformingar
+Name[pl]=Układy Better Dock
+Name[pt]=Disposições do Better Dock
+Name[pt_BR]=Layouts do Better Dock
+Name[ru]=Макеты Better Dock
+Name[sk]=Rozloženia Better Dock
+Name[sl]=Postavitve Better Dock
+Name[sv]=Better Dock layouter
+Name[tr]=Better Dock Yerleşimleri
+Name[uk]=Компонування Латте
+Name[zh_CN]=Better Dock 布局
+Name[zh_TW]=Better Dock 佈局
+
+ProvidersUrl=https://autoconfig.kde.org/ocs/providers.xml
+Categories=Latte Layouts
+TargetDir=betterdock-layouts
+Uncompress=archive
+

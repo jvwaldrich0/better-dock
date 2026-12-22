@@ -1,2 +1,2 @@
-module org.kde.latte.private.tasks
+module lu.waldrich.betterdock.private.tasks
 plugin lattetasksplugin 

@@ -19,7 +19,7 @@ TestCase {
     name: "ParabolicEffectBridge"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/bridge/ParabolicEffect.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/bridge/ParabolicEffect.qml")
 
     // host mock: the bridge's client-request functions call sglUpdateLowerItemScale
     // / sglUpdateHigherItemScale on it, and its sglClearZoom signal is the

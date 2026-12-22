@@ -141,7 +141,7 @@ void SettingsDialog::initFileMenu()
     screensAction->setToolTip(i18n("Examine your screens and remove deprecated references"));
     connect(screensAction, &QAction::triggered, this, &SettingsDialog::showScreensDialog);
 
-    QAction *quitAction = m_fileMenu->addAction(i18n("&Quit Latte"));
+    QAction *quitAction = m_fileMenu->addAction(i18n("&Quit Better Dock"));
     quitAction->setIcon(QIcon::fromTheme(QStringLiteral("application-exit")));
     quitAction->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Q));
 
@@ -250,7 +250,7 @@ void SettingsDialog::importFullConfiguration()
     importFileDialog->setDefaultSuffix(QStringLiteral("latterc"));
 
     QStringList filters;
-    filters << QString(i18nc("import full configuration", "Latte Dock Full Configuration file") + QStringLiteral("(*.latterc)"));
+    filters << QString(i18nc("import full configuration", "Better Dock Full Configuration file") + QStringLiteral("(*.latterc)"));
     importFileDialog->setNameFilters(filters);
 
     connect(importFileDialog, &QFileDialog::finished, importFileDialog, &QFileDialog::deleteLater);
@@ -317,7 +317,7 @@ void SettingsDialog::exportFullConfiguration()
     exportFileDialog->setDefaultSuffix(QStringLiteral("latterc"));
 
     QStringList filters;
-    QString filter2(i18nc("export full configuration", "Latte Dock Full Configuration file v0.2") + QStringLiteral("(*.latterc)"));
+    QString filter2(i18nc("export full configuration", "Better Dock Full Configuration file v0.2") + QStringLiteral("(*.latterc)"));
 
     filters << filter2;
 
@@ -359,7 +359,7 @@ void SettingsDialog::exportFullConfiguration()
     exportFileDialog->open();
 
     QDate currentDate = QDate::currentDate();
-    QString proposedName = QStringLiteral("Latte Dock (") + currentDate.toString(QStringLiteral("yyyy-MM-dd"))+QStringLiteral(")");
+    QString proposedName = QStringLiteral("Better Dock (") + currentDate.toString(QStringLiteral("yyyy-MM-dd"))+QStringLiteral(")");
 
     exportFileDialog->selectFile(proposedName);
 }

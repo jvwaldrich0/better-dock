@@ -18,7 +18,7 @@ TestCase {
     width: 400
     height: 600
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/configuration/pages/EffectsConfig.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/configuration/pages/EffectsConfig.qml")
 
     property int stickerCalls: 0
     property var lastStickerArg: undefined
@@ -39,7 +39,7 @@ TestCase {
     QtObject {
         id: indicatorObj
         property bool enabled: true
-        property string type: "org.kde.latte.default"
+        property string type: "lu.waldrich.betterdock.default"
         property var info: QtObject {
             property real minThicknessPadding: 0.0
         }
@@ -221,16 +221,16 @@ TestCase {
         verify(tab, "selectTab owner not found");
 
         tab.currentIndex = -1;
-        tab.selectTab("org.kde.latte.default");
+        tab.selectTab("lu.waldrich.betterdock.default");
         compare(tab.currentIndex, 0, "Latte type should select tab 0");
 
         tab.currentIndex = -1;
-        tab.selectTab("org.kde.latte.plasma");
+        tab.selectTab("lu.waldrich.betterdock.plasma");
         compare(tab.currentIndex, 1, "Plasma type should select tab 1");
 
         // An unknown type matches none of the branches and leaves the index put.
         tab.currentIndex = 1;
-        tab.selectTab("org.kde.latte.does-not-exist");
+        tab.selectTab("lu.waldrich.betterdock.does-not-exist");
         compare(tab.currentIndex, 1, "unknown type must not change the index");
     }
 
@@ -246,11 +246,11 @@ TestCase {
 
         indicatorObj.type = "scratch";
         tab.currentIndex = 1;
-        compare(indicatorObj.type, "org.kde.latte.plasma",
+        compare(indicatorObj.type, "lu.waldrich.betterdock.plasma",
                 "checking the Plasma tab should write the plasma indicator type");
 
         tab.currentIndex = 0;
-        compare(indicatorObj.type, "org.kde.latte.default",
+        compare(indicatorObj.type, "lu.waldrich.betterdock.default",
                 "checking the Latte tab should write the default indicator type");
     }
 
@@ -279,10 +279,10 @@ TestCase {
 
         tab.currentIndex = 0;
         const plasmaItem = Qt.createQmlObject(
-            'import QtQuick; Item { property string type: "org.kde.latte.plasma" }',
+            'import QtQuick; Item { property string type: "lu.waldrich.betterdock.plasma" }',
             root, "stackItem");
         stack.push(plasmaItem);
-        // onCurrentItemChanged -> selectTab("org.kde.latte.plasma") -> index 1.
+        // onCurrentItemChanged -> selectTab("lu.waldrich.betterdock.plasma") -> index 1.
         tryCompare(tab, "currentIndex", 1, 2000,
                    "pushing a plasma item should route to tab 1");
     }
@@ -452,8 +452,8 @@ TestCase {
         verify(custom, "custom indicator button not found");
 
         tab.currentIndex = 0;        // latteBtn checks and rewrites indicator.type...
-        indicatorObj.type = "org.kde.latte.custom.probe";   // ...so retarget it afterwards
-        custom.type = "org.kde.latte.custom.probe";
+        indicatorObj.type = "lu.waldrich.betterdock.custom.probe";   // ...so retarget it afterwards
+        custom.type = "lu.waldrich.betterdock.custom.probe";
         compare(tab.currentIndex, 2, "matching type change should select the custom tab");
     }
 }

@@ -33,9 +33,9 @@ using Latte::ViewPart::Config::IndicatorUiManager;
 
 namespace {
 
-const QString idA = QStringLiteral("org.kde.latte.custom.alpha");
-const QString idB = QStringLiteral("org.kde.latte.custom.bravo");
-const QString idGone = QStringLiteral("org.kde.latte.custom.gone");
+const QString idA = QStringLiteral("lu.waldrich.betterdock.custom.alpha");
+const QString idB = QStringLiteral("lu.waldrich.betterdock.custom.bravo");
+const QString idGone = QStringLiteral("lu.waldrich.betterdock.custom.gone");
 
 }
 
@@ -62,7 +62,7 @@ private Q_SLOTS:
 private:
     QString indicatorDir(const QString &id) const
     {
-        return QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).constFirst() + QStringLiteral("/latte/indicators/") + id;
+        return QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).constFirst() + QStringLiteral("/betterdock/indicators/") + id;
     }
 
     void writeFile(const QString &path, const QByteArray &content)

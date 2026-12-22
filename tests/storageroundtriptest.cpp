@@ -66,7 +66,7 @@ private:
     // Mirror of Storage::isLatteContainment (storage.cpp:97-101).
     static bool isLatteContainment(const KConfigGroup &group)
     {
-        return group.readEntry(QStringLiteral("plugin"), QString()) == QStringLiteral("org.kde.latte.containment");
+        return group.readEntry(QStringLiteral("plugin"), QString()) == QStringLiteral("lu.waldrich.betterdock.containment");
     }
 
     // Mirror of Storage::isSubContainment(KConfigGroup) (storage.cpp:120).
@@ -203,7 +203,7 @@ void StorageRoundTripTest::deserializesShippedDockTemplate()
     KConfigGroup c = fixture.group(QStringLiteral("Containments")).group(QStringLiteral("1"));
 
     // The guard Storage::view applies before reading anything (storage.cpp:1588).
-    QCOMPARE(c.readEntry(QStringLiteral("plugin"), QString()), QStringLiteral("org.kde.latte.containment"));
+    QCOMPARE(c.readEntry(QStringLiteral("plugin"), QString()), QStringLiteral("lu.waldrich.betterdock.containment"));
 
     // Keys present in the real file must parse to their on-disk values.
     QCOMPARE(c.readEntry(QStringLiteral("name"), QString()), QStringLiteral("Default Dock"));
@@ -217,7 +217,7 @@ void StorageRoundTripTest::deserializesShippedDockTemplate()
 
     // The bundled plasmoid applet is present under this containment.
     KConfigGroup applet = c.group(QStringLiteral("Applets")).group(QStringLiteral("2"));
-    QCOMPARE(applet.readEntry(QStringLiteral("plugin"), QString()), QStringLiteral("org.kde.latte.plasmoid"));
+    QCOMPARE(applet.readEntry(QStringLiteral("plugin"), QString()), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
 }
 
 void StorageRoundTripTest::appletGroupIsValidRejectsPreloadOnlyShell()
@@ -233,7 +233,7 @@ void StorageRoundTripTest::appletGroupIsValidRejectsPreloadOnlyShell()
 
     // A real applet has a plugin key.
     KConfigGroup real = config.group(QStringLiteral("real"));
-    real.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.plasmoid"));
+    real.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
     real.group(QStringLiteral("Configuration")).writeEntry(QStringLiteral("PreloadWeight"), 42);
     QVERIFY2(appletGroupIsValid(real), "an applet with a plugin should be valid");
 
@@ -277,14 +277,14 @@ void StorageRoundTripTest::exportTemplateSanitizesLayout()
         KConfigGroup cs = c.group(QStringLiteral("Containments"));
 
         KConfigGroup c1 = cs.group(QStringLiteral("1"));
-        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         c1.writeEntry(QStringLiteral("layoutId"), QStringLiteral("MyLayout"));
         c1.writeEntry(QStringLiteral("isPreferredForShortcuts"), true);
 
         KConfigGroup applets = c1.group(QStringLiteral("Applets"));
         //! approved applet, keeps its config
         KConfigGroup a2 = applets.group(QStringLiteral("2"));
-        a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.plasmoid"));
+        a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
         a2.group(QStringLiteral("Configuration")).group(QStringLiteral("General")).writeEntry(QStringLiteral("foo"), QStringLiteral("bar"));
         //! unapproved plain applet, config must be stripped
         KConfigGroup a3 = applets.group(QStringLiteral("3"));
@@ -308,7 +308,7 @@ void StorageRoundTripTest::exportTemplateSanitizesLayout()
 
     {
         KConfig c(path);
-        sanitizeForTemplate(c, {QStringLiteral("org.kde.latte.plasmoid")});
+        sanitizeForTemplate(c, {QStringLiteral("lu.waldrich.betterdock.plasmoid")});
     }
 
     KConfig c(path);

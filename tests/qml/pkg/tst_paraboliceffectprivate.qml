@@ -21,7 +21,7 @@ TestCase {
     name: "ParabolicEffectPrivate"
     when: windowShown
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/privates/ParabolicEffectPrivate.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/privates/ParabolicEffectPrivate.qml")
 
     // ---- unqualified context names the component reads ----
 

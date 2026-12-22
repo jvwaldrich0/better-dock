@@ -82,7 +82,7 @@ void ViewContainmentScreenTest::resizeBeforeTheViewHasItsQmlIsIgnored()
 
 void ViewContainmentScreenTest::containmentIsToldTheScreenOfTheViewItIsGivenTo()
 {
-    Plasma::Containment *containment = m_corona->createContainment(QStringLiteral("org.kde.latte.containment"));
+    Plasma::Containment *containment = m_corona->createContainment(QStringLiteral("lu.waldrich.betterdock.containment"));
     QVERIFY(containment);
     QVERIFY2(containment->pluginMetaData().isValid(), "the Latte containment plugin did not resolve from the staged shell package");
 
@@ -98,7 +98,7 @@ void ViewContainmentScreenTest::containmentIsToldTheScreenOfTheViewItIsGivenTo()
 
 void ViewContainmentScreenTest::containmentFollowsTheViewWhetherItIsOnPrimaryOrExplicit()
 {
-    Plasma::Containment *containment = m_corona->createContainment(QStringLiteral("org.kde.latte.containment"));
+    Plasma::Containment *containment = m_corona->createContainment(QStringLiteral("lu.waldrich.betterdock.containment"));
     QVERIFY(containment);
 
     //! the test runs on two offscreen screens, so an explicit view can be on a screen

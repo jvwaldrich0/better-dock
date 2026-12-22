@@ -9,12 +9,12 @@ TOOL = Path(__file__).resolve().parents[1] / "remap_catalog.py"
 def test_remaps_staged_keys_to_repo_relative(tmp_path):
     cat = {
         "units": [
-            {"file": "usr/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/TasksExtendedManager.qml",
+            {"file": "usr/share/plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/TasksExtendedManager.qml",
              "name": "addToBuffer", "start_line": 10, "end_line": 14, "loc": 5,
-             "key": "usr/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/TasksExtendedManager.qml::addToBuffer@10"},
-            {"file": "usr/lib64/qt6/qml/org/kde/latte/components/CheckBox.qml",
+             "key": "usr/share/plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/TasksExtendedManager.qml::addToBuffer@10"},
+            {"file": "usr/lib64/qt6/qml/lu/waldrich/betterdock/components/CheckBox.qml",
              "name": "onClicked", "start_line": 3, "end_line": 5, "loc": 3,
-             "key": "usr/lib64/qt6/qml/org/kde/latte/components/CheckBox.qml::onClicked@3"},
+             "key": "usr/lib64/qt6/qml/lu/waldrich/betterdock/components/CheckBox.qml::onClicked@3"},
             {"file": "tests/qml/_covself/CovSelf.qml",
              "name": "covSelfCovered", "start_line": 6, "end_line": 9, "loc": 4,
              "key": "tests/qml/_covself/CovSelf.qml::covSelfCovered@6"},
@@ -39,12 +39,12 @@ def test_remaps_staged_keys_to_repo_relative(tmp_path):
 def test_merges_multiple_catalogs_dedup_by_key(tmp_path):
     staged = {"units": [
         # Unique to the staged catalog — only present if the first catalog is actually merged.
-        {"file": "usr/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/Unique.qml",
+        {"file": "usr/share/plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/Unique.qml",
          "name": "onLoad", "start_line": 1, "end_line": 2, "loc": 2,
-         "key": "usr/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/Unique.qml::onLoad@1"},
-        {"file": "usr/lib64/qt6/qml/org/kde/latte/components/CheckBox.qml",
+         "key": "usr/share/plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/Unique.qml::onLoad@1"},
+        {"file": "usr/lib64/qt6/qml/lu/waldrich/betterdock/components/CheckBox.qml",
          "name": "onClicked", "start_line": 3, "end_line": 5, "loc": 3,
-         "key": "usr/lib64/qt6/qml/org/kde/latte/components/CheckBox.qml::onClicked@3"},
+         "key": "usr/lib64/qt6/qml/lu/waldrich/betterdock/components/CheckBox.qml::onClicked@3"},
     ]}
     covself = {"units": [
         {"file": "tests/qml/_covself/CovSelf.qml", "name": "covSelfCovered",
@@ -79,10 +79,10 @@ def test_remaps_runlog_tick_keys_to_repo_relative(tmp_path):
     # (mirror run / _covself) must pass through untouched; non-tick lines stay.
     runlog = (
         "QWARN  : qml: __COV_TICK__:usr/share/plasma/plasmoids/"
-        "org.kde.latte.plasmoid/contents/ui/TasksExtendedManager.qml::addToBuffer@10\n"
+        "lu.waldrich.betterdock.plasmoid/contents/ui/TasksExtendedManager.qml::addToBuffer@10\n"
         "PASS   : some::test()\n"
         "QWARN  : qml: __COV_TICK__:tests/qml/_covself/CovSelf.qml::covSelfCovered@6\n"
-        "QWARN  : qml: __COV_TICK__:usr/lib64/qt6/qml/org/kde/latte/components/CheckBox.qml::onClicked@3\n"
+        "QWARN  : qml: __COV_TICK__:usr/lib64/qt6/qml/lu/waldrich/betterdock/components/CheckBox.qml::onClicked@3\n"
     )
     src = tmp_path / "run.txt"
     src.write_text(runlog, encoding="utf-8")

@@ -71,10 +71,10 @@ wayland-*-protocol.c
 # the .cmake templates next to them.
 /app/config-latte.h
 /app/coretypes.h
-/app/lattedockadaptor.cpp
-/app/lattedockadaptor.h
-/app/org.kde.latte-dock.appdata.xml
-/app/org.kde.latte-dock.desktop
+/app/betterdockadaptor.cpp
+/app/betterdockadaptor.h
+/app/lu.waldrich.betterdock.appdata.xml
+/app/lu.waldrich.betterdock.desktop
 /containment/plugin/lattetypes.h
 
 # Build-time copies of tracked sources, and kcfg output. Full paths only -- each

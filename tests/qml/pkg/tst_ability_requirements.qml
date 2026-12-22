@@ -19,7 +19,7 @@ TestCase {
     name: "AbilityRequirements"
     when: windowShown
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/client/Requirements.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/client/Requirements.qml")
 
     // bridge mock: an Item so `property Item bridge` actually binds, exposing the
     // `applet` the handlers write to. The applet booleans start at the opposite of

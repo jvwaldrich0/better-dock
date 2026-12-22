@@ -151,7 +151,7 @@ void editModeLog(const QString &msg)
         if (dir.isEmpty()) {
             dir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
         }
-        const QString path = dir + QStringLiteral("/latte-editmode.log");
+        const QString path = dir + QStringLiteral("/betterdock-editmode.log");
         const int fd = open(QFile::encodeName(path).constData(),
                             O_WRONLY | O_CREAT | O_APPEND | O_NOFOLLOW | O_CLOEXEC, 0600);
         return fd >= 0 ? fdopen(fd, "a") : nullptr;

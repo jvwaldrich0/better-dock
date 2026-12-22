@@ -163,9 +163,9 @@ void ExportTemplateHandler::chooseFileDialog()
     QStringList filters;
 
     if (inLayoutState) {
-        filters << QString(i18nc("layout template", "Latte Dock Layout Template file v0.2") + QStringLiteral("(*") + CoronaHelpers::LAYOUTEXTENSION + QStringLiteral(")"));
+        filters << QString(i18nc("layout template", "Better Dock Layout Template file v0.2") + QStringLiteral("(*") + CoronaHelpers::LAYOUTEXTENSION + QStringLiteral(")"));
     } else {
-        filters << QString(i18nc("view template", "Latte Dock View Template file v0.2") + QStringLiteral("(*") + CoronaHelpers::VIEWEXTENSION + QStringLiteral(")"));
+        filters << QString(i18nc("view template", "Better Dock View Template file v0.2") + QStringLiteral("(*") + CoronaHelpers::VIEWEXTENSION + QStringLiteral(")"));
     }
 
     chooseFileDlg->setNameFilters(filters);

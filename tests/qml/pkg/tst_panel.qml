@@ -33,7 +33,7 @@ TestCase {
     width: 500
     height: 60
 
-    readonly property url targetUrl: Stage.share("plasma/shells/org.kde.latte.shell/contents/views/Panel.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/views/Panel.qml")
 
     // A stand-in for the containment graphic object. It is an Item (the
     // component's `property Item containment` slot requires one) carrying a

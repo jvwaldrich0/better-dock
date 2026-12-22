@@ -66,7 +66,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/task/animations/NewWindowAnimation.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/task/animations/NewWindowAnimation.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

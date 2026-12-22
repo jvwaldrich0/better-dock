@@ -24,7 +24,7 @@ TestCase {
     // Load the instrumented component from the staged install tree. From
     // tests/qml/pkg that's up three (to the repo root) then down into the
     // staged abilities/definition package.
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/abilities/definition/ParabolicEffect.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/definition/ParabolicEffect.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

@@ -1,4 +1,4 @@
-// Coverage for HeaderSwitch.qml (org.kde.latte.components). The component is
+// Coverage for HeaderSwitch.qml (lu.waldrich.betterdock.components). The component is
 // self-contained: it reads no unqualified Latte context names, only the global
 // Qt.application and the imported Kirigami.Units, so no creation-context mock is
 // needed. Its real logic is the level-dispatch in implicitHeight, the level-gated
@@ -22,7 +22,7 @@ TestCase {
     // resolve when the item is parented inside a real Layout, so create into this.
     ColumnLayout { id: host }
 
-    readonly property url targetUrl: Stage.qmlModule("org/kde/latte/components/HeaderSwitch.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/components/HeaderSwitch.qml")
 
     function make(props) {
         const c = Qt.createComponent(targetUrl);

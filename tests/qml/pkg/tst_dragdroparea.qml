@@ -16,7 +16,7 @@ TestCase {
     name: "DragDropArea"
     when: windowShown
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.containment/contents/ui/DragDropArea.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/DragDropArea.qml")
 
     property QtObject dragInfo: QtObject {
         property bool entered: false

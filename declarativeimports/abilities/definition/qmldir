@@ -1,4 +1,4 @@
-module org.kde.latte.abilities.definition
+module lu.waldrich.betterdock.abilities.definition
 
 Animations 0.1 Animations.qml
 AppletRequirements 0.1 AppletRequirements.qml

@@ -11,9 +11,9 @@ import QtQuick.Layouts 1.3
 import org.kde.plasma.core 2.0 as PlasmaCore
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
-import org.kde.latte.core 0.2 as LatteCore
-import org.kde.latte.components 1.0 as LatteComponents
-import org.kde.latte.private.containment 0.1 as LatteContainment
+import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
 
 import "../../controls" as LatteExtraControls
 import org.kde.kirigami 2.20 as Kirigami
@@ -737,7 +737,7 @@ PlasmaComponents.Page {
                         id: titleTooltipsChk
                         Layout.maximumWidth: dialog.optionsWidth
                         text: i18n("Thin title tooltips on hovering")
-                        tooltip: i18n("Show narrow tooltips produced by Latte for items.\nThese tooltips are not drawn when applets zoom effect is disabled");
+                        tooltip: i18n("Show narrow tooltips produced by Better Dock for items.\nThese tooltips are not drawn when applets zoom effect is disabled");
                         bindTarget: plasmoid.configuration
                         bindProperty: "titleTooltips"
                     }

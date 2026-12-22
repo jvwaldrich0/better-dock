@@ -23,8 +23,8 @@ TestCase {
     width: 500
     height: 800
 
-    readonly property url defaultUrl: Stage.share("latte/indicators/default/package/config/config.qml")
-    readonly property url plasmaUrl: Stage.share("latte/indicators/org.kde.latte.plasma/package/config/config.qml")
+    readonly property url defaultUrl: Stage.share("betterdock/indicators/default/package/config/config.qml")
+    readonly property url plasmaUrl: Stage.share("betterdock/indicators/lu.waldrich.betterdock.plasma/package/config/config.qml")
 
     property var cfg
     property QtObject indicator: QtObject {

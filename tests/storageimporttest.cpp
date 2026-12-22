@@ -87,7 +87,7 @@ QString StorageImportTest::writeLayout(const QString &name)
     KConfigGroup conts(ptr, QStringLiteral("Containments"));
 
     KConfigGroup c1 = conts.group(QStringLiteral("1"));
-    c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+    c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
     c1.writeEntry(QStringLiteral("name"), QStringLiteral("Imported Dock"));
     c1.writeEntry(QStringLiteral("lastScreen"), 12);
     c1.group(QStringLiteral("General")).writeEntry(QStringLiteral("appletOrder"), QStringLiteral("2"));
@@ -222,7 +222,7 @@ void StorageImportTest::containmentConfigurationIsCopiedUnderTheNewId()
 
     const KConfigGroup group = coronaContainment(view.id.toUInt());
     QCOMPARE(group.readEntry(QStringLiteral("name"), QString()), QStringLiteral("Imported Dock"));
-    QCOMPARE(group.readEntry(QStringLiteral("plugin"), QString()), QStringLiteral("org.kde.latte.containment"));
+    QCOMPARE(group.readEntry(QStringLiteral("plugin"), QString()), QStringLiteral("lu.waldrich.betterdock.containment"));
 
     //! The applet order lists applet ids, which are made unique too: the id in the list is the
     //! id of the applet group that exists under the containment.
@@ -354,7 +354,7 @@ void StorageImportTest::templateWithTwoLatteContainmentsReturnsInvalidView()
     {
         KSharedConfigPtr ptr = KSharedConfig::openConfig(path);
         KConfigGroup second = KConfigGroup(ptr, QStringLiteral("Containments")).group(QStringLiteral("3"));
-        second.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        second.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         second.writeEntry(QStringLiteral("name"), QStringLiteral("Second Dock"));
         ptr->sync();
     }
@@ -380,7 +380,7 @@ void StorageImportTest::templateWhoseLattePluginIsMissingReturnsInvalidView()
     const QString path = writeLayout(QStringLiteral("missing-template.latte"));
 
     {
-        //! The template has to name org.kde.latte.containment to count as a view at all, so the
+        //! The template has to name lu.waldrich.betterdock.containment to count as a view at all, so the
         //! plugin is made unresolvable by emptying the search path instead of renaming it.
         const QTemporaryDir empty;
         QVERIFY(empty.isValid());
@@ -400,7 +400,7 @@ void StorageImportTest::templateWhoseLattePluginIsMissingReturnsInvalidView()
         //! libplasma keeps a placeholder for the plugin it could not load
         QList<Plasma::Containment *> placeholders;
         for (Plasma::Containment *containment : m_corona->containments()) {
-            if (!known.contains(containment->id()) && coronaContainment(containment->id()).readEntry(QStringLiteral("plugin"), QString()) == QLatin1String("org.kde.latte.containment")) {
+            if (!known.contains(containment->id()) && coronaContainment(containment->id()).readEntry(QStringLiteral("plugin"), QString()) == QLatin1String("lu.waldrich.betterdock.containment")) {
                 placeholders << containment;
             }
         }

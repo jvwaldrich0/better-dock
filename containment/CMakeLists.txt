@@ -1,6 +1,6 @@
-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.latte.containment\")
+add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_lu.waldrich.betterdock.containment\")
 
-plasma_install_package(package org.kde.latte.containment)
+plasma_install_package(package lu.waldrich.betterdock.containment)
 
 set(containment_SRCS
     plugin/lattetypes.h
@@ -20,5 +20,5 @@ target_link_libraries(lattecontainmentplugin
                       KF6::Svg
                       Plasma::PlasmaQuick)
 
-install(TARGETS lattecontainmentplugin DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/latte/private/containment)
-install(FILES plugin/qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/latte/private/containment)
+install(TARGETS lattecontainmentplugin DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/betterdock/private/containment)
+install(FILES plugin/qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/betterdock/private/containment)

@@ -483,7 +483,7 @@ void TabLayouts::downloadLayout()
         return;
     }
 
-    KNSWidgets::Dialog dialog(QStringLiteral("latte-layouts.knsrc"), m_parentDialog);
+    KNSWidgets::Dialog dialog(QStringLiteral("betterdock-layouts.knsrc"), m_parentDialog);
     dialog.resize(m_parentDialog->downloadWindowSize());
     dialog.exec();
 
@@ -569,8 +569,8 @@ void TabLayouts::importLayout()
     importFileDialog->setDefaultSuffix(CoronaHelpers::LAYOUTEXTENSION.mid(1));
 
     QStringList filters;
-    filters << QString(i18nc("import latte layout", "Latte Dock Layout file v0.2") + QStringLiteral("(*") + CoronaHelpers::LAYOUTEXTENSION + QStringLiteral(")"))
-            << QString(i18nc("import older latte layout", "Latte Dock Layout file v0.1") + QStringLiteral("(*.latterc)"));
+    filters << QString(i18nc("import latte layout", "Better Dock Layout file v0.2") + QStringLiteral("(*") + CoronaHelpers::LAYOUTEXTENSION + QStringLiteral(")"))
+            << QString(i18nc("import older latte layout", "Better Dock Layout file v0.1") + QStringLiteral("(*.latterc)"));
     importFileDialog->setNameFilters(filters);
 
     connect(importFileDialog, &QFileDialog::finished, importFileDialog, &QFileDialog::deleteLater);
@@ -653,7 +653,7 @@ void TabLayouts::exportLayoutForBackup()
     exportFileDialog->setDefaultSuffix(CoronaHelpers::LAYOUTEXTENSION.mid(1));
 
     QStringList filters;
-    QString filter1(i18nc("export layout", "Latte Dock Layout file v0.2") + QStringLiteral("(*") + CoronaHelpers::LAYOUTEXTENSION + QStringLiteral(")"));
+    QString filter1(i18nc("export layout", "Better Dock Layout file v0.2") + QStringLiteral("(*") + CoronaHelpers::LAYOUTEXTENSION + QStringLiteral(")"));
 
     filters << filter1;
 

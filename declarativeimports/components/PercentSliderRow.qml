@@ -60,9 +60,9 @@ RowLayout {
 
     PlasmaComponents.Label {
         //! Name the domain: the indicator settings view loads its config UI in an
-        //! engine set to latte_indicator_<pluginId>, but this string is extracted
-        //! into latte-dock.pot, so a bare i18nc would miss it in every language.
-        text: i18ndc("latte-dock", "number in percentage, e.g. 85 %", "%1 %", currentValue)
+        //! engine set to betterdock_indicator_<pluginId>, but this string is extracted
+        //! into betterdock.pot, so a bare i18nc would miss it in every language.
+        text: i18ndc("betterdock", "number in percentage, e.g. 85 %", "%1 %", currentValue)
         horizontalAlignment: Text.AlignRight
         Layout.minimumWidth: defaultFontMetrics.advanceWidth * 4
         Layout.maximumWidth: defaultFontMetrics.advanceWidth * 4

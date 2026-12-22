@@ -21,7 +21,7 @@ import Stage 1.0
 
 import org.kde.plasma.plasmoid 2.0
 import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 
 TestCase {
     id: tc
@@ -31,14 +31,14 @@ TestCase {
     width: 400
     height: 400
 
-    readonly property string targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/taskslayout/ScrollableList.qml")
+    readonly property string targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/taskslayout/ScrollableList.qml")
 
     // The wrapper QML: declares the unqualified ids ScrollableList expects and
     // hosts it through a Loader. Sizing/sibling tasks live here too.
     readonly property string wrapperQml:
         'import QtQuick\n' +
         'import org.kde.plasma.core 2.0 as PlasmaCore\n' +
-        'import org.kde.latte.core 0.2 as LatteCore\n' +
+        'import lu.waldrich.betterdock.core 0.2 as LatteCore\n' +
         'Item {\n' +
         '    id: scrollableList\n' +
         '    width: 200; height: 60\n' +

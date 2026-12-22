@@ -43,7 +43,7 @@ TestCase {
         signal mousePressed(int x, int y, int button)
     }
 
-    readonly property url targetUrl: Qt.resolvedUrl("../../indicators/org.kde.latte.plasma/package/ui/FrontLayer.qml")
+    readonly property url targetUrl: Qt.resolvedUrl("../../indicators/lu.waldrich.betterdock.plasma/package/ui/FrontLayer.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

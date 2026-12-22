@@ -30,7 +30,7 @@ TestCase {
     name: "SubWindows"
     when: windowShown
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/task/SubWindows.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/task/SubWindows.qml")
 
     // tasksModel: the source of the inner DelegateModel AND the object that gets
     // request* called on it. A ListModel can carry upper-case roles (via

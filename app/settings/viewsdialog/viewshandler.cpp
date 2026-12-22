@@ -356,7 +356,7 @@ void ViewsHandler::exportViewForBackup()
     exportFileDialog->setDefaultSuffix(CoronaHelpers::VIEWEXTENSION.mid(1));
 
     QStringList filters;
-    QString filter1(i18nc("export view", "Latte Dock/Panel file v0.2") + QStringLiteral("(*") + CoronaHelpers::VIEWEXTENSION + QStringLiteral(")"));
+    QString filter1(i18nc("export view", "Better Dock/Panel file v0.2") + QStringLiteral("(*") + CoronaHelpers::VIEWEXTENSION + QStringLiteral(")"));
 
     filters << filter1;
 
@@ -447,7 +447,7 @@ void ViewsHandler::importView()
     importFileDialog->setDefaultSuffix(CoronaHelpers::VIEWEXTENSION.mid(1));
 
     QStringList filters;
-    filters << QString(i18nc("import dock panel", "Latte Dock or Panel file v0.2") + QStringLiteral("(*") + CoronaHelpers::VIEWEXTENSION + QStringLiteral(")"));
+    filters << QString(i18nc("import dock panel", "Better Dock or Panel file v0.2") + QStringLiteral("(*") + CoronaHelpers::VIEWEXTENSION + QStringLiteral(")"));
     importFileDialog->setNameFilters(filters);
 
     connect(importFileDialog, &QFileDialog::finished, importFileDialog, &QFileDialog::deleteLater);

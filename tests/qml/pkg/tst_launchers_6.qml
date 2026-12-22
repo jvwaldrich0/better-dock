@@ -28,14 +28,14 @@ import QtQuick
 import QtTest
 import Stage 1.0
 
-import org.kde.latte.core 0.2 as LatteCore
+import lu.waldrich.betterdock.core 0.2 as LatteCore
 
 TestCase {
     id: root
     name: "Launchers6"
     when: windowShown
 
-    readonly property url target: Stage.share("plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/abilities/Launchers.qml")
+    readonly property url target: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/abilities/Launchers.qml")
 
     // ---- creation-context globals the component reads unqualified ----
 

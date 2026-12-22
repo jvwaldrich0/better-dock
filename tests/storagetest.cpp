@@ -4,7 +4,7 @@
 
 // Real-link unit test for Latte::Layouts::Storage. storage.cpp pulls in
 // Corona/View/Importer/Manager through its includes, so rather than recompile
-// half the app this links the prebuilt latte-dock application objects (minus
+// half the app this links the prebuilt betterdock application objects (minus
 // main.cpp) the same way universalsettingstest does, and drives the singleton
 // Storage::self() against temp .latte KConfig files. Every method exercised
 // here is one that operates on a file path or a KConfigGroup without needing a
@@ -53,7 +53,7 @@ private:
         KConfigGroup conts(ptr, QStringLiteral("Containments"));
 
         KConfigGroup c1 = conts.group(QStringLiteral("1"));
-        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         c1.writeEntry(QStringLiteral("name"), QStringLiteral("My Dock"));
         c1.writeEntry(QStringLiteral("location"), 6); // Plasma::Types::LeftEdge
         c1.writeEntry(QStringLiteral("onPrimary"), false);
@@ -71,7 +71,7 @@ private:
 
         KConfigGroup applets = c1.group(QStringLiteral("Applets"));
         KConfigGroup a2 = applets.group(QStringLiteral("2"));
-        a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.plasmoid"));
+        a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
         KConfigGroup a3 = applets.group(QStringLiteral("3"));
         a3.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.plasma.private.systemtray"));
         a3.group(QStringLiteral("Configuration")).writeEntry(QStringLiteral("SystrayContainmentId"), 99);
@@ -133,8 +133,8 @@ void StorageTest::validityHelpers()
 void StorageTest::isLatteContainmentReadsPlugin()
 {
     KConfig cfg(m_dir.filePath(QStringLiteral("plugincheck.latte")));
-    KConfigGroup latte = cfg.group(QStringLiteral("latte"));
-    latte.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+    KConfigGroup latte = cfg.group(QStringLiteral("betterdock"));
+    latte.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
     QVERIFY(Storage::self()->isLatteContainment(latte));
 
     KConfigGroup other = cfg.group(QStringLiteral("other"));
@@ -177,7 +177,7 @@ void StorageTest::appletGroupIsValidRejectsPreloadShell()
 
     // A real applet has a plugin key.
     KConfigGroup real = cfg.group(QStringLiteral("real"));
-    real.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.plasmoid"));
+    real.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
     real.group(QStringLiteral("Configuration")).writeEntry(QStringLiteral("PreloadWeight"), 42);
     QVERIFY(Storage::appletGroupIsValid(real));
 }
@@ -213,7 +213,7 @@ void StorageTest::viewReadsNeverPlacedScreenAsNoScreen()
     //! unsigned form of the -1 Latte has always written. Both mean "no screen".
     KConfig cfg(m_dir.filePath(QStringLiteral("unplaced.latte")));
     KConfigGroup g = cfg.group(QStringLiteral("Containments")).group(QStringLiteral("1"));
-    g.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+    g.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
 
     g.writeEntry(QStringLiteral("lastScreen"), 4294967295u);
     QCOMPARE(Storage::self()->view(g).screen, Storage::IDNULL);
@@ -251,7 +251,7 @@ void StorageTest::updateViewRoundTripsThroughKConfig()
     {
         KSharedConfigPtr ptr = KSharedConfig::openConfig(path);
         KConfigGroup g = KConfigGroup(ptr, QStringLiteral("Containments")).group(QStringLiteral("7"));
-        g.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        g.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         g.sync();
 
         Latte::Data::View nv;
@@ -292,7 +292,7 @@ void StorageTest::viewsEnumeratesOnlyLatteContainments()
     const QString path = writeLayout(QStringLiteral("viewsfile.latte"));
     Latte::Data::ViewsTable table = Storage::self()->views(path);
 
-    // Only containment 1 is org.kde.latte.containment; 5 and 99 are not views.
+    // Only containment 1 is lu.waldrich.betterdock.containment; 5 and 99 are not views.
     QCOMPARE(table.rowCount(), 1);
     QVERIFY(table.containsId(QStringLiteral("1")));
     QVERIFY(!table.containsId(QStringLiteral("5")));
@@ -336,12 +336,12 @@ void StorageTest::clonedViewDetection()
     KConfig cfg(m_dir.filePath(QStringLiteral("clones.latte")));
 
     KConfigGroup cloned = cfg.group(QStringLiteral("Containments")).group(QStringLiteral("10"));
-    cloned.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+    cloned.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
     cloned.writeEntry(QStringLiteral("isClonedFrom"), 3);
     QVERIFY(Storage::self()->isClonedView(cloned));
 
     KConfigGroup notcloned = cfg.group(QStringLiteral("Containments")).group(QStringLiteral("11"));
-    notcloned.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+    notcloned.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
     QVERIFY(!Storage::self()->isClonedView(notcloned)); // default isClonedFrom == ISCLONEDNULL
 
     // A non-Latte containment is never a cloned view even with isClonedFrom set.
@@ -412,9 +412,9 @@ void StorageTest::errorsReportDuplicateAppletIds()
         KConfigGroup conts(ptr, QStringLiteral("Containments"));
         for (const QString &cid : {QStringLiteral("1"), QStringLiteral("2")}) {
             KConfigGroup c = conts.group(cid);
-            c.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+            c.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
             KConfigGroup a = c.group(QStringLiteral("Applets")).group(QStringLiteral("7"));
-            a.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.plasmoid"));
+            a.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
         }
         ptr->sync();
     }
@@ -443,7 +443,7 @@ void StorageTest::warningsReportOrphanedSubcontainment()
         KConfigGroup conts(ptr, QStringLiteral("Containments"));
 
         KConfigGroup c1 = conts.group(QStringLiteral("1"));
-        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
 
         KConfigGroup c5 = conts.group(QStringLiteral("5"));
         c5.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.plasma.private.systemtray"));
@@ -476,12 +476,12 @@ void StorageTest::exportTemplateStripsUnapprovedApplets()
         KSharedConfigPtr ptr = KSharedConfig::openConfig(origin);
         KConfigGroup conts(ptr, QStringLiteral("Containments"));
         KConfigGroup c1 = conts.group(QStringLiteral("1"));
-        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         c1.writeEntry(QStringLiteral("layoutId"), QStringLiteral("SomeLayout"));
         KConfigGroup applets = c1.group(QStringLiteral("Applets"));
 
         KConfigGroup a2 = applets.group(QStringLiteral("2"));
-        a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.plasmoid"));
+        a2.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.plasmoid"));
         a2.group(QStringLiteral("Configuration")).writeEntry(QStringLiteral("keep"), QStringLiteral("yes"));
 
         KConfigGroup a3 = applets.group(QStringLiteral("3"));
@@ -494,7 +494,7 @@ void StorageTest::exportTemplateStripsUnapprovedApplets()
     // Approve only the plasmoid (applet "2"); the systray applet "3" is not approved.
     Latte::Data::AppletsTable approved;
     Latte::Data::Applet a;
-    a.id = QStringLiteral("org.kde.latte.plasmoid");
+    a.id = QStringLiteral("lu.waldrich.betterdock.plasmoid");
     approved << a;
 
     QVERIFY(Storage::self()->exportTemplate(origin, dest, approved));
@@ -559,9 +559,9 @@ void StorageTest::removeAllClonedViewsDropsClones()
         KSharedConfigPtr ptr = KSharedConfig::openConfig(path);
         KConfigGroup conts(ptr, QStringLiteral("Containments"));
         KConfigGroup c1 = conts.group(QStringLiteral("1"));
-        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        c1.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         KConfigGroup c10 = conts.group(QStringLiteral("10"));
-        c10.writeEntry(QStringLiteral("plugin"), QStringLiteral("org.kde.latte.containment"));
+        c10.writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
         c10.writeEntry(QStringLiteral("isClonedFrom"), 1);
         ptr->sync();
     }

@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Latte Dock
-Upstream-Contact: KDE <community@kde.org>
-Source: https://invent.kde.org/plasma/latte-dock
+Upstream-Name: Better Dock
+Upstream-Contact: João V. Waldrich <contact@waldrich.lu>
+Source: https://github.com/jvwaldrich0/better-dock
 
 Files: shell/package/contents/images/*.svgz
 Copyright: 2017 Michail Vourlakos
@@ -11,6 +11,6 @@ Files: shell/package/contents/images/canvas/*
 Copyright: 2017 Michail Vourlakos
 License: GPL-2.0-or-later
 
-Files: icons/*
-Copyright: 2017 Michail Vourlakos
+Files: icons/* logo.png docs/* shell/package/contents/images/trademarkicon.svgz
+Copyright: 2026 João V. Waldrich
 License: GPL-2.0-or-later
