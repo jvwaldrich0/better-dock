@@ -14,6 +14,7 @@
 #include <QPointer>
 #include <QQuickView>
 #include <QRect>
+#include <QVariantList>
 
 // KSvg
 #include <KSvg/FrameSvg>
@@ -43,6 +44,7 @@ class Effects: public QObject
     Q_PROPERTY(bool backgroundAllCorners READ backgroundAllCorners WRITE setBackgroundAllCorners NOTIFY backgroundAllCornersChanged)
     Q_PROPERTY(bool backgroundRadiusEnabled READ backgroundRadiusEnabled WRITE setBackgroundRadiusEnabled NOTIFY backgroundRadiusEnabledChanged)
     Q_PROPERTY(int backgroundRadius READ backgroundRadius WRITE setBackgroundRadius NOTIFY backgroundRadiusChanged)
+    Q_PROPERTY(QVariantList backgroundOutline READ backgroundOutline WRITE setBackgroundOutline NOTIFY backgroundOutlineChanged)
     Q_PROPERTY(int backgroundEarSize READ backgroundEarSize WRITE setBackgroundEarSize NOTIFY backgroundEarSizeChanged)
     Q_PROPERTY(float backgroundOpacity READ backgroundOpacity WRITE setBackgroundOpacity NOTIFY backgroundOpacityChanged)
 
@@ -83,6 +85,11 @@ public:
     void setInnerShadow(int shadow);
 
     //! size of the curves that join a notch to the screen edge, outside of the background rect
+    //! where the free side of the background is, from the edge side of rect, in every OUTLINESTRIPE pixels
+    //! of its length; 0 where it is a plain rect
+    QVariantList backgroundOutline() const;
+    void setBackgroundOutline(const QVariantList &outline);
+
     int backgroundEarSize() const;
     void setBackgroundEarSize(int size);
 
@@ -125,6 +132,7 @@ Q_SIGNALS:
     void backgroundAllCornersChanged();
     void backgroundCornersMaskChanged();
     void backgroundEarSizeChanged();
+    void backgroundOutlineChanged();
     void backgroundOpacityChanged();
     void backgroundRadiusEnabledChanged();
     void backgroundRadiusChanged();
@@ -169,6 +177,7 @@ private:
 
     int m_backgroundRadius{-1};
     int m_backgroundEarSize{0};
+    QVariantList m_backgroundOutline;
     float m_backgroundOpacity{1.0};
 
     qreal m_backEffectContrast{1};

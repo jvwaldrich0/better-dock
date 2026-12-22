@@ -31,6 +31,9 @@
 namespace Latte {
 namespace ViewPart {
 
+//! length in pixels of each value of backgroundOutline
+const int OUTLINESTRIPE = 4;
+
 Effects::Effects(Latte::View *parent)
     : QObject(parent),
       m_view(parent)
@@ -51,6 +54,7 @@ void Effects::init()
     connect(this, &Effects::backgroundCornersMaskChanged, this, &Effects::updateEffects);
     connect(this, &Effects::backgroundRadiusEnabledChanged, this, &Effects::updateEffects);
     connect(this, &Effects::backgroundEarSizeChanged, this, &Effects::updateEffects);
+    connect(this, &Effects::backgroundOutlineChanged, this, &Effects::updateEffects);
     connect(this, &Effects::drawEffectsChanged, this, &Effects::updateEffects);
     connect(this, &Effects::enabledBordersChanged, this, &Effects::updateEffects);
     connect(this, &Effects::rectChanged, this, &Effects::updateEffects);
@@ -175,6 +179,21 @@ void Effects::setForceTopBorder(bool draw)
 
     m_forceTopBorder = draw;
     updateEnabledBorders();
+}
+
+QVariantList Effects::backgroundOutline() const
+{
+    return m_backgroundOutline;
+}
+
+void Effects::setBackgroundOutline(const QVariantList &outline)
+{
+    if (m_backgroundOutline == outline) {
+        return;
+    }
+
+    m_backgroundOutline = outline;
+    Q_EMIT backgroundOutlineChanged();
 }
 
 int Effects::backgroundEarSize() const
@@ -391,6 +410,40 @@ QRegion Effects::customMask(const QRect &rect)
         QRegion bl = m_cornersMaskRegion.bottomLeft;
         bl.translate(rect.x(), rect.y() + dy);
         result = result.subtracted(bl);
+    }
+
+    //! the background swells around the zoomed items, out of rect
+    for (int i = 0; i < m_backgroundOutline.count(); ++i) {
+        const int reach = m_backgroundOutline[i].toInt();
+        const int start = i * OUTLINESTRIPE;
+
+        if (reach <= 0) {
+            continue;
+        }
+
+        const bool horizontal = m_view->location() == Plasma::Types::TopEdge || m_view->location() == Plasma::Types::BottomEdge;
+        const int length = qMin(OUTLINESTRIPE, (horizontal ? rect.width() : rect.height()) - start);
+        //! only the free half, the corners at the screen edge stay as they are
+        const int half = (horizontal ? rect.height() : rect.width()) / 2;
+
+        if (length <= 0 || reach <= half) {
+            continue;
+        }
+
+        switch (m_view->location()) {
+        case Plasma::Types::TopEdge:
+            result += QRect(rect.x() + start, rect.y() + half, length, reach - half);
+            break;
+        case Plasma::Types::LeftEdge:
+            result += QRect(rect.x() + half, rect.y() + start, reach - half, length);
+            break;
+        case Plasma::Types::RightEdge:
+            result += QRect(rect.x() + rect.width() - reach, rect.y() + start, reach - half, length);
+            break;
+        default:
+            result += QRect(rect.x() + start, rect.y() + rect.height() - reach, length, reach - half);
+            break;
+        }
     }
 
     if (m_backgroundEarSize > 0) {

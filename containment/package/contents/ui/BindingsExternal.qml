@@ -253,7 +253,7 @@ Item {
         value: {
             if (root.behaveAsPlasmaPanel
                     || !LatteCore.WindowSystem.compositingActive
-                    || (!parabolic.isEnabled && root.userShowPanelBackground && Plasmoid.configuration.panelSize===100)) {
+                    || (!parabolic.isEnabled && root.userShowPanelBackground && Plasmoid.configuration.panelSize>=100)) {
                 var paddingtail = background.tailRoundness + background.tailRoundnessMargin;
                 var paddinghead = background.headRoundness + background.headRoundnessMargin;
 

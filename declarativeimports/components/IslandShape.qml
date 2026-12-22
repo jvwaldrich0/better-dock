@@ -8,6 +8,8 @@ import QtQuick.Shapes
 
 import org.kde.plasma.core as PlasmaCore
 
+import "code/Contour.js" as Contour
+
 //! The outline of Dynamic Island, for any screen edge. Notch (pill = 0): flush with the edge, and two
 //! small curves outside of the item, the ears, join it to the edge. Pill (pill = 1): four rounded
 //! corners. In between the ears shrink away first and then the corners at the edge get round.
@@ -25,6 +27,9 @@ Item {
     property bool startIsFree: true
     property bool endIsFree: true
 
+    //! Items that are zoomed, the free side swells around them: [{center, extent, height}] along the length
+    property var bumps: []
+
     readonly property bool isHorizontal: location === PlasmaCore.Types.TopEdge || location === PlasmaCore.Types.BottomEdge
     readonly property real thickness: isHorizontal ? height : width
     readonly property real length: isHorizontal ? width : height
@@ -32,6 +37,11 @@ Item {
     readonly property real cornerRadius: Math.max(0, Math.min(radius, thickness / 2, length / 2))
     readonly property real ear: Math.max(0, Math.min(earSize, thickness - cornerRadius)) * Math.max(0, 1 - 2 * pill)
     readonly property real edgeRadius: cornerRadius * Math.max(0, 2 * pill - 1)
+
+    //! see Contour.stripes, from the start to the end of the item
+    function stripes(width) {
+        return Contour.stripes(length, thickness, startIsFree ? cornerRadius : 0, endIsFree ? cornerRadius : 0, bumps, width);
+    }
 
     //! It is drawn as if it hung from the top edge, and turned to face its own
     Shape {
@@ -63,6 +73,17 @@ Item {
         readonly property real leftRadius: leftIsFree ? island.cornerRadius : 0
         readonly property real rightRadius: rightIsFree ? island.cornerRadius : 0
 
+        readonly property var outline: {
+            var mirrored = isMirrored;
+            var bumps = !mirrored ? island.bumps : island.bumps.map(function (b) {
+                return {center: width - b.center, extent: b.extent, height: b.height};
+            });
+
+            return Contour.outline(width, height, leftRadius, rightRadius, bumps).map(function (p) {
+                return Qt.point(p.x, p.y);
+            });
+        }
+
         ShapePath {
             fillColor: island.fillColor
             strokeColor: island.edgeColor
@@ -72,9 +93,7 @@ Item {
             PathLine { x: shape.width - shape.rightStart; y: 0 }
             PathArc { x: shape.width; y: shape.rightCorner; radiusX: shape.rightCorner; radiusY: shape.rightCorner; direction: shape.turn }
             PathLine { x: shape.width; y: shape.height - shape.rightRadius }
-            PathArc { x: shape.width - shape.rightRadius; y: shape.height; radiusX: shape.rightRadius; radiusY: shape.rightRadius }
-            PathLine { x: shape.leftRadius; y: shape.height }
-            PathArc { x: 0; y: shape.height - shape.leftRadius; radiusX: shape.leftRadius; radiusY: shape.leftRadius }
+            PathPolyline { path: shape.outline }
             PathLine { x: 0; y: shape.leftCorner }
             PathArc { x: shape.leftStart; y: 0; radiusX: shape.leftCorner; radiusY: shape.leftCorner; direction: shape.turn }
         }

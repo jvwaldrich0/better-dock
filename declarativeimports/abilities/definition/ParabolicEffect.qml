@@ -27,11 +27,26 @@ Item {
 
     property Item currentParabolicItem: null
 
+    //! the items that are bigger than normal right now, they have a zoomGrowth: how much thicker they got
+    property var zoomedItems: []
+
     signal sglClearZoom();
     signal sglUpdateLowerItemScale(int delegateIndex, variant newScales);
     signal sglUpdateHigherItemScale(int delegateIndex, variant newScales);
 
     readonly property int _spreadSteps: (spread - 1) / 2
+
+    function addZoomedItem(item) {
+        if (zoomedItems.indexOf(item) < 0) {
+            zoomedItems = zoomedItems.concat([item]);
+        }
+    }
+
+    function removeZoomedItem(item) {
+        if (zoomedItems.indexOf(item) >= 0) {
+            zoomedItems = zoomedItems.filter(function (other) { return other !== item; });
+        }
+    }
 
     function applyParabolicEffect(itemIndex, itemMousePosition, itemLength) {
         var percentage = Math.max(0, Math.min(1, itemMousePosition / itemLength));

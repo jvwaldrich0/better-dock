@@ -949,7 +949,7 @@ PlasmaComponents.Page {
 
                         value: plasmoid.configuration.panelSize
                         from: 0
-                        to: 100
+                        to: 200
                         stepSize: 1
                         wheelEnabled: false
 
@@ -974,6 +974,55 @@ PlasmaComponents.Page {
                     PlasmaComponents.Label {
                         enabled: showBackground.checked
                         text: i18nc("number in percentage, e.g. 85 %","%1 %", panelSizeSlider.value)
+                        horizontalAlignment: Text.AlignRight
+                        Layout.minimumWidth: dialog.valueWidth
+                        Layout.maximumWidth: dialog.valueWidth
+                    }
+                }
+
+                RowLayout {
+                    Layout.minimumWidth: dialog.optionsWidth
+                    Layout.maximumWidth: Layout.minimumWidth
+                    enabled: showBackground.checked && LatteCore.WindowSystem.compositingActive
+                    visible: plasmoid.configuration.backgroundStyle > 0
+
+                    PlasmaComponents.Label {
+                        text: i18nc("how much the background swells around the zoomed items", "Follow zoom")
+                        horizontalAlignment: Text.AlignLeft
+                        Layout.preferredWidth: dialog.labelWidth
+                        elide: Text.ElideRight
+                    }
+
+                    LatteComponents.Slider {
+                        id: zoomStretchSlider
+                        Layout.fillWidth: true
+
+                        value: plasmoid.configuration.backgroundZoomStretch
+                        from: 0
+                        to: 200
+                        stepSize: 5
+                        wheelEnabled: false
+
+                        function updateZoomStretch() {
+                            if (!pressed)
+                                plasmoid.configuration.backgroundZoomStretch = value
+                        }
+
+                        onPressedChanged: {
+                            updateZoomStretch();
+                        }
+
+                        Component.onCompleted: {
+                            valueChanged.connect(updateZoomStretch)
+                        }
+
+                        Component.onDestruction: {
+                            valueChanged.disconnect(updateZoomStretch)
+                        }
+                    }
+
+                    PlasmaComponents.Label {
+                        text: i18nc("number in percentage, e.g. 85 %","%1 %", zoomStretchSlider.value)
                         horizontalAlignment: Text.AlignRight
                         Layout.minimumWidth: dialog.valueWidth
                         Layout.maximumWidth: dialog.valueWidth

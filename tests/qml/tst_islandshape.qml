@@ -41,6 +41,7 @@ TestCase {
         island.endIsFree = true;
         island.radius = 16;
         island.earSize = 12;
+        island.bumps = [];
         island.location = PlasmaCore.Types.TopEdge;
     }
 
@@ -117,5 +118,31 @@ TestCase {
         compare(island.edgeRadius, 0);
         island.pill = 1;
         compare(island.edgeRadius, 20);
+    }
+
+    // The item is near the start of the length: it must swell there, on the free side.
+    function test_swells_around_a_zoomed_item_data() {
+        return [
+            {tag: "top", location: PlasmaCore.Types.TopEdge, inside: [80, 146], flat: [135, 146], edge: [80, 96]},
+            {tag: "bottom", location: PlasmaCore.Types.BottomEdge, inside: [80, 94], flat: [135, 94], edge: [80, 144]},
+            {tag: "left", location: PlasmaCore.Types.LeftEdge, inside: [146, 80], flat: [146, 135], edge: [96, 80]},
+            {tag: "right", location: PlasmaCore.Types.RightEdge, inside: [94, 80], flat: [94, 135], edge: [144, 80]}
+        ];
+    }
+
+    function test_swells_around_a_zoomed_item(data) {
+        island.location = data.location;
+        island.pill = 1;
+        island.bumps = [{center: 30, extent: 30, height: 14}];
+        waitForRendering(canvas);
+        var image = grabImage(canvas);
+        verify(isDrawn(image, data.inside[0], data.inside[1]), "swells around the item");
+        verify(!isDrawn(image, data.flat[0], data.flat[1]), "flat away from it");
+        verify(!isDrawn(image, data.edge[0], data.edge[1]), "flat at the screen edge");
+
+        island.bumps = [];
+        waitForRendering(canvas);
+        image = grabImage(canvas);
+        verify(!isDrawn(image, data.inside[0], data.inside[1]), "flat again");
     }
 }

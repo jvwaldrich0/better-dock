@@ -51,6 +51,15 @@ AbilityHost.Metrics {
     //! based on background / plasma theme minimum thickness requirements; behaveAsPlasmaPanel and floating is a good scenario for this
     readonly property int marginMinThickness: Math.max(0, (background.totals.minThickness - _maxIconSize) / 2)
 
+    //! A background thicker than 100% grows on both sides of the items, so they stay in its middle
+    readonly property real extraBackground: root.useThemePanel && LatteCore.WindowSystem.compositingActive ?
+                                                Math.max(0, Plasmoid.configuration.panelSize/100 - 1) : 0
+
+    function tailThicknessFor(size) {
+        var tail = marginMinThickness + fraction.thicknessMargin * Math.max(0, size - marginMinThickness);
+        return tail + extraBackground * (size + 2*tail) / 2;
+    }
+
     readonly property int maxThicknessForView: Math.max(mask.maxScreenEdge + ((maxIconSize+2*margin.maxTailThickness)*2) + extraThicknessForZoomed,
                                                         384)
 

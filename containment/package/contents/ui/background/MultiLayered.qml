@@ -4,7 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-import QtQuick 2.1
+import QtQuick
 import QtQuick.Layouts 1.1
 import QtQuick.Window 2.2
 
@@ -142,7 +142,8 @@ BackgroundProperties{
             maximumItem = maximumItem - totals.minThickness;
         }
 
-        var percentage = LatteCore.WindowSystem.compositingActive ? Plasmoid.configuration.panelSize/100 : 1;
+        //! what goes over 100% is already in the margins of the items
+        var percentage = LatteCore.WindowSystem.compositingActive ? Math.min(1, Plasmoid.configuration.panelSize/100) : 1;
         return Math.max(totals.minThickness, totals.minThickness + (percentage*maximumItem));
     }
 
@@ -154,7 +155,8 @@ BackgroundProperties{
             maximumItem = maximumItem - totals.minThickness;
         }
 
-        var percentage = LatteCore.WindowSystem.compositingActive ? Plasmoid.configuration.panelSize/100 : 1;
+        //! what goes over 100% is already in the margins of the items
+        var percentage = LatteCore.WindowSystem.compositingActive ? Math.min(1, Plasmoid.configuration.panelSize/100) : 1;
         return Math.max(totals.minThickness, totals.minThickness + (percentage*maximumItem));
     }
 
@@ -209,6 +211,48 @@ BackgroundProperties{
     readonly property int earSize: isNotch && root.behaveAsDockWithMask ? Math.max(0, Plasmoid.configuration.notchEarSize) : 0
     //! percentages of the thickness, the same proportions Dynamic Island has
     readonly property int styleRadius: isIsland ? 50 : 38
+
+    //! The background swells around the items that are zoomed. It is followed on every frame because
+    //! the items also move while they grow.
+    readonly property real zoomStretch: isStyled && !root.behaveAsPlasmaPanel ? Math.max(0, Plasmoid.configuration.backgroundZoomStretch) / 100 : 0
+    readonly property bool isStretched: zoomStretch > 0 && parabolic.zoomedItems.length > 0
+    property var bumps: []
+
+    onIsStretchedChanged: {
+        if (!isStretched) {
+            bumps = [];
+            solidBackground.updateEffectsArea();
+        }
+    }
+
+    function updateBumps() {
+        var items = parabolic.zoomedItems;
+        var room = metrics.maxThicknessForView - metrics.mask.maxScreenEdge - thickness - 2;
+        var found = [];
+
+        for (var i = 0; i < items.length; ++i) {
+            var item = items[i];
+
+            if (!item) {
+                continue;
+            }
+
+            var middle = item.mapToItem(solidBackground, item.width / 2, item.height / 2);
+            found.push({
+                center: root.isHorizontal ? middle.x : middle.y,
+                extent: root.isHorizontal ? item.width : item.height,
+                height: Math.min(room, item.zoomGrowth * zoomStretch)
+            });
+        }
+
+        bumps = found;
+        solidBackground.updateEffectsArea();
+    }
+
+    FrameAnimation {
+        running: barLine.isStretched
+        onTriggered: barLine.updateBumps()
+    }
 
     //! CustomShadowedRectangle  properties
     readonly property bool customShadowedRectangleIsEnabled: customRadiusIsEnabled || (customDefShadowIsEnabled || customUserShadowIsEnabled)
@@ -456,6 +500,10 @@ BackgroundProperties{
                 }
             }
 
+            //! only a background that lets the desktop through needs the blur to follow its outline
+            latteView.effects.backgroundOutline = barLine.isStretched && styleLoader.item
+                    && barLine.currentOpacity < 1 && !latteView.visibility.isHidden ? styleLoader.item.stripes(4) : [];
+
             latteView.effects.rect = efGeometry;
         }
 
@@ -578,12 +626,14 @@ BackgroundProperties{
 
     //! Layer 5: Notch and Island
     Loader {
+        id: styleLoader
         anchors.fill: solidBackground
         active: barLine.isStyled
         sourceComponent: LatteComponents.IslandShape {
             location: Plasmoid.location
             pill: barLine.isIsland ? 1 : 0
             radius: barLine.customRadius
+            bumps: barLine.bumps
             earSize: barLine.isNotch ? barLine.earSize : lastEarSize
             startIsFree: root.isHorizontal ? barLine.hasLeftBorder : barLine.hasTopBorder
             endIsFree: root.isHorizontal ? barLine.hasRightBorder : barLine.hasBottomBorder

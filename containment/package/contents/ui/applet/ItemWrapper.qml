@@ -255,6 +255,25 @@ Item{
         updateAutoFillLength();
     }
 
+    //! an applet with items of its own, e.g. the tasks, doesn't grow: its items do
+    readonly property real zoomGrowth: zoomScale > 1 && !communicator.parabolicEffectIsSupported ?
+                                           Math.max(0, scaledThickness - appletItem.metrics.totals.thickness) : 0
+    readonly property bool isGrown: zoomGrowth > 0.05
+
+    onIsGrownChanged: {
+        if (isGrown) {
+            appletItem.parabolic.addZoomedItem(wrapper);
+        } else {
+            appletItem.parabolic.removeZoomedItem(wrapper);
+        }
+    }
+
+    Component.onDestruction: {
+        if (isGrown && appletItem && appletItem.parabolic) {
+            appletItem.parabolic.removeZoomedItem(wrapper);
+        }
+    }
+
     onZoomScaleChanged: {
         if ((zoomScale > 1) && !appletItem.isZoomed) {
             appletItem.isZoomed = true;

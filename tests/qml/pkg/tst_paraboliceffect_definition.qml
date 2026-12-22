@@ -138,4 +138,26 @@ TestCase {
         id: signalSpyComponent
         SignalSpy {}
     }
+
+    // The background follows the items in this list: each one is in it once, only while it is bigger.
+    function test_zoomedItems() {
+        const m = make();
+        const one = createTemporaryObject(zoomedItem, root);
+        const other = createTemporaryObject(zoomedItem, root);
+        compare(m.zoomedItems.length, 0);
+        m.addZoomedItem(one);
+        m.addZoomedItem(one);
+        m.addZoomedItem(other);
+        compare(m.zoomedItems, [one, other]);
+        m.removeZoomedItem(one);
+        m.removeZoomedItem(one);
+        compare(m.zoomedItems, [other]);
+        m.removeZoomedItem(other);
+        compare(m.zoomedItems.length, 0);
+    }
+
+    Component {
+        id: zoomedItem
+        Item {}
+    }
 }

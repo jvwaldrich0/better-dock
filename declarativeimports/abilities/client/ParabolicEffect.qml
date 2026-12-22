@@ -118,6 +118,14 @@ AbilityDefinition.ParabolicEffect {
         }
     }
 
+    function addZoomedItem(item) {
+        ref.parabolic.addZoomedItem(item);
+    }
+
+    function removeZoomedItem(item) {
+        ref.parabolic.removeZoomedItem(item);
+    }
+
     function hostRequestUpdateLowerItemScale(newScales){
         //! function called from host
         sglUpdateLowerItemScale(indexer.itemsCount-1, newScales);

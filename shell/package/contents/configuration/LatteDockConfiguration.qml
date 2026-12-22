@@ -6,6 +6,7 @@
 
 import QtQuick 2.7
 import QtQuick.Controls 2.15 as QQC2
+import QtQuick.Templates 2.15 as T
 import QtQuick.Layouts 1.3
 import QtQuick.Window 2.2
 
@@ -372,7 +373,24 @@ Loader {
                         id: scrollArea
 
                         anchors.fill: parent
-                        QQC2.ScrollBar.vertical.policy: QQC2.ScrollBar.AsNeeded
+                        //! a StackView has no implicit size, without these nothing would scroll
+                        contentWidth: pagesStackView.width
+                        contentHeight: pagesStackView.height
+                        //! the pages already leave room for the scroll bar
+                        rightPadding: 0
+                        QQC2.ScrollBar.vertical: T.ScrollBar {
+                            parent: scrollArea
+                            x: scrollArea.width - width
+                            height: scrollArea.height
+                            width: 6
+                            visible: size < 1
+                            minimumSize: 0.1
+                            contentItem: Rectangle {
+                                radius: width / 2
+                                color: LatteComponents.Look.subtleText
+                                opacity: parent.pressed || parent.hovered ? 1 : 0.5
+                            }
+                        }
                         QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
                         QQC2.StackView {

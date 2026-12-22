@@ -44,6 +44,7 @@ Latte Dock was the dock many people used on Plasma, and its development stopped.
 | **A dock that always comes back** | Some icon sizes, such as 58 px, could leave the dock hidden after a restart. |
 | **A new zoom** | Every icon follows the pointer as a spring: it starts softly, keeps its speed when you change direction and is the same at any refresh rate. |
 | **Notch and Island** | Two backgrounds next to the one of the Plasma theme, with eight colors or your own, on any edge of the screen. |
+| **A background that follows the zoom** | The Notch and the Island swell around the icons that grow, as much as you like, and can be up to twice as thick as the dock. |
 | **A new edit window** | Dark, with the pages on the side and the backgrounds drawn, so you see what you pick. |
 | **Task options that work** | On Plasma 6, the Tasks page and the lists of the edit window didn't respond. |
 | **Its own identity** | Its own name, icon and settings, so it doesn't touch the ones from Latte Dock. |

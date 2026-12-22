@@ -77,6 +77,11 @@ TestCase {
     }
 
     QtObject {
+        id: parabolic
+        property var zoomedItems: []
+    }
+
+    QtObject {
         id: animations
         property QtObject speedFactor: QtObject { property real current: 1 }
         property QtObject duration: QtObject { property int small: 100 }
@@ -127,6 +132,7 @@ TestCase {
         property QtObject effects: QtObject {
             property rect rect: Qt.rect(-9, -9, 9, 9)
             property int enabledBorders: 0
+            property var backgroundOutline: []
         }
         property QtObject visibility: QtObject { property bool isHidden: false }
     }

@@ -24,8 +24,8 @@ Ability.MetricsPrivate {
 
     //! Margin
     margin.length: fraction.lengthMargin * iconSize
-    margin.tailThickness: marginMinThickness + fraction.thicknessMargin * Math.max(0, _iconSize - marginMinThickness)
-    margin.maxTailThickness: marginMinThickness + fraction.thicknessMargin * Math.max(0, _maxIconSize - marginMinThickness)
+    margin.tailThickness: tailThicknessFor(_iconSize)
+    margin.maxTailThickness: tailThicknessFor(_maxIconSize)
     margin.headThickness: (background.isGreaterThanItemThickness ? (background.totals.visualThickness - _iconSize - margin.tailThickness) : margin.tailThickness)
     margin.maxHeadThickness: (background.isGreaterThanItemThickness ? (background.totals.visualMaxThickness - _maxIconSize - margin.maxTailThickness) : margin.maxTailThickness)
     //margin.thickness: fraction.thicknessMargin * iconSize

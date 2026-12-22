@@ -49,6 +49,10 @@ Item{
     property real basicScalingThickness: hasZoomPerAxis ? (abilityItem.abilities.metrics.iconSize * scaleThickness) + (abilityItem.abilities.metrics.totals.thicknessEdges * marginScaleThickness) :
                                                           cleanScalingThickness
 
+    readonly property real zoomGrowth: abilityItem.isSeparator || !abilityItem.visible ? 0 :
+                                           Math.max(0, basicScalingThickness - abilityItem.abilities.metrics.totals.thickness)
+    readonly property bool isGrown: zoomGrowth > 0.05
+
     property real regulatorLength: abilityItem.isSeparator ? (abilityItem.isHorizontal ? width : height) : basicScalingLength
     property real regulatorThickness: abilityItem.isSeparator ? (abilityItem.isHorizontal ? height : width) : basicScalingThickness
 
@@ -233,6 +237,20 @@ Item{
                 border.color:  "yellow"
                 border.width: 1
             }
+        }
+    }
+
+    onIsGrownChanged: {
+        if (isGrown) {
+            abilityItem.abilities.parabolic.addZoomedItem(parabolicItem);
+        } else {
+            abilityItem.abilities.parabolic.removeZoomedItem(parabolicItem);
+        }
+    }
+
+    Component.onDestruction: {
+        if (isGrown && abilityItem && abilityItem.abilities && abilityItem.abilities.parabolic) {
+            abilityItem.abilities.parabolic.removeZoomedItem(parabolicItem);
         }
     }
 
