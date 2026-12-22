@@ -7,13 +7,13 @@
 ![Qt 6](https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white)
 [![GPL-2.0-or-later license](https://img.shields.io/badge/license-GPL--2.0--or--later-green)](LICENSE)
 
-**A dock for KDE Plasma that zooms your apps as the pointer passes,<br>holds your widgets and gets out of the way when a window needs the space.**
+**A dock for KDE Plasma that swells around your apps as the pointer passes,<br>holds your widgets and gets out of the way when a window needs the space.**
 
 <sub>Based on <a href="https://invent.kde.org/plasma/latte-dock">Latte Dock</a>, by Michail Vourlakos and contributors, and on its <a href="https://github.com/CaptSilver/latte-dock-qt6">Plasma 6 port</a>, by David Goree.</sub>
 
 [Install](#install) · [Using it](#using-it) · [Make it yours](#make-it-yours) · [Coming from Latte Dock](#coming-from-latte-dock) · [Credits](#credits)
 
-<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="The pointer slides along the dock and each icon grows as it passes; then, in the edit window, the dock changes from Island to Notch and back" width="820"></a>
+<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="The pointer slides along the dock: the icons grow and the black background swells around them. In the edit window, the dock changes from Island to Notch and back and gets thicker, and then it swells again" width="820"></a>
 
 <sub>Recorded on X11. Click it for the video.</sub>
 
@@ -25,14 +25,18 @@ Latte Dock was the dock many people used on Plasma, and its development stopped.
 
 - **Zoom that follows the pointer.** Icons grow and shrink smoothly around it, by as much as you like, and never jump.
 - **Notch and Island.** A dock that grows out of the screen edge, or one that floats as a pill, made to match Dynamic Island.
+- **A background that moves with the zoom.** The Notch and the Island swell around the icons that grow, in one smooth curve.
 - **Wayland and X11.** The same build runs on both. Plasma itself supports X11 up to version 6.7.
 - **Apps and widgets together.** Any Plasma widget can sit next to your apps.
 - **Out of your way.** Always visible, hidden until you need it, or dodging only the windows that touch it.
 - **On any edge.** One dock or several, at the bottom, top, left or right, as a dock or as a full panel.
 
 <div align="center">
-<img src="docs/island.webp" alt="Island: the dock floats as a black pill, with the icons under the pointer zoomed in" width="49%">
-<img src="docs/notch.webp" alt="Notch: the dock is joined to the bottom edge by two small curves" width="49%">
+<img src="docs/island.webp" alt="Island: the dock floats as a black pill that swells around the zoomed icons" width="49%">
+<img src="docs/notch.webp" alt="Notch: the dock is joined to the bottom edge by two small curves and swells around the zoomed icons" width="49%">
+<img src="docs/thick.webp" alt="Island at 160% thickness: more room around the icons and a taller curve" width="49%">
+<img src="docs/translucent.webp" alt="Island with a translucent background: the wallpaper shows through the dock and its curve" width="49%">
+<br><sub>Island, Notch, a thicker Island and a translucent one</sub>
 </div>
 
 ## What this adds to the port
@@ -44,8 +48,9 @@ Latte Dock was the dock many people used on Plasma, and its development stopped.
 | **A dock that always comes back** | Some icon sizes, such as 58 px, could leave the dock hidden after a restart. |
 | **A new zoom** | Every icon follows the pointer as a spring: it starts softly, keeps its speed when you change direction and is the same at any refresh rate. |
 | **Notch and Island** | Two backgrounds next to the one of the Plasma theme, with eight colors or your own, on any edge of the screen. |
-| **A background that follows the zoom** | The Notch and the Island swell around the icons that grow, as much as you like, and can be up to twice as thick as the dock. |
-| **A new edit window** | Dark, with the pages on the side and the backgrounds drawn, so you see what you pick. |
+| **A background that follows the zoom** | The Notch and the Island swell around the icons that grow, by as much as you like. The blur follows the curve. |
+| **A thicker dock** | The background goes up to 200% thickness in the three styles, with the icons still in the middle. |
+| **A new edit window** | Dark, with the pages on the side, the backgrounds drawn so you see what you pick, and pages that scroll to their last option. |
 | **Task options that work** | On Plasma 6, the Tasks page and the lists of the edit window didn't respond. |
 | **Its own identity** | Its own name, icon and settings, so it doesn't touch the ones from Latte Dock. |
 
@@ -55,8 +60,8 @@ There are no packages yet, so you build it from source.
 
 ### Requirements
 
-- **KDE Plasma 6**, on Wayland or X11. It uses KWin and Plasma services, so it won't work on other desktops.
-- Qt 6.6 and KDE Frameworks 6.5, or newer.
+- **KDE Plasma 6.4** or newer, on Wayland or X11. It uses KWin and Plasma services, so it won't work on other desktops.
+- Qt 6.7 and KDE Frameworks 6.8, or newer.
 
 On Arch and its derivatives:
 
@@ -70,7 +75,7 @@ sudo pacman -S --needed base-devel git cmake ninja extra-cmake-modules plasma-de
 
 Install the development packages for:
 
-- **CMake** 3.16 or newer and **extra-cmake-modules** 6.5 or newer
+- **CMake** 3.16 or newer and **extra-cmake-modules** 6.8 or newer
 - **Qt 6:** DBus, Gui, Qml, Quick, Widgets, WaylandClient, and Test for the tests
 - **KDE Frameworks 6:** Archive, Config, CoreAddons, Crash, DBusAddons, GlobalAccel, GuiAddons, I18n, IconThemes, KIO, Kirigami, NewStuff, Notifications, Package, Service, Svg, WidgetsAddons, WindowSystem, XmlGui
 - **Plasma 6:** libplasma, PlasmaActivities, PlasmaActivitiesStats, KSysGuard, LibNotificationManager
@@ -110,6 +115,8 @@ Then open **Better Dock** from the app menu. To start it at login, right-click t
 | Scroll on an app | Goes through its windows |
 | Drag an app | Changes its place |
 | Press <kbd>Meta</kbd>+<kbd>1</kbd> to <kbd>9</kbd> | Opens or switches to the app in that position |
+| Press <kbd>Meta</kbd>+<kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> | Opens a new window of the app in that position |
+| Press <kbd>Meta</kbd>+<kbd>A</kbd> | Opens the edit window |
 | Press <kbd>Meta</kbd>+<kbd>`</kbd> | Shows the dock when it is hidden |
 | Right-click an empty part of the dock | Opens the menu: edit the dock, add widgets, add another dock or panel, switch layouts |
 
@@ -121,7 +128,7 @@ Right-click the dock and choose **Edit Dock…**. Changes show on the dock as yo
 
 <div align="center">
 <img src="docs/edit.webp" alt="Edit window over the dock, on the Appearance page, with the three backgrounds, their colors and the size of the icons" width="49%">
-<img src="docs/layouts.webp" alt="Settings window with the list of layouts" width="49%">
+<img src="docs/edit-background.webp" alt="The end of the Appearance page, with Thickness at 165%, Follow zoom at 100% and Opacity, and the thicker dock below" width="49%">
 </div>
 
 | | What you can change |
@@ -129,7 +136,7 @@ Right-click the dock and choose **Edit Dock…**. Changes show on the dock as yo
 | **Place** | The edge of the screen, the alignment, and which screen it follows. |
 | **Visibility** | Always visible, auto hide, dodge the active window, dodge maximized windows, windows go below, or a sidebar on demand, with its own delays. |
 | **Size** | Icon size, zoom, length, and the distance from the edge of the screen. |
-| **Look** | Plasma theme, Notch or Island, and its color; background opacity, blur, rounded corners, shadows and colors that follow the window underneath. |
+| **Look** | Plasma theme, Notch or Island, and its color; background thickness, how much it follows the zoom, opacity, blur, rounded corners, shadows and colors that follow the window underneath. |
 | **Tasks** | What each mouse button does, window previews, grouping and badges. |
 | **Indicators** | The mark under open apps: Better Dock's own, Plasma's, or a tab style. |
 | **Layouts** | Save complete sets of docks and panels, switch between them, or give each Plasma activity its own. |
@@ -137,9 +144,15 @@ Right-click the dock and choose **Edit Dock…**. Changes show on the dock as yo
 <div align="center">
 <img src="docs/left.webp" alt="The dock as a Notch on the left edge of the screen, zooming vertically" width="49%">
 <img src="docs/menu.webp" alt="The dock's menu" width="49%">
+<img src="docs/layouts.webp" alt="Settings window with the list of layouts" width="70%">
 </div>
 
 To change the background, open **Appearance** and pick one under **Style**. Going back to the Plasma theme brings back the size, corners and distance it had.
+
+Two sliders under **Background** shape the dock:
+
+- **Follow zoom**, for the Notch and the Island, sets how far the background rises around the zoomed icons, from 0% (it stays flat) to 200%.
+- **Thickness** goes up to 200%. Above 100%, the dock grows around the icons, which keep their size.
 
 Turn on **Advanced** at the bottom of the edit window to see every option.
 
@@ -155,7 +168,7 @@ To copy the settings again, quit Better Dock, remove `~/.config/betterdockrc` an
 
 ## Status
 
-Better Dock is young. X11 was tested on Plasma 6.7. The Wayland code comes from the port and hasn't been tested again since the rename, so please [open an issue](https://github.com/jvwaldrich0/better-dock/issues) if something is off.
+Better Dock is young. X11 was tested on Plasma 6.7. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. The Wayland code comes from the port and hasn't been tested again since the rename, so please [open an issue](https://github.com/jvwaldrich0/better-dock/issues) if something is off.
 
 ## Contributing
 

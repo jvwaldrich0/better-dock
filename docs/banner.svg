@@ -10,7 +10,7 @@
       <text x="600" y="104" font-size="68" font-weight="700" fill="#fff">Better Dock</text>
       <text x="600" y="148" font-size="27" fill="#d3ebe9">Your apps, one zoom away, on KDE Plasma</text>
     </g>
-    <rect x="270" y="238" width="660" height="66" rx="33" fill="#000"/>
+    <path d="M303 304a33 33 0 0 1 0-66h77C450 238 490 180 633 180S816 238 886 238h11a33 33 0 0 1 0 66z" fill="#000"/>
     <g>
       <rect x="304" y="250" width="42" height="42" rx="11" fill="#5b8def"/>
       <rect x="362" y="248" width="44" height="44" rx="12" fill="#ffd166"/>
