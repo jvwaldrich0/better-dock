@@ -70,7 +70,7 @@
         "EnabledByDefault": true,
         "Icon": "help-contextual",
         "Id": "lu.waldrich.betterdock.contextmenu",
-        "License": "GPL",
+        "License": "GPL-3.0-or-later",
         "Name": "Standard Better Dock Menu",
         "Name[ar]": "قائمة لاتيه قياسية",
         "Name[az]": "Standart Better Dock menyusu",

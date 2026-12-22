@@ -70,7 +70,7 @@
         "EnabledByDefault": true,
         "Icon": "betterdock",
         "Id": "lu.waldrich.betterdock.plasmoid",
-        "License": "GPL v2+",
+        "License": "GPL-3.0-or-later",
         "Name": "Better Dock Tasks",
         "Name[ar]": "مهام لاتيه",
         "Name[az]": "Better Dock Tapşırıqları",

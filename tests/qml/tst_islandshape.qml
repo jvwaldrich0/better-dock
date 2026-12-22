@@ -1,6 +1,6 @@
 /*
     SPDX-FileCopyrightText: 2026 João V. Waldrich <contact@waldrich.lu>
-    SPDX-License-Identifier: GPL-2.0-or-later
+    SPDX-License-Identifier: GPL-3.0-or-later
 */
 
 // The outline of Notch and Island, checked on the pixels it draws.

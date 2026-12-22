@@ -67,7 +67,7 @@
         "Description[zh_CN]": "用于 Better Dock 停靠栏的 Shell",
         "Description[zh_TW]": "提供給 Better Dock 用的 Shell",
         "Id": "lu.waldrich.betterdock.shell",
-        "License": "GPLv3+",
+        "License": "GPL-3.0-or-later",
         "Name": "Better Dock Shell",
         "Name[ar]": "صدفة لاتيه",
         "Name[az]": "Better Dock Üzlüyü",

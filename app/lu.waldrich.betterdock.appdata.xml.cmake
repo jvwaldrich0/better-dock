@@ -17,7 +17,7 @@
     <name>João V. Waldrich</name>
   </developer>
   <icon type="stock">betterdock</icon>
-  <project_license>GPL-2.0-or-later</project_license>
+  <project_license>GPL-3.0-or-later</project_license>
   <metadata_license>CC0-1.0</metadata_license>
   <content_rating type="oars-1.1"/>
   <provides>

@@ -69,7 +69,7 @@
         "Description[zh_TW]": "提供給 Better Dock 使用的容器",
         "EnabledByDefault": true,
         "Id": "lu.waldrich.betterdock.containment",
-        "License": "GPL",
+        "License": "GPL-3.0-or-later",
         "Name": "Better Dock Containment",
         "Name[ar]": "حاوية لاتيه",
         "Name[az]": "Better Dock əhatəsi",

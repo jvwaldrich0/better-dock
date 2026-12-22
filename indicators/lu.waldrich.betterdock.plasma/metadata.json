@@ -70,7 +70,7 @@
         "EnabledByDefault": true,
         "Icon": "betterdock",
         "Id": "lu.waldrich.betterdock.plasma",
-        "License": "GPL v2+",
+        "License": "GPL-3.0-or-later",
         "Name": "Plasma",
         "Name[ar]": "بلازما",
         "Name[az]": "Plasma",

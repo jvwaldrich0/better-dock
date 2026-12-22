@@ -5,7 +5,7 @@
 ![KDE Plasma 6](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)
 ![Wayland and X11](https://img.shields.io/badge/session-Wayland_%26_X11-3DAEE9)
 ![Qt 6](https://img.shields.io/badge/Qt-6-41CD52?logo=qt&logoColor=white)
-[![GPL-2.0-or-later license](https://img.shields.io/badge/license-GPL--2.0--or--later-green)](LICENSE)
+[![GPL-3.0-or-later license](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](LICENSE)
 
 **A dock for KDE Plasma that swells around your apps as the pointer passes,<br>holds your widgets and gets out of the way when a window needs the space.**
 
@@ -189,4 +189,4 @@ The full list is in [AUTHORS.md](AUTHORS.md), and the git history keeps every or
 
 ## License
 
-[GPL-2.0-or-later](LICENSE), as in Latte Dock. A few files use other compatible licenses, stated in each file or in `.reuse/dep5`. Not affiliated with KDE or endorsed by Latte Dock's authors.
+Better Dock is distributed under the [GPL-3.0-or-later](LICENSE). The code that comes from Latte Dock keeps its authors' notices and its own license, GPL-2.0-or-later for most of it, which allows this. Each file, or `.reuse/dep5`, states its license, and the texts are in [LICENSES](LICENSES). Not affiliated with KDE or endorsed by Latte Dock's authors.

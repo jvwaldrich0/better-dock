@@ -70,7 +70,7 @@
         "EnabledByDefault": true,
         "Icon": "betterdock",
         "Id": "lu.waldrich.betterdock.default",
-        "License": "GPL v2+",
+        "License": "GPL-3.0-or-later",
         "Name": "Better Dock",
         "Name[ar]": "لاتيه",
         "Name[az]": "Better Dock",

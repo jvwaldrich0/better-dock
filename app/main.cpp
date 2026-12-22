@@ -422,9 +422,10 @@ inline void configureAboutData()
                      , QStringLiteral("Better Dock")
                      , QStringLiteral(VERSION)
                      , i18n("A dock for KDE Plasma with parabolic zoom, based on Latte Dock.")
-                     , KAboutLicense::GPL_V2
+                     , KAboutLicense::GPL_V3
                      , QStringLiteral("\u00a9 2026 João V. Waldrich\n\u00a9 2016-2026 Michail Vourlakos, Smith AR, David Goree"));
 
+    about.setLicense(KAboutLicense::GPL_V3, KAboutLicense::OrLaterVersions);
     //! KDBusService builds the service name lu.waldrich.betterdock from it
     about.setOrganizationDomain(QByteArray("waldrich.lu"));
     about.setHomepage(QStringLiteral(WEBSITE));
