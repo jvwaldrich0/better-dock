@@ -105,6 +105,10 @@ target_link_libraries(lattedock-objs PUBLIC
     Wayland::Client
 )
 
+if(HAVE_X11)
+    target_link_libraries(lattedock-objs PUBLIC XCB::XCB XCB::RANDR XCB::SHAPE)
+endif()
+
 target_include_directories(lattedock-objs PUBLIC
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_BINARY_DIR}/app)
 

@@ -433,6 +433,11 @@ ecm_add_test(screenpooltest.cpp
 # before it.
 add_dependencies(screenpooltest lattedock-objs)
 
+# primaryoutputwatcher.cpp talks to XRandR when the X11 backend is built.
+if(HAVE_X11)
+    target_link_libraries(screenpooltest XCB::XCB XCB::RANDR)
+endif()
+
 target_include_directories(screenpooltest PRIVATE
     ${CMAKE_SOURCE_DIR}/app ${CMAKE_SOURCE_DIR}/app/data ${CMAKE_BINARY_DIR}/app)
 set_tests_properties(screenpooltest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

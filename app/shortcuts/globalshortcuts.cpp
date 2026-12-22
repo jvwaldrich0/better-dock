@@ -32,6 +32,7 @@
 #include <KGlobalAccel>
 #include <KLocalizedString>
 #include <KPluginMetaData>
+#include <KWindowSystem>
 
 // Plasma
 #include <Plasma/Applet>
@@ -53,8 +54,14 @@ GlobalShortcuts::GlobalShortcuts(Latte::Corona *corona, QObject *parent)
 
     m_hideViewsTimer.setSingleShot(true);
 
-    //on wayland acting just as a simple timer that hides the view afterwards
-    m_hideViewsTimer.setInterval(2500);
+    if (KWindowSystem::isPlatformX11()) {
+        //in X11 the timer is a poller that checks to see if the modifier keys
+        //from user global shortcut have been released
+        m_hideViewsTimer.setInterval(300);
+    } else {
+        //on wayland acting just as a simple timer that hides the view afterwards
+        m_hideViewsTimer.setInterval(2500);
+    }
 
     connect(&m_hideViewsTimer, &QTimer::timeout, this, &GlobalShortcuts::hideViewsTimerSlot);
 }
@@ -533,6 +540,12 @@ void GlobalShortcuts::hideViewsTimerSlot()
     };
 
     // qDebug() << "MEMORY ::: " << m_hideViews.count() << " _ " << m_viewItemsCalled.count() << " _ " << m_showShortcutBadgesMethods.count();
+
+    if (KWindowSystem::isPlatformX11() && m_modifierTracker->sequenceModifierPressed(m_lastInvokedAction->shortcut())) {
+        //! the user is still holding the shortcut, check again later
+        m_hideViewsTimer.start();
+        return;
+    }
 
     // TODO: modifier-release polling still needs a Wayland implementation
     initParameters();

@@ -7,4 +7,6 @@
 
 #cmakedefine01 HAVE_LAYERSHELLQT_SETSCREEN
 
+#cmakedefine01 HAVE_X11
+
 #endif // CONFIG_LATTE_H

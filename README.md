@@ -4,7 +4,7 @@ Latte is a dock based on plasma frameworks that provides an elegant and intuitiv
 
 **"Art in Coffee"**
 
-> This is the **Plasma 6 port** of Latte Dock, rebuilt on **Qt 6 and KDE Frameworks 6**. The original Latte stopped at Plasma 5 / Qt 5 and never made the jump to Plasma 6, so this fork picks it up from there. It's developed and tested on Wayland.
+> This is the **Plasma 6 port** of Latte Dock, rebuilt on **Qt 6 and KDE Frameworks 6**. The original Latte stopped at Plasma 5 / Qt 5 and never made the jump to Plasma 6, so this fork picks it up from there. It's developed and tested on Wayland. This fork also brings back the X11 session, which Plasma itself supports up to 6.7.
 
 Screenshots
 ===========
@@ -34,6 +34,7 @@ A Plasma 6 desktop plus the Qt 6 / KF6 development stack:
 - **Plasma 6** — libplasma (Plasma), PlasmaQuick, PlasmaActivities, PlasmaActivitiesStats
 - **KSysGuard** and **LibNotificationManager**
 - **Wayland** — KWayland, LayerShellQt, PlasmaWaylandProtocols >= 1.6, Wayland (Client), qtwaylandscanner
+- **XCB** (xcb, xcb-randr, xcb-shape) — optional, for running in an X11 session; found automatically, turn it off with `-DLATTE_X11=OFF`
 - **Qt Test** — only for a test build (on by default; see below)
 - **Qt QuickTest** — only for a test build against a libplasma older than 6.5 (see [Running the tests](#running-the-tests))
 

@@ -1,3 +1,7 @@
+if(HAVE_X11)
+    list(APPEND lattedock-app_SRCS ${CMAKE_CURRENT_SOURCE_DIR}/xwindowinterface.cpp)
+endif()
+
 set(lattedock-app_SRCS
     ${lattedock-app_SRCS}
     ${CMAKE_CURRENT_SOURCE_DIR}/abstractwindowinterface.cpp

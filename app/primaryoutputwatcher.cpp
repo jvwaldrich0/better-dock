@@ -16,6 +16,13 @@
 #include <KWayland/Client/connection_thread.h>
 #include <KWayland/Client/registry.h>
 
+#include <config-latte.h>
+#if HAVE_X11
+#include <QTimer>
+#include <xcb/randr.h>
+#include <xcb/xcb.h>
+#endif
+
 class WaylandPrimaryOutput : public QObject, public QtWayland::kde_primary_output_v1
 {
     Q_OBJECT
@@ -40,7 +47,58 @@ PrimaryOutputWatcher::PrimaryOutputWatcher(QObject *parent)
 {
     if (KWindowSystem::isPlatformWayland()) {
         setupRegistry();
+    } else if (KWindowSystem::isPlatformX11()) {
+        setupXrandr();
     }
+}
+
+void PrimaryOutputWatcher::setupXrandr()
+{
+#if HAVE_X11
+    if (QScreen *primary = qGuiApp->primaryScreen()) {
+        m_primaryOutputName = primary->name();
+    }
+
+    connect(qGuiApp, &QGuiApplication::primaryScreenChanged, this, [this](QScreen *newPrimary) {
+        if (newPrimary) {
+            setPrimaryOutputName(newPrimary->name());
+        }
+    });
+
+    auto *x11 = qGuiApp->nativeInterface<QNativeInterface::QX11Application>();
+    const xcb_query_extension_reply_t *reply = x11 ? xcb_get_extension_data(x11->connection(), &xcb_randr_id) : nullptr;
+
+    if (reply && reply->present) {
+        m_xrandrExtensionOffset = reply->first_event;
+        qGuiApp->installNativeEventFilter(this);
+    }
+#endif
+}
+
+bool PrimaryOutputWatcher::nativeEventFilter(const QByteArray &eventType, void *message, qintptr *result)
+{
+    Q_UNUSED(result)
+#if HAVE_X11
+    // When the only enabled screen is switched, the QScreen is recycled under a new name and
+    // primaryScreenChanged stays quiet: https://bugs.kde.org/show_bug.cgi?id=373880
+    if (m_xrandrExtensionOffset < 0 || eventType != "xcb_generic_event_t") {
+        return false;
+    }
+
+    const auto *ev = static_cast<xcb_generic_event_t *>(message);
+
+    if ((ev->response_type & ~0x80) == m_xrandrExtensionOffset + XCB_RANDR_SCREEN_CHANGE_NOTIFY) {
+        QTimer::singleShot(0, this, [this]() {
+            if (QScreen *primary = qGuiApp->primaryScreen()) {
+                setPrimaryOutputName(primary->name());
+            }
+        });
+    }
+#else
+    Q_UNUSED(eventType)
+    Q_UNUSED(message)
+#endif
+    return false;
 }
 
 void PrimaryOutputWatcher::setPrimaryOutputName(const QString &newOutputName)

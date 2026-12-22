@@ -24,6 +24,11 @@
 #include "wm/abstractwindowinterface.h"
 #include "wm/waylandinterface.h"
 
+#include <config-latte.h>
+#if HAVE_X11
+#include "wm/xwindowinterface.h"
+#endif
+
 // Qt
 #include <QDebug>
 #include <QGuiApplication>
@@ -97,9 +102,18 @@ CoronaEngine::CoronaEngine(Latte::Corona *shell, const Deps &deps)
     m_plasmaGeometries = new PlasmaExtended::ScreenGeometries(m_shell, this);
     m_dialogShadows = new PanelShadows(this, QStringLiteral("dialogs/background"));
 
-    //! Wayland-only: the X11 backend was removed in the Plasma 6 port. An injected wm keeps
-    //! its caller's parent, so ~QObject only reaps one we built here.
-    m_wm = deps.wm ? deps.wm : new WindowSystem::WaylandInterface(this);
+    //! An injected wm keeps its caller's parent, so ~QObject only reaps one we built here.
+    m_wm = deps.wm;
+
+#if HAVE_X11
+    if (!m_wm && KWindowSystem::isPlatformX11()) {
+        m_wm = new WindowSystem::XWindowInterface(this);
+    }
+#endif
+
+    if (!m_wm) {
+        m_wm = new WindowSystem::WaylandInterface(this);
+    }
 }
 
 CoronaEngine::~CoronaEngine()

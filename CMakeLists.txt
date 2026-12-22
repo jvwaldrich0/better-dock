@@ -90,6 +90,18 @@ find_package(QtWaylandScanner REQUIRED)
 find_package(PlasmaWaylandProtocols 1.6 REQUIRED)
 find_package(Wayland REQUIRED COMPONENTS Client)
 
+# Plasma's X11 session ends with 6.7, so the backend for it is optional: without XCB the dock is
+# built for Wayland only.
+option(LATTE_X11 "Build the X11 window-management backend" ON)
+set(HAVE_X11 OFF)
+if(LATTE_X11)
+    find_package(XCB MODULE COMPONENTS XCB RANDR SHAPE)
+    set_package_properties(XCB PROPERTIES TYPE OPTIONAL PURPOSE "Required for running in an X11 session")
+    if(XCB_FOUND)
+        set(HAVE_X11 ON)
+    endif()
+endif()
+
 message(STATUS "KF6 VERSION : ${KF6Config_VERSION}")
 
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/app/config-latte.h.cmake
